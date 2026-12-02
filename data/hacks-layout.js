@@ -14,22 +14,21 @@ export const LAYOUT_HACKS = [
   display: grid;
   place-items: center;
   min-block-size: 260px;
-  border: 2px dashed var(--accent);
+  border: 2px dashed #0098db;
   border-radius: 14px;
-  background: var(--surface-2);
+  background: light-dark(#eaf1f7, #142238);
 }
 
 .child {
   padding: 1.25rem 1.75rem;
   border-radius: 12px;
-  background: linear-gradient(135deg, #4f46e5, #06b6d4);
-  color: white;
+  background: #e00034;
+  color: #fff;
   font-weight: 700;
-  box-shadow: 0 12px 28px -8px rgba(79, 70, 229, 0.55);
 }`,
     html: `<div class="parent">
   <div class="child" contenteditable="true">
-    ✨ Perfekt zentriert! (Editier mich)
+    Perfekt zentriert! (Editier mich)
   </div>
 </div>`
   },
@@ -56,7 +55,7 @@ export const LAYOUT_HACKS = [
   flex: 1 1 140px;
   padding: 1.5rem 1rem;
   border-radius: 12px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: #e00034;
   color: white;
   font-weight: 700;
   text-align: center;
@@ -88,16 +87,16 @@ export const LAYOUT_HACKS = [
 .sidebar {
   padding: 1rem;
   border-radius: 12px;
-  background: color-mix(in oklch, var(--accent) 18%, var(--surface-2));
-  border: 1px solid color-mix(in oklch, var(--accent) 40%, transparent);
+  background: #0098db;
+  color: #fff;
   font-weight: 600;
 }
 
 .content {
   padding: 1rem 1.25rem;
   border-radius: 12px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: #e00034;
+  color: #fff;
 }`,
     html: `<div class="parent">
   <aside class="sidebar">
@@ -128,18 +127,27 @@ export const LAYOUT_HACKS = [
   gap: 0.65rem;
 }
 
-header, footer {
+header {
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  background: color-mix(in oklch, var(--accent) 16%, var(--surface-2));
+  background: #0018a8;
+  color: #fff;
   font-weight: 700;
 }
 
 main {
   padding: 1rem;
   border-radius: 10px;
-  background: var(--surface-2);
-  border: 1px dashed var(--border);
+  background: #e00034;
+  color: #fff;
+}
+
+footer {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #002244;
+  color: #fff;
+  font-weight: 700;
 }`,
     html: `<div class="page">
   <header>Header (auto)</header>
@@ -170,15 +178,13 @@ main {
 .grail > * {
   padding: 0.75rem;
   border-radius: 10px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
 }
 
-header { grid-column: 1 / 4; background: #4f46e5; color: #fff; border: none; }
-.left  { grid-column: 1 / 2; }
-main   { grid-column: 2 / 3; background: color-mix(in oklch, var(--accent) 12%, var(--surface-2)); }
-.right { grid-column: 3 / 4; }
-footer { grid-column: 1 / 4; background: #0f172a; color: #e2e8f0; border: none; }`,
+header { grid-column: 1 / 4; background: #0018a8; color: #fff; }
+.left  { grid-column: 1 / 2; background: #0098db; color: #fff; }
+main   { grid-column: 2 / 3; background: #e00034; color: #fff; }
+.right { grid-column: 3 / 4; background: #666666; color: #fff; }
+footer { grid-column: 1 / 4; background: #002244; color: #fff; }`,
     html: `<div class="grail">
   <header>Header</header>
   <aside class="left">Left Nav</aside>
@@ -213,10 +219,10 @@ footer { grid-column: 1 / 4; background: #0f172a; color: #e2e8f0; border: none; 
   font-size: 0.82rem;
 }
 
-.span-12 { grid-column: 1 / 13; background: #4f46e5; }
-.span-6  { grid-column: 1 / 7;  background: #0891b2; }
-.span-4  { grid-column: 4 / 9;  background: #7c3aed; }
-.span-2  { grid-column: 3 / 5;  background: #db2777; }`,
+.span-12 { grid-column: 1 / 13; background: #0018a8; }
+.span-6  { grid-column: 1 / 7;  background: #0098db; }
+.span-4  { grid-column: 4 / 9;  background: #002244; }
+.span-2  { grid-column: 3 / 5;  background: #e00034; }`,
     html: `<div class="grid-12">
   <div class="tile span-12">Span 12 (1 / 13)</div>
   <div class="tile span-6">Span 6 (1 / 7)</div>
@@ -244,12 +250,16 @@ footer { grid-column: 1 / 4; background: #0f172a; color: #e2e8f0; border: none; 
 .card {
   padding: 1.5rem 1rem;
   border-radius: 12px;
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  color: white;
+  background: #0018a8;
+  color: #fff;
   font-weight: 800;
   text-align: center;
   font-size: 1.1rem;
-}`,
+}
+
+.card:nth-child(2) { background: #0098db; }
+.card:nth-child(3) { background: #002244; }
+.card:nth-child(4) { background: #666666; }`,
     html: `<div class="gallery">
   <div class="card">1</div>
   <div class="card">2</div>
@@ -288,7 +298,7 @@ footer { grid-column: 1 / 4; background: #0f172a; color: #e2e8f0; border: none; 
 .visual {
   block-size: 64px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  background: #00a3e0;
 }`,
     html: `<div class="cards">
   <article class="card">
@@ -336,7 +346,7 @@ footer { grid-column: 1 / 4; background: #0f172a; color: #e2e8f0; border: none; 
   block-size: 72px;
   margin-block: 0.75rem;
   border-radius: 10px;
-  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  background: var(--accent);
 }`,
     html: `<div class="wrapper">
   <article class="card">
@@ -375,12 +385,12 @@ footer { grid-column: 1 / 4; background: #0f172a; color: #e2e8f0; border: none; 
 
 .ratio-16-9 {
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  background: #0018a8;
 }
 
 .ratio-1-1 {
   aspect-ratio: 1 / 1;
-  background: linear-gradient(135deg, #ec4899, #f59e0b);
+  background: #0098db;
 }`,
     html: `<div class="grid">
   <div class="media ratio-16-9">16 / 9</div>
@@ -466,7 +476,8 @@ footer { grid-column: 1 / 4; background: #0f172a; color: #e2e8f0; border: none; 
   inline-size: 64px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  background: var(--accent);
+  color: #fff;
   display: grid;
   place-items: center;
   font-size: 1.5rem;
@@ -480,16 +491,225 @@ footer { grid-column: 1 / 4; background: #0f172a; color: #e2e8f0; border: none; 
   .profile-card {
     grid-template-columns: auto 1fr;
     align-items: center;
-    background: color-mix(in oklch, var(--accent) 14%, var(--surface-2));
+    background: light-dark(#eaf1f7, #142238);
   }
 }`,
     html: `<div class="card-wrapper">
   <article class="profile-card">
-    <div class="avatar">⚡</div>
+    <div class="avatar">CQ</div>
     <div>
       <h3>Container-Aware Card</h3>
       <p>Ziehe die Vorschau unter 360px: Das Layout kippt automatisch von horizontal auf vertikal!</p>
     </div>
+  </article>
+</div>`
+  },
+  {
+    id: 'multicol-count-gap',
+    title: 'Multi-Column: Spalten & Abstand',
+    category: 'layout',
+    source: 'w3schools-multicol',
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'column-count: 3; column-gap: 2.5rem;',
+    summary: 'Teilt Fließtext wie in einer Zeitung automatisch in mehrere gleichmäßige Spalten mit definiertem Zwischenraum.',
+    tip: 'Tipp: Teste column-count: 2 oder 4 und ändere column-gap (Standard ist 1em), um den Lesefluss direkt zu vergleichen.',
+    tags: ['multiple columns', 'multicol', 'column-count', 'column-gap', 'zeitung', 'spalten', 'w3schools'],
+    css: `.newspaper {
+  column-count: 3;
+  column-gap: 2.25rem;
+  padding: 1.15rem;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  text-align: justify;
+  hyphens: auto;
+}`,
+    html: `<article class="newspaper">
+  CSS Multiple Columns verwandelt lange Textabschnitte ohne zusätzliche Wrapper in ein klassisches Zeitungs-Layout. Der Browser verteilt den gesamten Inhalt automatisch möglichst gleichmäßig auf die gewünschte Anzahl an Spalten. Mit <code>column-gap</code> steuerst du den Weißraum zwischen den einzelnen Textbahnen — ideal für Magazine, Glossare oder kompakte Artikelansichten.
+</article>`
+  },
+  {
+    id: 'multicol-rule',
+    title: 'Multi-Column: Trennlinien (column-rule)',
+    category: 'layout',
+    source: 'w3schools-multicol',
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'column-rule: 2px dashed var(--accent);',
+    summary: 'Zeichnet eine Trennlinie exakt in der Mitte zwischen den Spalten — über Einzel-Properties oder die kompakte Shorthand-Syntax.',
+    tip: 'Tipp: column-rule nimmt keinen eigenen Layout-Platz ein. Probiere auch solid, dotted, double oder groove als column-rule-style!',
+    tags: ['multiple columns', 'multicol', 'column-rule', 'column-rule-style', 'column-rule-width', 'column-rule-color', 'trennlinie', 'w3schools'],
+    css: `.demo-stack {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.article-longhand {
+  column-count: 3;
+  column-gap: 2rem;
+  column-rule-style: solid;
+  column-rule-width: 2px;
+  column-rule-color: var(--accent);
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.84rem;
+}
+
+.article-shorthand {
+  column-count: 3;
+  column-gap: 2rem;
+  /* Shorthand: width | style | color */
+  column-rule: 3px double #e00034;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.84rem;
+}`,
+    html: `<div class="demo-stack">
+  <div class="article-longhand">
+    <strong>Einzel-Properties:</strong> <code>column-rule-style</code>, <code>column-rule-width</code> und <code>column-rule-color</code> lassen sich unabhängig voneinander setzen und überschreiben.
+  </div>
+  <div class="article-shorthand">
+    <strong>Shorthand:</strong> Mit <code>column-rule: 3px double #e00034</code> definierst du Breite, Stil und Farbe elegant in einer einzigen Zeile — genau wie bei <code>border</code>.
+  </div>
+</div>`
+  },
+  {
+    id: 'multicol-span',
+    title: 'Multi-Column: Überschrift über alle Spalten',
+    category: 'layout',
+    source: 'w3schools-multicol',
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'column-span: all;',
+    summary: 'Lässt Überschriften, Teaser oder Zitate über sämtliche Spalten hinweg durchlaufen, während der Text darunter mehrspaltig weiterfließt.',
+    tip: 'Tipp: Setze column-span: none auf das h2, um zu sehen, wie die Überschrift sofort wieder in die erste Spalte rutscht.',
+    tags: ['multiple columns', 'multicol', 'column-span', 'headline', 'zeitung', 'magazin', 'w3schools'],
+    css: `.magazine {
+  column-count: 3;
+  column-gap: 1.75rem;
+  column-rule: 1px solid var(--border);
+  padding: 1.15rem;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.magazine h2 {
+  column-span: all;
+  margin-block-end: 0.85rem;
+  padding-block-end: 0.5rem;
+  border-block-end: 2px solid var(--accent);
+  font-size: 1.15rem;
+}
+
+.pull-quote {
+  column-span: all;
+  margin-block: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  border-inline-start: 4px solid #e00034;
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 600;
+}`,
+    html: `<article class="magazine">
+  <h2>Schlagzeile über alle drei Spalten</h2>
+  <p>Mit <code>column-span: all</code> durchbricht ein Element den Spaltenfluss und spannt sich über die gesamte Container-Breite. Der vorherige Text wird oberhalb sauber balanciert.</p>
+  <blockquote class="pull-quote">„Auch Zwischenzitate oder Info-Banner können alle Spalten überspannen.“</blockquote>
+  <p>Direkt danach setzt der Browser den mehrspaltigen Lesefluss nahtlos fort — ganz ohne verschachtelte Grid- oder Flex-Container.</p>
+</article>`
+  },
+  {
+    id: 'multicol-width',
+    title: 'Multi-Column: Responsive Spaltenbreite',
+    category: 'layout',
+    source: 'w3schools-multicol',
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'column-width: 145px; column-gap: 1.5rem;',
+    summary: 'Legt die optimale Mindestbreite pro Spalte fest — der Browser berechnet die Spaltenanzahl je nach verfügbarem Platz vollautomatisch.',
+    tip: 'Tipp: Ziehe rechts am Vorschaurahmen! Alternativ kombiniert die Shorthand columns: 3 145px Maximalzahl und Mindestbreite.',
+    tags: ['multiple columns', 'multicol', 'column-width', 'columns', 'responsive', 'ohne media queries', 'w3schools'],
+    css: `.auto-columns {
+  /* Mindestbreite pro Spalte — Anzahl passt sich automatisch an */
+  column-width: 145px;
+  column-gap: 1.5rem;
+  column-rule: 1px dotted var(--accent);
+  padding: 1.1rem;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.auto-columns h3 {
+  column-span: all;
+  margin-block-end: 0.65rem;
+  font-size: 1rem;
+  color: var(--accent);
+}`,
+    html: `<section class="auto-columns">
+  <h3>Ziehe den Preview-Handle schmaler &amp; breiter</h3>
+  <p>Statt eine starre Spaltenzahl vorzugeben, definiert <code>column-width: 145px</code> eine optimale Mindestbreite. Auf breiten Bildschirmen entstehen automatisch 3 oder 4 Spalten.</p>
+  <p>Wird der Container schmaler, reduziert der Browser die Spaltenanzahl stufenlos bis auf eine einzelne Spalte — komplett ohne Media Queries.</p>
+</section>`
+  },
+  {
+    id: 'multicol-masonry-break',
+    title: 'Multi-Column: Karten-Masonry (break-inside)',
+    category: 'layout',
+    source: 'w3schools-multicol',
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'columns: 3 130px; break-inside: avoid;',
+    summary: 'Kombiniert die columns-Shorthand mit break-inside: avoid, damit unterschiedlich hohe Karten sauber in Spalten fließen, ohne zerrissen zu werden.',
+    tip: 'Tipp: Entferne break-inside: avoid testweise — sofort siehst du, wie Karten mitten durchgeschnitten und auf zwei Spalten verteilt werden.',
+    tags: ['multiple columns', 'multicol', 'columns', 'break-inside', 'masonry', 'cards', 'pinterest', 'w3schools'],
+    css: `.masonry {
+  /* Shorthand: max column-count | min column-width */
+  columns: 3 130px;
+  column-gap: 0.8rem;
+}
+
+.note {
+  break-inside: avoid;
+  margin-block-end: 0.8rem;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.83rem;
+}
+
+.note strong {
+  display: block;
+  margin-block-end: 0.25rem;
+  color: var(--accent);
+}`,
+    html: `<div class="masonry">
+  <article class="note">
+    <strong>Notiz 1</strong>
+    Kurz und knackig.
+  </article>
+  <article class="note">
+    <strong>Notiz 2</strong>
+    Diese Karte hat deutlich mehr Inhalt, damit man den versetzten Masonry-Fluss sofort erkennen kann.
+  </article>
+  <article class="note">
+    <strong>Notiz 3</strong>
+    Dank <code>break-inside: avoid</code> bleibt jede Karte komplett zusammen.
+  </article>
+  <article class="note">
+    <strong>Notiz 4</strong>
+    Mittellanger Text für eine abwechslungsreiche Spaltenhöhe.
+  </article>
+  <article class="note">
+    <strong>Notiz 5</strong>
+    Funktioniert in allen Browsern ohne JavaScript.
   </article>
 </div>`
   }

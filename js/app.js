@@ -1,13 +1,15 @@
-import { CATEGORIES, SOURCES, HACKS } from '../data/index.js';
+import { CATEGORIES, HACKS } from '../data/index.js?v=2';
+import { highlightCode } from './syntax.js';
 
 // ==========================================================================
 // STATE
 // ==========================================================================
 const state = {
   category: 'all',
-  source: 'all',
   support: 'all',
   query: '',
+  tocQuery: '',
+  activeHackId: null,
   edits: new Map(), // hackId -> { css, html }
   filteredHacks: [...HACKS],
   studioIndex: 0,
@@ -19,14 +21,16 @@ const state = {
 // DOM REFERENCES
 // ==========================================================================
 const el = {
+  scrollProgress: document.getElementById('scroll-progress'),
   searchInput: document.getElementById('search-input'),
   categoryTabs: document.getElementById('category-tabs'),
-  sourceFilter: document.getElementById('source-filter'),
   supportFilter: document.getElementById('support-filter'),
   resultCounter: document.getElementById('result-counter'),
   heroCountLabel: document.getElementById('hero-count-label'),
   tocList: document.getElementById('toc-list'),
   tocTopBtn: document.getElementById('toc-collapse-all'),
+  tocFilterInput: document.getElementById('toc-filter-input'),
+  tocFilterClear: document.getElementById('toc-filter-clear'),
   hacksContainer: document.getElementById('hacks-container'),
   emptyState: document.getElementById('empty-state'),
   resetFiltersBtn: document.getElementById('reset-filters-btn'),
@@ -47,11 +51,13 @@ const el = {
 };
 
 const categoryMap = new Map(CATEGORIES.map((c) => [c.id, c]));
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let toastTimer = null;
 let lazyObserver = null;
+let tocSpyObserver = null;
 
 // ==========================================================================
-// THEME HELPERS (Synced with <meta name="color-scheme">)
+// THEME HELPERS (Synced with <meta name="color-scheme"> + Radial View Transition)
 // ==========================================================================
 function getEffectiveTheme() {
   const meta = document.querySelector('meta[name="color-scheme"]')?.content || 'light dark';
@@ -59,7 +65,7 @@ function getEffectiveTheme() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-function toggleTheme() {
+function applyThemeChange() {
   const current = getEffectiveTheme();
   const target = current === 'dark' ? 'light' : 'dark';
   const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -81,6 +87,45 @@ function toggleTheme() {
   showToast(target === 'dark' ? 'Dark Mode aktiviert' : 'Light Mode aktiviert');
 }
 
+function toggleTheme(event) {
+  const canAnimate = typeof document.startViewTransition === 'function' && !prefersReducedMotion();
+
+  if (!canAnimate) {
+    applyThemeChange();
+    return;
+  }
+
+  const rect = el.themeToggleBtn.getBoundingClientRect();
+  const x = event?.clientX || rect.left + rect.width / 2;
+  const y = event?.clientY || rect.top + rect.height / 2;
+  const maxRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  const root = document.documentElement;
+  root.style.setProperty('--vt-x', `${Math.round(x)}px`);
+  root.style.setProperty('--vt-y', `${Math.round(y)}px`);
+  root.style.setProperty('--vt-r', `${Math.ceil(maxRadius)}px`);
+  root.classList.add('theme-transitioning');
+
+  const transition = document.startViewTransition(() => {
+    applyThemeChange();
+  });
+
+  transition.finished.finally(() => {
+    root.classList.remove('theme-transitioning');
+  });
+}
+
+function withViewTransition(updateFn) {
+  if (typeof document.startViewTransition === 'function' && !prefersReducedMotion()) {
+    document.startViewTransition(updateFn);
+  } else {
+    updateFn();
+  }
+}
+
 // ==========================================================================
 // PREVIEW IFRAME BUILDER (Isolated, Theme-Aware, Zero Leakage)
 // ==========================================================================
@@ -100,31 +145,32 @@ function buildPreviewSrcdoc(css, html) {
   *, *::before, *::after { box-sizing: border-box; }
   :root {
     color-scheme: ${theme};
-    --surface: light-dark(#ffffff, #121722);
-    --surface-2: light-dark(#f1f5f9, #1b2334);
-    --text: light-dark(#0f172a, #f1f5f9);
-    --muted: light-dark(#475569, #94a3b8);
-    --border: light-dark(rgba(15, 23, 42, 0.14), rgba(148, 163, 184, 0.22));
-    --accent: light-dark(#4f46e5, #818cf8);
+    --surface: light-dark(#f6f8fa, #0f1624);
+    --surface-2: light-dark(#eaf1f7, #172236);
+    --text: light-dark(#0c2340, #f2f6fa);
+    --muted: light-dark(#3d4f66, #9cb0c9);
+    --border: light-dark(rgba(12, 35, 64, 0.12), rgba(255, 255, 255, 0.12));
+    --accent: light-dark(#0018a8, #00a3e0);
   }
   html, body {
     margin: 0;
     min-block-size: 100%;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: var(--surface);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
   body {
-    padding: 1.15rem;
+    padding: 1.2rem;
   }
   h1, h2, h3, h4, p { margin: 0; }
   p + p { margin-block-start: 0.5rem; }
   code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.88em;
-    padding: 0.1rem 0.35rem;
-    border-radius: 5px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    padding: 0.12rem 0.38rem;
+    border-radius: 6px;
     background: var(--surface-2);
   }
 </style>
@@ -160,7 +206,7 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     el.toast.hidden = true;
-  }, 2100);
+  }, 2200);
 }
 
 function escapeHtml(str) {
@@ -179,10 +225,21 @@ function debounce(fn, ms = 90) {
   };
 }
 
-async function copyText(text, label) {
+async function copyText(text, label, triggerBtn = null) {
   try {
     await navigator.clipboard.writeText(text);
     showToast(`${label} kopiert!`);
+    if (triggerBtn) {
+      const original = triggerBtn.dataset.origText || triggerBtn.textContent;
+      triggerBtn.dataset.origText = original;
+      triggerBtn.textContent = '✓ Kopiert';
+      triggerBtn.classList.add('is-copied');
+      clearTimeout(triggerBtn._copyTimer);
+      triggerBtn._copyTimer = setTimeout(() => {
+        triggerBtn.textContent = original;
+        triggerBtn.classList.remove('is-copied');
+      }, 1400);
+    }
   } catch {
     showToast('Kopieren nicht möglich');
   }
@@ -239,28 +296,34 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
 
       <div class="editor-panels" data-mode="split">
         <div class="code-block-wrap" data-panel="css">
-          <span class="code-block-label">CSS (live editierbar)</span>
-          <textarea
-            class="code-editor"
-            data-lang="css"
-            spellcheck="false"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            aria-label="CSS Code für ${escapeHtml(hack.title)}"
-          ></textarea>
+          <span class="code-block-label">CSS · live editierbar</span>
+          <div class="code-editor-stage">
+            <pre class="code-highlight" data-lang="css" aria-hidden="true"><code></code></pre>
+            <textarea
+              class="code-editor"
+              data-lang="css"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-label="CSS Code für ${escapeHtml(hack.title)}"
+            ></textarea>
+          </div>
         </div>
         <div class="code-block-wrap" data-panel="html">
-          <span class="code-block-label">HTML (live editierbar)</span>
-          <textarea
-            class="code-editor"
-            data-lang="html"
-            spellcheck="false"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            aria-label="HTML Code für ${escapeHtml(hack.title)}"
-          ></textarea>
+          <span class="code-block-label">HTML · live editierbar</span>
+          <div class="code-editor-stage">
+            <pre class="code-highlight" data-lang="html" aria-hidden="true"><code></code></pre>
+            <textarea
+              class="code-editor"
+              data-lang="html"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-label="HTML Code für ${escapeHtml(hack.title)}"
+            ></textarea>
+          </div>
         </div>
       </div>
     </div>
@@ -276,11 +339,29 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
   const htmlWrap = split.querySelector('[data-panel="html"]');
   const cssArea = split.querySelector('textarea[data-lang="css"]');
   const htmlArea = split.querySelector('textarea[data-lang="html"]');
+  const cssPre = split.querySelector('pre.code-highlight[data-lang="css"]');
+  const htmlPre = split.querySelector('pre.code-highlight[data-lang="html"]');
+  const cssCodeEl = cssPre.querySelector('code');
+  const htmlCodeEl = htmlPre.querySelector('code');
+
+  const syncHighlight = (area, codeEl, lang) => {
+    codeEl.innerHTML = highlightCode(area.value, lang);
+  };
 
   cssArea.value = code.css;
   htmlArea.value = code.html;
+  syncHighlight(cssArea, cssCodeEl, 'css');
+  syncHighlight(htmlArea, htmlCodeEl, 'html');
 
-  // Hydrate immediately in Studio mode, or lazily via IntersectionObserver on main page
+  cssArea.addEventListener('scroll', () => {
+    cssPre.scrollTop = cssArea.scrollTop;
+    cssPre.scrollLeft = cssArea.scrollLeft;
+  });
+  htmlArea.addEventListener('scroll', () => {
+    htmlPre.scrollTop = htmlArea.scrollTop;
+    htmlPre.scrollLeft = htmlArea.scrollLeft;
+  });
+
   if (isStudio) {
     hydrateIframe(iframe, hack);
   } else if (lazyObserver) {
@@ -319,6 +400,8 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
     startX = e.clientX;
     startWidth = resizable.getBoundingClientRect().width;
     handle.classList.add('is-dragging');
+    resizable.classList.add('is-dragging');
+    widthReadout.classList.add('is-active');
     iframe.style.pointerEvents = 'none';
     handle.setPointerCapture(e.pointerId);
     presetBtns.forEach((b) => b.classList.remove('is-active'));
@@ -335,6 +418,8 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
     if (!dragging) return;
     dragging = false;
     handle.classList.remove('is-dragging');
+    resizable.classList.remove('is-dragging');
+    widthReadout.classList.remove('is-active');
     iframe.style.pointerEvents = '';
   };
   handle.addEventListener('pointerup', stopDrag);
@@ -356,7 +441,6 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
   const updatePreview = debounce(() => {
     state.edits.set(hack.id, { css: cssArea.value, html: htmlArea.value });
     hydrateIframe(iframe, hack);
-    // Sync any other open preview of the same hack (e.g. main page <-> studio)
     document.querySelectorAll(`iframe[data-hack-id="${CSS.escape(hack.id)}"]`).forEach((other) => {
       if (other !== iframe && other.dataset.hydrated === 'true') {
         hydrateIframe(other, hack);
@@ -372,25 +456,34 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
     const end = area.selectionEnd;
     area.value = `${area.value.slice(0, start)}  ${area.value.slice(end)}`;
     area.selectionStart = area.selectionEnd = start + 2;
+    const lang = area.dataset.lang;
+    syncHighlight(area, lang === 'html' ? htmlCodeEl : cssCodeEl, lang);
     updatePreview();
   };
 
-  cssArea.addEventListener('input', updatePreview);
-  htmlArea.addEventListener('input', updatePreview);
+  cssArea.addEventListener('input', () => {
+    syncHighlight(cssArea, cssCodeEl, 'css');
+    updatePreview();
+  });
+  htmlArea.addEventListener('input', () => {
+    syncHighlight(htmlArea, htmlCodeEl, 'html');
+    updatePreview();
+  });
   cssArea.addEventListener('keydown', handleTabKey);
   htmlArea.addEventListener('keydown', handleTabKey);
 
   // Editor action buttons
-  split.querySelector('[data-action="copy-css"]').addEventListener('click', () => {
-    copyText(cssArea.value, 'CSS');
-  });
-  split.querySelector('[data-action="copy-html"]').addEventListener('click', () => {
-    copyText(htmlArea.value, 'HTML');
-  });
+  const copyCssBtn = split.querySelector('[data-action="copy-css"]');
+  const copyHtmlBtn = split.querySelector('[data-action="copy-html"]');
+  copyCssBtn.addEventListener('click', () => copyText(cssArea.value, 'CSS', copyCssBtn));
+  copyHtmlBtn.addEventListener('click', () => copyText(htmlArea.value, 'HTML', copyHtmlBtn));
+
   split.querySelector('[data-action="reset"]').addEventListener('click', () => {
     state.edits.delete(hack.id);
     cssArea.value = hack.css;
     htmlArea.value = hack.html;
+    syncHighlight(cssArea, cssCodeEl, 'css');
+    syncHighlight(htmlArea, htmlCodeEl, 'html');
     hydrateIframe(iframe, hack);
     showToast('Code zurückgesetzt');
   });
@@ -399,18 +492,10 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
 }
 
 // ==========================================================================
-// RENDER FILTERS, TOC & HACK CARDS
+// RENDER FILTERS, TOC, SCROLL-SPY & HACK CARDS
 // ==========================================================================
 function initFilterControls() {
   el.heroCountLabel.textContent = `${HACKS.length} interaktive CSS-Hacks`;
-
-  // Populate Source Dropdown
-  Object.entries(SOURCES).forEach(([key, meta]) => {
-    const opt = document.createElement('option');
-    opt.value = key;
-    opt.textContent = meta.label;
-    el.sourceFilter.appendChild(opt);
-  });
 
   renderCategoryTabs();
 }
@@ -425,7 +510,6 @@ function renderCategoryTabs() {
     </button>`,
     ...CATEGORIES.map(
       (cat) => `<button type="button" class="cat-tab ${state.category === cat.id ? 'is-active' : ''}" data-cat="${cat.id}" role="tab" aria-selected="${state.category === cat.id}">
-        <span aria-hidden="true">${cat.icon}</span>
         <span>${escapeHtml(cat.label)}</span>
         <span class="tab-count">${counts.get(cat.id) || 0}</span>
       </button>`
@@ -435,9 +519,12 @@ function renderCategoryTabs() {
   el.categoryTabs.innerHTML = tabsHtml;
   el.categoryTabs.querySelectorAll('.cat-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.category = btn.dataset.cat;
-      renderCategoryTabs();
-      applyFiltersAndRender();
+      if (state.category === btn.dataset.cat) return;
+      withViewTransition(() => {
+        state.category = btn.dataset.cat;
+        renderCategoryTabs();
+        applyFiltersAndRender();
+      });
     });
   });
 }
@@ -446,12 +533,10 @@ function filterHacks() {
   const q = state.query.trim().toLowerCase();
   return HACKS.filter((hack) => {
     if (state.category !== 'all' && hack.category !== state.category) return false;
-    if (state.source !== 'all' && hack.source !== state.source) return false;
     if (state.support !== 'all' && hack.support !== state.support) return false;
     if (!q) return true;
 
     const cat = categoryMap.get(hack.category);
-    const src = SOURCES[hack.source];
     const haystack = [
       hack.title,
       hack.summary,
@@ -460,7 +545,6 @@ function filterHacks() {
       hack.css,
       ...(hack.tags || []),
       cat?.label || '',
-      src?.label || '',
     ]
       .join(' ')
       .toLowerCase();
@@ -488,11 +572,156 @@ function setupLazyObserver() {
   );
 }
 
+function renderTocSidebar() {
+  const list = state.filteredHacks;
+  const q = state.tocQuery.trim().toLowerCase();
+  el.tocList.innerHTML = '';
+
+  if (el.tocFilterClear) {
+    el.tocFilterClear.hidden = q.length === 0;
+  }
+
+  if (list.length === 0) return;
+
+  // Build flat indexed items matching the main stage numbering
+  const grouped = new Map();
+  CATEGORIES.forEach((cat) => grouped.set(cat.id, []));
+  list.forEach((hack) => {
+    if (!grouped.has(hack.category)) grouped.set(hack.category, []);
+    grouped.get(hack.category).push(hack);
+  });
+
+  const orderedItems = [];
+  let num = 0;
+  for (const cat of CATEGORIES) {
+    const items = grouped.get(cat.id);
+    if (!items || items.length === 0) continue;
+    for (const hack of items) {
+      num += 1;
+      orderedItems.push({ hack, cat, numStr: String(num).padStart(2, '0') });
+    }
+  }
+
+  // FLAT LIST MODE when sidebar filter input has text
+  if (q.length > 0) {
+    const terms = q.split(/\s+/);
+    const matches = orderedItems.filter(({ hack, cat }) => {
+      const hay = [hack.title, hack.summary, hack.oneliner, ...(hack.tags || []), cat.label]
+        .join(' ')
+        .toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+
+    if (matches.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'toc-empty';
+      empty.textContent = 'Keine Treffer';
+      el.tocList.appendChild(empty);
+      return;
+    }
+
+    for (const { hack, numStr } of matches) {
+      const link = document.createElement('a');
+      link.className = 'toc-link';
+      link.href = `#hack-${hack.id}`;
+      link.dataset.hackId = hack.id;
+      link.textContent = `${numStr}. ${hack.title}`;
+      if (state.activeHackId === `hack-${hack.id}`) link.classList.add('is-active');
+      el.tocList.appendChild(link);
+    }
+    return;
+  }
+
+  // ACCORDION MODE when sidebar filter is empty (only 1 category open -> no scrollbar!)
+  let activeCatId = null;
+  if (state.activeHackId) {
+    const activeMatch = orderedItems.find((i) => `hack-${i.hack.id}` === state.activeHackId);
+    if (activeMatch) activeCatId = activeMatch.cat.id;
+  }
+
+  let openedOne = false;
+  for (const cat of CATEGORIES) {
+    const catItems = orderedItems.filter((i) => i.cat.id === cat.id);
+    if (catItems.length === 0) continue;
+
+    const details = document.createElement('details');
+    details.className = 'toc-accordion';
+    details.name = 'toc-acc';
+    details.dataset.catId = cat.id;
+
+    const shouldOpen = activeCatId ? cat.id === activeCatId : !openedOne;
+    if (shouldOpen) {
+      details.open = true;
+      openedOne = true;
+    }
+
+    const summary = document.createElement('summary');
+    summary.className = 'toc-accordion-summary';
+    summary.innerHTML = `<span>${escapeHtml(cat.label)}</span><span class="toc-accordion-count">${catItems.length}</span>`;
+    details.appendChild(summary);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'toc-accordion-items';
+    for (const { hack, numStr } of catItems) {
+      const link = document.createElement('a');
+      link.className = 'toc-link';
+      link.href = `#hack-${hack.id}`;
+      link.dataset.hackId = hack.id;
+      link.textContent = `${numStr}. ${hack.title}`;
+      if (state.activeHackId === `hack-${hack.id}`) link.classList.add('is-active');
+      wrap.appendChild(link);
+    }
+
+    details.appendChild(wrap);
+    el.tocList.appendChild(details);
+  }
+}
+
+function setupTocScrollSpy() {
+  if (tocSpyObserver) tocSpyObserver.disconnect();
+  if (!('IntersectionObserver' in window)) return;
+
+  tocSpyObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const targetId = entry.target.id;
+        if (state.activeHackId === targetId) continue;
+        state.activeHackId = targetId;
+
+        el.tocList.querySelectorAll('.toc-link.is-active').forEach((l) => l.classList.remove('is-active'));
+        const activeLink = el.tocList.querySelector(`.toc-link[href="#${CSS.escape(targetId)}"]`);
+        if (activeLink) {
+          activeLink.classList.add('is-active');
+          const parentAccordion = activeLink.closest('details.toc-accordion');
+          if (parentAccordion && !parentAccordion.open) {
+            parentAccordion.open = true;
+          }
+        }
+      }
+    },
+    { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
+  );
+
+  el.hacksContainer.querySelectorAll('.hack-card').forEach((card) => {
+    tocSpyObserver.observe(card);
+  });
+}
+
+function attachCardSpotlight(headerEl) {
+  if (prefersReducedMotion() || !window.matchMedia('(pointer: fine)').matches) return;
+  headerEl.addEventListener('pointermove', (e) => {
+    const rect = headerEl.getBoundingClientRect();
+    headerEl.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
+    headerEl.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
+  });
+}
+
 function applyFiltersAndRender() {
   state.filteredHacks = filterHacks();
   const list = state.filteredHacks;
 
-  el.resultCounter.textContent = `${list.length} / ${HACKS.length} Tipps`;
+  el.resultCounter.textContent = `${list.length} / ${HACKS.length}`;
   el.hacksContainer.innerHTML = '';
   el.tocList.innerHTML = '';
 
@@ -504,7 +733,6 @@ function applyFiltersAndRender() {
 
   setupLazyObserver();
 
-  // Group filtered hacks by category
   const grouped = new Map();
   CATEGORIES.forEach((cat) => grouped.set(cat.id, []));
   list.forEach((hack) => {
@@ -518,12 +746,6 @@ function applyFiltersAndRender() {
     const items = grouped.get(cat.id);
     if (!items || items.length === 0) continue;
 
-    // Sidebar TOC Group
-    const tocGroup = document.createElement('div');
-    tocGroup.className = 'toc-group';
-    tocGroup.innerHTML = `<div class="toc-group-title"><span>${cat.icon}</span><span>${escapeHtml(cat.label)}</span></div>`;
-
-    // Main Category Section
     const section = document.createElement('section');
     section.className = 'category-section';
     section.id = `cat-${cat.id}`;
@@ -531,7 +753,6 @@ function applyFiltersAndRender() {
     section.innerHTML = `
       <div class="category-heading-bar">
         <h2 class="category-heading" id="heading-${cat.id}">
-          <span aria-hidden="true">${cat.icon}</span>
           <span>${escapeHtml(cat.label)}</span>
         </h2>
         <p class="category-desc">${escapeHtml(cat.description)}</p>
@@ -541,17 +762,8 @@ function applyFiltersAndRender() {
     for (const hack of items) {
       globalIndex += 1;
       const numStr = String(globalIndex).padStart(2, '0');
-      const srcMeta = SOURCES[hack.source] || { label: hack.source };
       const filteredIdx = globalIndex - 1;
 
-      // TOC link
-      const tocLink = document.createElement('a');
-      tocLink.className = 'toc-link';
-      tocLink.href = `#hack-${hack.id}`;
-      tocLink.textContent = `${numStr}. ${hack.title}`;
-      tocGroup.appendChild(tocLink);
-
-      // Hack Card
       const card = document.createElement('article');
       card.className = 'hack-card';
       card.id = `hack-${hack.id}`;
@@ -561,7 +773,6 @@ function applyFiltersAndRender() {
           <div class="hack-title-group">
             <div class="hack-badges">
               <span class="hack-num">#${numStr}</span>
-              <span class="badge-source">${escapeHtml(srcMeta.label)}</span>
               <span class="badge-support" data-level="${escapeHtml(hack.support)}">${escapeHtml(hack.supportLabel)}</span>
             </div>
             <h3 class="hack-title">${escapeHtml(hack.title)}</h3>
@@ -576,11 +787,13 @@ function applyFiltersAndRender() {
               ▶ Präsentieren
             </button>
             <button type="button" class="mini-btn" data-share-id="${escapeHtml(hack.id)}" title="Direktlink kopieren">
-              🔗 Link
+              Link
             </button>
           </div>
         </header>
       `;
+
+      attachCardSpotlight(card.querySelector('.hack-header'));
 
       const { split } = createSplitPlayground(hack);
       card.appendChild(split);
@@ -602,18 +815,21 @@ function applyFiltersAndRender() {
         openStudio(filteredIdx);
       });
 
-      card.querySelector('[data-share-id]').addEventListener('click', () => {
+      const shareBtn = card.querySelector('[data-share-id]');
+      shareBtn.addEventListener('click', () => {
         const url = `${location.origin}${location.pathname}#hack-${hack.id}`;
         history.replaceState(null, '', `#hack-${hack.id}`);
-        copyText(url, 'Direktlink');
+        copyText(url, 'Direktlink', shareBtn);
       });
 
       section.appendChild(card);
     }
 
-    el.tocList.appendChild(tocGroup);
     el.hacksContainer.appendChild(section);
   }
+
+  renderTocSidebar();
+  setupTocScrollSpy();
 }
 
 // ==========================================================================
@@ -625,7 +841,7 @@ function openStudio(index = 0) {
   if (state.filteredHacks.length === 0) return;
   state.studioIndex = Math.max(0, Math.min(index, state.filteredHacks.length - 1));
   state.studioOpen = true;
-  renderStudioSlide();
+  renderStudioSlide(0);
   if (!el.studioDialog.open) {
     el.studioDialog.showModal();
   }
@@ -638,23 +854,29 @@ function closeStudio() {
   }
 }
 
-function renderStudioSlide() {
+function renderStudioSlide(direction = 0) {
   const list = state.filteredHacks;
   const hack = list[state.studioIndex];
   if (!hack) return;
 
   const cat = categoryMap.get(hack.category);
   el.studioCounter.textContent = `${String(state.studioIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
-  el.studioCategory.textContent = cat ? `${cat.icon} ${cat.label}` : hack.category;
+  el.studioCategory.textContent = cat ? cat.label : hack.category;
   el.studioTitle.textContent = hack.title;
   el.studioOneliner.textContent = hack.oneliner;
   el.studioTip.textContent = hack.tip;
 
+  el.studioBody.classList.remove('anim-next', 'anim-prev');
   el.studioBody.innerHTML = '';
   currentStudioPlayground = createSplitPlayground(hack, { isStudio: true });
   el.studioBody.appendChild(currentStudioPlayground.split);
 
-  // Sync studio width preset buttons
+  if (direction > 0) {
+    el.studioBody.classList.add('anim-next');
+  } else if (direction < 0) {
+    el.studioBody.classList.add('anim-prev');
+  }
+
   document.querySelectorAll('[data-studio-width]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.studioWidth === '100%');
   });
@@ -664,13 +886,41 @@ function stepStudio(delta) {
   const len = state.filteredHacks.length;
   if (len === 0) return;
   state.studioIndex = (state.studioIndex + delta + len) % len;
-  renderStudioSlide();
+  renderStudioSlide(delta);
 }
 
 function toggleStudioClean() {
   state.studioClean = !state.studioClean;
   el.studioDialog.classList.toggle('is-clean', state.studioClean);
   el.studioCleanBtn.textContent = state.studioClean ? 'UI zeigen' : 'Clean';
+}
+
+// ==========================================================================
+// SCROLL PROGRESS FALLBACK (Only when CSS animation-timeline: scroll() unsupported)
+// ==========================================================================
+function initScrollProgressFallback() {
+  if (!el.scrollProgress) return;
+  if (CSS.supports('animation-timeline', 'scroll()') || prefersReducedMotion()) return;
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    el.scrollProgress.style.transform = `scaleX(${ratio})`;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  update();
 }
 
 // ==========================================================================
@@ -685,49 +935,64 @@ function bindEvents() {
     }, 120)
   );
 
-  el.sourceFilter.addEventListener('change', (e) => {
-    state.source = e.target.value;
-    applyFiltersAndRender();
-  });
-
   el.supportFilter.addEventListener('change', (e) => {
-    state.support = e.target.value;
-    applyFiltersAndRender();
+    withViewTransition(() => {
+      state.support = e.target.value;
+      applyFiltersAndRender();
+    });
   });
 
   el.resetFiltersBtn.addEventListener('click', () => {
-    state.category = 'all';
-    state.source = 'all';
-    state.support = 'all';
-    state.query = '';
-    el.searchInput.value = '';
-    el.sourceFilter.value = 'all';
-    el.supportFilter.value = 'all';
-    renderCategoryTabs();
-    applyFiltersAndRender();
+    withViewTransition(() => {
+      state.category = 'all';
+      state.support = 'all';
+      state.query = '';
+      el.searchInput.value = '';
+      el.supportFilter.value = 'all';
+      renderCategoryTabs();
+      applyFiltersAndRender();
+    });
   });
 
   document.querySelectorAll('.quick-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       const q = chip.dataset.query || '';
-      state.category = 'all';
-      state.source = 'all';
-      state.support = 'all';
-      state.query = q;
-      el.searchInput.value = q;
-      el.sourceFilter.value = 'all';
-      el.supportFilter.value = 'all';
-      renderCategoryTabs();
-      applyFiltersAndRender();
-      document.getElementById('hacks-stage').scrollIntoView({ behavior: 'smooth' });
+      withViewTransition(() => {
+        state.category = 'all';
+        state.support = 'all';
+        state.query = q;
+        el.searchInput.value = q;
+        el.supportFilter.value = 'all';
+        renderCategoryTabs();
+        applyFiltersAndRender();
+      });
+      document.getElementById('hacks-stage').scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });
   });
 
   el.tocTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   });
 
-  el.themeToggleBtn.addEventListener('click', toggleTheme);
+  if (el.tocFilterInput) {
+    el.tocFilterInput.addEventListener('input', (e) => {
+      state.tocQuery = e.target.value;
+      renderTocSidebar();
+    });
+  }
+
+  if (el.tocFilterClear) {
+    el.tocFilterClear.addEventListener('click', () => {
+      state.tocQuery = '';
+      if (el.tocFilterInput) {
+        el.tocFilterInput.value = '';
+        el.tocFilterInput.focus();
+      }
+      renderTocSidebar();
+    });
+  }
+
+  el.themeToggleBtn.addEventListener('click', (e) => toggleTheme(e));
 
   // Studio controls
   el.studioOpenBtn.addEventListener('click', () => openStudio(0));
@@ -793,7 +1058,7 @@ function bindEvents() {
         const hack = state.filteredHacks[state.studioIndex];
         if (hack) {
           state.edits.delete(hack.id);
-          renderStudioSlide();
+          renderStudioSlide(0);
           showToast('Slide zurückgesetzt');
         }
       }
@@ -804,26 +1069,15 @@ function bindEvents() {
 // ==========================================================================
 // BOOTSTRAP
 // ==========================================================================
-function syncStickyOffsets() {
-  const filterBar = document.querySelector('.filter-bar');
-  if (!filterBar || !('ResizeObserver' in window)) return;
-  const update = () => {
-    const h = Math.ceil(filterBar.getBoundingClientRect().height);
-    if (h > 0) document.documentElement.style.setProperty('--filter-h', `${h}px`);
-  };
-  new ResizeObserver(update).observe(filterBar);
-  update();
-}
-
 initFilterControls();
 bindEvents();
-syncStickyOffsets();
+initScrollProgressFallback();
 applyFiltersAndRender();
 
 // Support deep-link to a specific hack on load (#hack-...)
 if (location.hash.startsWith('#hack-')) {
   const target = document.querySelector(location.hash);
   if (target) {
-    setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 120);
+    setTimeout(() => target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' }), 120);
   }
 }

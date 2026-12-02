@@ -13,11 +13,24 @@
     } catch {}
   </script>
   <title>CSS Hacks — Interaktive Live-Referenz &amp; Studio</title>
-  <meta name="description" content="Die interaktive CSS-Hacks-Sammlung: Links das laufende Ergebnis, rechts editierbares CSS & HTML. Inspiriert von 1linelayouts.com, modern-css-60s, css-cookbook, css-playground &amp; CSS2.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='ui-monospace,monospace' font-weight='800' font-size='28'%3E%7B%3A%7D%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles/main.css">
+  <meta name="description" content="Die interaktive CSS-Hacks-Sammlung: Links das laufende Ergebnis, rechts editierbares CSS &amp; HTML. Inspiriert von 1linelayouts.com, modern-css-60s, css-cookbook, css-playground &amp; CSS2.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230018A8'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='ui-monospace,monospace' font-weight='800' font-size='28'%3E%7B%3A%7D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles/main.css?v=2">
 </head>
 <body>
+  <!-- Scroll-Driven Reading Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle Atmospheric Ambient Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
   <a class="skip-link" href="#hacks-stage">Direkt zu den CSS-Hacks springen</a>
 
   <!-- Top Navigation & Quick-Finder Bar -->
@@ -27,12 +40,12 @@
         <span class="brand-mark" aria-hidden="true">{:}</span>
         <span class="brand-text">
           <strong>CSS Hacks</strong>
-          <small>Live-Labor &amp; Video-Studio</small>
+          <small>Live-Labor &amp; Studio</small>
         </span>
       </a>
 
       <div class="search-wrap" role="search">
-        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/>
           <path d="m20 20-3.5-3.5"/>
         </svg>
@@ -40,7 +53,7 @@
           type="search"
           id="search-input"
           class="search-input"
-          placeholder="Tipp suchen … z. B. zentrieren, clamp, :has, oklch, ellipsis, popover"
+          placeholder="Hack suchen … z. B. zentrieren, clamp, :has, oklch, popover"
           autocomplete="off"
           aria-label="CSS-Hacks durchsuchen"
         >
@@ -49,74 +62,78 @@
 
       <div class="header-actions">
         <button type="button" id="studio-open-btn" class="btn btn-studio" title="YouTube-Präsentationsmodus starten (Taste P)">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="14" rx="2"/>
-            <path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="14" rx="2.5"/>
+            <path d="m10 8.8 5.2 2.7-5.2 2.7V8.8Z" fill="currentColor" stroke="none"/>
             <path d="M8 21h8"/>
           </svg>
-          <span>YouTube-Modus</span>
+          <span>Studio</span>
           <kbd>P</kbd>
         </button>
 
-        <button type="button" id="theme-toggle-btn" class="btn btn-icon" aria-label="Farbschema umschalten" title="Hell / Dunkel umschalten">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
-          </svg>
+        <button type="button" id="theme-toggle-btn" class="btn btn-icon theme-toggle" title="Hell / Dunkel umschalten">
+          <span class="theme-option theme-option-light">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2M12 19.5v2M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42M2.5 12h2M19.5 12h2M6.7 17.3l-1.42 1.42M18.72 5.28l-1.42 1.42"/>
+            </svg>
+            <span class="sr-only">Zum hellen Layout wechseln</span>
+          </span>
+          <span class="theme-option theme-option-dark">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/>
+            </svg>
+            <span class="sr-only">Zum dunklen Layout wechseln</span>
+          </span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Editorial Hero Section -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-inner">
-      <div class="hero-badge">
+      <div class="hero-eyebrow hero-stagger" style="--stagger: 0">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span id="hero-count-label">47 interaktive CSS-Hacks</span> · 100% live editierbar
+        <span id="hero-count-label">64 interaktive CSS-Hacks</span>
+        <span class="eyebrow-sep" aria-hidden="true">·</span>
+        <span>100% live editierbar</span>
       </div>
-      <h1 id="hero-title" class="hero-title">
-        Moderne <span class="gradient-text">CSS Hacks</span><br>
-        zum Anfassen, Testen &amp; Präsentieren.
+
+      <h1 id="hero-title" class="hero-title hero-stagger" style="--stagger: 1">
+        Moderne <span class="hero-accent">CSS Hacks</span><br>
+        zum Anfassen, Testen &amp; <span class="hero-italic">Präsentieren.</span>
       </h1>
-      <p class="hero-lead">
+
+      <p class="hero-lead hero-stagger" style="--stagger: 2">
         Links das <strong>laufende Ergebnis</strong> (stufenlos skalierbar), rechts <strong>CSS &amp; HTML</strong> direkt zum Bearbeiten.
-        Kuratiert aus <code>1linelayouts.com</code>, <code>modern-css-60s</code>, <code>css-cookbook</code>, <code>css-playground</code> &amp; <code>16 New CSS Features</code>.
       </p>
 
       <!-- Quick Problem Chips -->
-      <div class="quick-prompts" aria-label="Schnellsuche nach Problem">
-        <span class="quick-label">Schnell-Tipp:</span>
+      <div class="quick-prompts hero-stagger" style="--stagger: 3" aria-label="Schnellsuche nach Problem">
+        <span class="quick-label">Schnell-Tipp</span>
         <button type="button" class="quick-chip" data-query="zentrieren">Perfekt zentrieren</button>
         <button type="button" class="quick-chip" data-query="grid">Responsive Grid</button>
         <button type="button" class="quick-chip" data-query="ellipsis">Text abschneiden</button>
         <button type="button" class="quick-chip" data-query="ohne js">Ohne JavaScript</button>
         <button type="button" class="quick-chip" data-query="oklch">Moderne Farben</button>
+        <button type="button" class="quick-chip" data-query="css-variables">CSS Variables</button>
+        <button type="button" class="quick-chip" data-query="currentcolor">currentColor</button>
         <button type="button" class="quick-chip" data-query="scroll">Scroll-Animation</button>
         <button type="button" class="quick-chip" data-query=":has">:has() Selektor</button>
       </div>
     </div>
   </section>
 
-  <!-- Sticky Category & Source Filter Bar -->
-  <nav class="filter-bar" aria-label="Kategorien und Quellen filtern">
+  <!-- Sticky Category & Support Filter Bar -->
+  <nav class="filter-bar" aria-label="Kategorien und Browser-Support filtern">
     <div class="filter-inner">
       <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Kategorien">
         <!-- Populated by JS -->
       </div>
 
       <div class="filter-meta">
-        <label class="source-select-wrap">
-          <span class="sr-only">Quelle filtern</span>
-          <select id="source-filter" class="source-select" aria-label="Nach Quelle filtern">
-            <option value="all">Alle Quellen</option>
-          </select>
-        </label>
-
-        <label class="support-select-wrap">
+        <label class="select-wrap">
           <span class="sr-only">Browser-Support filtern</span>
           <select id="support-filter" class="source-select" aria-label="Nach Browser-Support filtern">
             <option value="all">Alle Support-Stufen</option>
@@ -138,8 +155,26 @@
         <span>Inhaltsverzeichnis</span>
         <button type="button" id="toc-collapse-all" class="toc-mini-btn" title="Nach oben">↑ Top</button>
       </div>
+      <div class="toc-filter-wrap">
+        <svg class="toc-filter-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input
+          type="text"
+          id="toc-filter-input"
+          class="toc-filter-input"
+          placeholder="Liste filtern …"
+          autocomplete="off"
+          aria-label="Inhaltsverzeichnis filtern"
+        >
+        <button type="button" id="toc-filter-clear" class="toc-filter-clear" aria-label="Filter leeren" title="Filter leeren" hidden>✕</button>
+      </div>
       <div class="toc-list" id="toc-list">
         <!-- Populated by JS -->
+      </div>
+      <div class="toc-footer">
+        <a href="https://krocon.de" target="_blank" rel="noopener" class="toc-impressum">Impressum</a>
       </div>
     </aside>
 
@@ -149,36 +184,74 @@
       </div>
 
       <div id="empty-state" class="empty-state" hidden>
-        <p class="empty-icon" aria-hidden="true">🔍</p>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+            <path d="M8.5 11h5"/>
+          </svg>
+        </div>
         <h2>Kein CSS-Hack gefunden</h2>
-        <p>Versuche einen anderen Suchbegriff oder setze die Filter zurück.</p>
+        <p>Versuche einen anderen Suchbegriff oder setze die aktiven Filter zurück.</p>
         <button type="button" id="reset-filters-btn" class="btn btn-primary">Filter zurücksetzen</button>
+      </div>
+      <footer class="resources-footer" aria-labelledby="resources-heading">
+        <div class="resources-header">
+          <h2 id="resources-heading" class="resources-title">Wichtige CSS-Links</h2>
+          <p class="resources-desc">Referenzen, Browser-Support und aktuelle Spezifikationen zum Nachschlagen.</p>
+        </div>
+        <ul class="resources-list">
+          <li>
+            <a href="https://caniuse.com/" target="_blank" rel="noopener noreferrer" class="resource-link">
+              <span class="resource-name">Can I use <span class="resource-arrow" aria-hidden="true">↗</span></span>
+              <span class="resource-meta">Browser-Support für CSS- &amp; Web-Features prüfen</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer" class="resource-link">
+              <span class="resource-name">MDN Web Docs <span class="resource-arrow" aria-hidden="true">↗</span></span>
+              <span class="resource-meta">Offizielle CSS-Referenz, Beispiele &amp; Guides</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://web.dev/baseline" target="_blank" rel="noopener noreferrer" class="resource-link">
+              <span class="resource-name">Web Platform Baseline <span class="resource-arrow" aria-hidden="true">↗</span></span>
+              <span class="resource-meta">Status für Widely &amp; Newly Available Features</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.w3.org/Style/CSS/current-work" target="_blank" rel="noopener noreferrer" class="resource-link">
+              <span class="resource-name">W3C CSS Specs <span class="resource-arrow" aria-hidden="true">↗</span></span>
+              <span class="resource-meta">Aktuelle CSS-Spezifikationen &amp; Working Drafts</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://css-tricks.com/guides/" target="_blank" rel="noopener noreferrer" class="resource-link">
+              <span class="resource-name">CSS-Tricks Guides <span class="resource-arrow" aria-hidden="true">↗</span></span>
+              <span class="resource-meta">Kompakte Spickzettel zu Grid, Flexbox &amp; mehr</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://developer.chrome.com/docs/css-ui" target="_blank" rel="noopener noreferrer" class="resource-link">
+              <span class="resource-name">Chrome CSS &amp; UI <span class="resource-arrow" aria-hidden="true">↗</span></span>
+              <span class="resource-meta">Artikel &amp; Demos zu neuen CSS- und UI-APIs</span>
+            </a>
+          </li>
+        </ul>
+      </footer>
+
+      <div class="mobile-impressum">
+        <a href="https://krocon.de" target="_blank" rel="noopener">Impressum</a>
       </div>
     </main>
   </div>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <strong>CSS Hacks Studio</strong> · Erstellt für schnelles Nachschlagen &amp; YouTube-Tutorials.
-      </div>
-      <div class="footer-links">
-        <a href="https://1linelayouts.com/" target="_blank" rel="noopener">1linelayouts.com</a>
-        <a href="https://github.com/krocon/css-cookbook" target="_blank" rel="noopener">css-cookbook</a>
-        <a href="https://github.com/krocon/modern-css-60s" target="_blank" rel="noopener">modern-css-60s</a>
-        <a href="https://github.com/krocon/css-playground" target="_blank" rel="noopener">css-playground</a>
-        <a href="https://github.com/krocon/css" target="_blank" rel="noopener">krocon/css</a>
-      </div>
-    </div>
-  </footer>
 
   <!-- YouTube / Studio Presentation Mode Dialog -->
   <dialog id="studio-dialog" class="studio-dialog" aria-labelledby="studio-title">
     <div class="studio-shell">
       <header class="studio-topbar">
         <div class="studio-meta">
-          <span class="studio-counter" id="studio-counter">01 / 47</span>
+          <span class="studio-counter" id="studio-counter">01 / 64</span>
           <span class="studio-category-pill" id="studio-category">Layout</span>
           <h2 class="studio-title" id="studio-title">Super Centered</h2>
           <code class="studio-oneliner" id="studio-oneliner">place-items: center;</code>
@@ -192,7 +265,7 @@
           <button type="button" id="studio-prev-btn" class="btn btn-ghost" title="Vorheriger Hack (←)">← Zurück</button>
           <button type="button" id="studio-next-btn" class="btn btn-ghost" title="Nächster Hack (→)">Weiter →</button>
           <button type="button" id="studio-clean-btn" class="btn btn-ghost" title="Clean Recording View umschalten (C)">Clean</button>
-          <button type="button" id="studio-close-btn" class="btn btn-ghost" title="Schließen (Esc)">✕</button>
+          <button type="button" id="studio-close-btn" class="btn btn-icon btn-ghost" title="Schließen (Esc)" aria-label="Studio schließen">✕</button>
         </div>
       </header>
 
@@ -203,7 +276,7 @@
       <footer class="studio-footer">
         <span id="studio-tip" class="studio-tip"></span>
         <span class="studio-shortcuts">
-          <kbd>←</kbd>/<kbd>→</kbd> Slide · <kbd>R</kbd> Reset · <kbd>C</kbd> Clean · <kbd>Esc</kbd> Beenden
+          <kbd>←</kbd><kbd>→</kbd> Slide · <kbd>R</kbd> Reset · <kbd>C</kbd> Clean · <kbd>Esc</kbd> Beenden
         </span>
       </footer>
     </div>
@@ -212,6 +285,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/app.js?v=2"></script>
 </body>
 </html>

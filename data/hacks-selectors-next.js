@@ -142,7 +142,7 @@ export const SELECTOR_HACKS = [
 
 @layer utilities {
   .is-accent {
-    background: #10b981;
+    background: #00A82D;
     color: white;
   }
 }
@@ -154,7 +154,7 @@ export const SELECTOR_HACKS = [
     border-radius: 10px;
     border: none;
     font-weight: 700;
-    background: #ef4444;
+    background: #e00034;
     color: white;
   }
 }`,
@@ -169,14 +169,18 @@ export const SELECTOR_HACKS = [
     source: 'modern-css-60s',
     support: 'newly',
     supportLabel: 'Chrome / Edge / Safari / FF 146',
-    oneliner: '@scope (.card) to (.slot) { p { color: var(--accent); } }',
+    oneliner: '@scope (.card) to (.slot) { p { color: #00A82D; } }',
     summary: 'Begrenzt Styles exakt auf eine Komponente und stoppt automatisch an einer unteren Grenze („Donut Scope“), ohne verschachtelte Fremd-Inhalte zu überschreiben.',
     tip: 'Tipp: @scope berücksichtigt außerdem Baum-Nähe (Proximity) — ideal für verschachtelte Light/Dark-Inseln.',
     tags: ['@scope', 'donut scope', 'scoping', 'komponenten', 'architektur'],
-    css: `@scope (.card) to (.nested-slot) {
+    css: `p {
+  color: #e00034;
+  font-weight: 700;
+}
+
+@scope (.card) to (.nested-slot) {
   p {
-    color: var(--accent);
-    font-weight: 700;
+    color: #00A82D;
   }
 }
 
@@ -266,10 +270,10 @@ export const NEXT_HACKS = [
   transition: corner-shape 0.35s ease, transform 0.25s ease;
 }
 
-.squircle { background: #4f46e5; corner-shape: squircle; }
-.scoop    { background: #ec4899; corner-shape: scoop; }
-.bevel    { background: #0891b2; corner-shape: bevel; }
-.notch    { background: #f59e0b; corner-shape: notch; }
+.squircle { background: #0018a8; corner-shape: squircle; }
+.scoop    { background: #e00034; corner-shape: scoop; }
+.bevel    { background: #0098db; corner-shape: bevel; }
+.notch    { background: #002244; corner-shape: notch; }
 
 .box:hover {
   corner-shape: round;
@@ -297,7 +301,7 @@ export const NEXT_HACKS = [
   --tip: 24px;
   padding: 1rem 2.5rem 1rem 1.5rem;
   border: none;
-  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  background: var(--accent);
   color: white;
   font-weight: 800;
   font-size: 1rem;
@@ -391,9 +395,9 @@ export const NEXT_HACKS = [
   text-align: center;
 }
 
-.s1 { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
-.s2 { background: linear-gradient(135deg, #0891b2, #10b981); }
-.s3 { background: linear-gradient(135deg, #ec4899, #f59e0b); }`,
+.s1 { background: #0018a8; }
+.s2 { background: #007096; }
+.s3 { background: #00a3e0; }`,
     html: `<div class="carousel">
   <div class="slide s1">Slide 1 — Wisch / Scroll →</div>
   <div class="slide s2">Slide 2 — Rastet exakt ein!</div>
@@ -424,19 +428,21 @@ export const NEXT_HACKS = [
   flex: 1 1 110px;
   padding: 1rem;
   border-radius: 8px;
-  color: #0f172a;
+  color: #fff;
   font-weight: 700;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
-  /* Fallback + natives CSS random() */
-  background: hsl(var(--fallback-h, 48) 95% 75%);
-  background: hsl(random(0, 360, 45) 90% 78%);
+  box-shadow: 0 8px 18px rgba(12, 35, 64, 0.16);
+  /* Fallback + natives CSS random() für organische Drehung */
   rotate: var(--fallback-r, -2deg);
   rotate: random(-7deg, 7deg);
-}`,
+}
+
+.note:nth-child(1) { background: #0C2340; }
+.note:nth-child(2) { background: #00A3E0; }
+.note:nth-child(3) { background: #4AC9E3; color: #0C2340; }`,
     html: `<div class="board">
-  <div class="note" style="--fallback-h: 48; --fallback-r: -3deg">Notiz A</div>
-  <div class="note" style="--fallback-h: 160; --fallback-r: 2.5deg">Notiz B</div>
-  <div class="note" style="--fallback-h: 330; --fallback-r: -2deg">Notiz C</div>
+  <div class="note" style="--fallback-r: -3deg">Notiz A</div>
+  <div class="note" style="--fallback-r: 2.5deg">Notiz B</div>
+  <div class="note" style="--fallback-r: -2deg">Notiz C</div>
 </div>`
   }
 ];

@@ -26,7 +26,8 @@ export const TYPOGRAPHY_HACKS = [
   inline-size: 42px;
   block-size: 42px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  background: var(--accent);
+  color: #fff;
   display: grid;
   place-items: center;
 }
@@ -63,7 +64,7 @@ export const TYPOGRAPHY_HACKS = [
   font-weight: 700;
 }`,
     html: `<div class="row">
-  <div class="avatar">🍝</div>
+  <div class="avatar">UI</div>
   <div class="info">
     <div class="one-line">Hausgemachte Tagliatelle mit gerösteten Tomaten, frischem Basilikum &amp; Parmesan</div>
     <div class="two-lines">Mehrzeiliger Beschreibungstext, der nach exakt zwei Zeilen sauber abgeschnitten wird, egal wie breit der Container gerade gezogen wird.</div>
@@ -168,35 +169,45 @@ export const TYPOGRAPHY_HACKS = [
     css: `.compare {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: start;
   gap: 0.85rem;
 }
 
 .stack {
-  border: 2px solid var(--accent);
+  border: 2px solid #0018a8;
   border-radius: 12px;
   background: var(--surface-2);
+  overflow: hidden;
 }
 
 .stack.trimmed {
   margin-trim: block;
+  border-color: #e00034;
 }
 
 .stack p {
-  margin-block: 1.5rem;
+  margin-block: 1.4rem;
   margin-inline: 0.75rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.55rem 0.8rem;
   border-radius: 8px;
-  background: color-mix(in oklch, var(--accent) 18%, var(--surface));
+  background: #0098db;
+  color: #fff;
   font-weight: 600;
+}
+
+.stack.trimmed p {
+  background: #0018a8;
 }`,
     html: `<div class="compare">
   <div class="stack">
-    <p>Ohne Trim (1)</p>
-    <p>Ohne Trim (2)</p>
+    <p>Ohne Trim — Item 1</p>
+    <p>Ohne Trim — Item 2</p>
+    <p>Ohne Trim — Item 3</p>
   </div>
   <div class="stack trimmed">
-    <p>margin-trim: block (1)</p>
-    <p>margin-trim: block (2)</p>
+    <p>margin-trim: block — Item 1</p>
+    <p>margin-trim: block — Item 2</p>
+    <p>margin-trim: block — Item 3</p>
   </div>
 </div>`
   },
@@ -207,12 +218,12 @@ export const TYPOGRAPHY_HACKS = [
     source: 'css2',
     support: 'newly',
     supportLabel: 'Firefox / Chrome / Safari',
-    oneliner: 'list-style-type: symbols(cyclic "🔥" "⚡" "✨");',
-    summary: 'Aus dem CSS2-Video: Ersetzt langweilige Aufzählungspunkte direkt per CSS-Funktion durch rotierende Emojis, Symbole oder eigene Marker.',
+    oneliner: 'list-style-type: symbols(cyclic "→" "•" "◆");',
+    summary: 'Aus dem CSS2-Video: Ersetzt Standard-Aufzählungspunkte direkt per CSS-Funktion durch rotierende typografische Zeichen oder eigene Marker.',
     tip: 'Tipp: Unterstützt cyclic, fixed, symbolic, alphabetic und numeric! Mit ::marker kannst du zusätzlich Farbe & Größe stylen.',
-    tags: ['symbols', 'list-style', 'marker', 'listen', 'emoji', 'css2'],
+    tags: ['symbols', 'list-style', 'marker', 'listen', 'css2'],
     css: `.fancy-list {
-  list-style-type: symbols(cyclic "🔥 " "⚡ " "✨ ");
+  list-style-type: symbols(cyclic "→ " "• " "◆ ");
   padding-inline-start: 2rem;
   display: grid;
   gap: 0.55rem;
@@ -220,7 +231,8 @@ export const TYPOGRAPHY_HACKS = [
 }
 
 .fancy-list li::marker {
-  font-size: 1.15em;
+  color: var(--accent);
+  font-size: 1.05em;
 }`,
     html: `<ul class="fancy-list">
   <li>Kein extra HTML-Span für Icons nötig</li>
@@ -378,7 +390,7 @@ details p {
   background: rgba(15, 23, 42, 0.45);
   backdrop-filter: blur(4px);
 }`,
-    html: `<button class="trigger" popovertarget="info-pop">✨ Popover öffnen (0 JS)</button>
+    html: `<button class="trigger" popovertarget="info-pop">Popover öffnen (0 JS)</button>
 
 <div id="info-pop" popover>
   <h3>Top-Layer Popover</h3>
@@ -535,12 +547,12 @@ input:user-valid {
     source: 'modern-css-60s',
     support: 'widely',
     supportLabel: 'Baseline Widely',
-    oneliner: 'accent-color: #ec4899;',
+    oneliner: 'accent-color: #E57200;',
     summary: 'Färbt native Checkboxen, Radio-Buttons, Range-Slider und Progress-Bars in deiner Markenfarbe — inklusive automatischem Kontrast-Häkchen.',
     tip: 'Tipp: Erspart dir fehleranfällige Custom-Checkbox-Nachbauten und behält 100% native Barrierefreiheit.',
     tags: ['accent-color', 'checkbox', 'radio', 'range', 'slider', 'formular'],
     css: `.controls {
-  accent-color: #ec4899;
+  accent-color: #E57200;
   display: grid;
   gap: 0.85rem;
   padding: 1.1rem;

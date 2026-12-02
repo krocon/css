@@ -83,7 +83,7 @@ export const MOTION_HACKS = [
   position: sticky;
   inset-block-start: 0;
   block-size: 6px;
-  background: linear-gradient(90deg, #4f46e5, #06b6d4, #ec4899);
+  background: var(--accent);
   transform-origin: 0 50%;
   scale: 0 1;
   animation: grow-progress linear forwards;
@@ -102,12 +102,12 @@ export const MOTION_HACKS = [
     html: `<div class="scroller">
   <div class="progress-bar"></div>
   <div class="article">
-    <strong>👇 Scrolle hier nach unten!</strong>
+    <strong>Scrolle hier nach unten</strong>
     <p>Absatz 1 — Die Scroll-Timeline treibt die CSS-Animation nativ ohne Scroll-Listener an.</p>
     <p>Absatz 2 — Kein requestAnimationFrame, kein Scroll-Jank, flüssig auf dem Compositor.</p>
     <p>Absatz 3 — Funktioniert auch mit view() für Reveal-Effekte beim Einblenden.</p>
     <p>Absatz 4 — Fast am Ende angelangt…</p>
-    <p>Absatz 5 — 100% erreicht! 🎉</p>
+    <p>Absatz 5 — 100% erreicht!</p>
   </div>
 </div>`
   },
@@ -163,7 +163,7 @@ export const MOTION_HACKS = [
     support: 'experimental',
     supportLabel: 'Chrome / Edge 138+',
     oneliner: 'animation-delay: calc(sibling-index() * 90ms);',
-    summary: 'Aus dem CSS2-Video: Jedes Kind kennt automatisch seinen Index und die Gesamtanzahl — perfekt für gestaffelte Animationen & Regenbogen-Balken ohne Inline-Styles.',
+    summary: 'Aus dem CSS2-Video: Jedes Kind kennt automatisch seinen Index und die Gesamtanzahl — perfekt für gestaffelte Animationen & abgestufte Balken ohne Inline-Styles.',
     tip: 'Tipp: sibling-index() startet bei 1 (nicht 0). Ideal für Stagger-Delays, aufgefächerte Karten oder gestapelte Avatare!',
     tags: ['sibling-index', 'sibling-count', 'stagger', 'bars', 'animation', 'css2'],
     css: `.bars {
@@ -182,7 +182,11 @@ export const MOTION_HACKS = [
   /* Fallback + modernes sibling-index() */
   block-size: 50%;
   block-size: calc(sibling-index() * 28px);
-  background: hsl(calc(360 / sibling-count() * sibling-index()) 82% 58%);
+  background: color-mix(
+    in oklab,
+    #0018a8 calc(100% * sibling-index() / sibling-count()),
+    #4ac9e3
+  );
   animation: pop 1.6s ease-in-out infinite alternate;
   animation-delay: calc(sibling-index() * 110ms);
 }
@@ -525,6 +529,1040 @@ export const COLOR_HACKS = [
   <span class="chip" style="--bg: #7e22ce">Purple</span>
   <span class="chip" style="--bg: #f8fafc">Fast Weiß</span>
   <span class="chip" style="--bg: #111827">Fast Schwarz</span>
+</div>`
+  },
+  {
+    id: 'currentcolor-basics',
+    title: 'currentColor: Farbe automatisch vererben',
+    category: 'colors',
+    source: 'kulturbanause-currentcolor',
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'border: 2px solid currentColor; fill: currentColor;',
+    summary: 'Das älteste dynamische Farb-Keyword in CSS: currentColor berechnet selbst keine neue Farbe, sondern liefert die aktuelle color-Farbe als Ausgangswert für Rahmen, Schatten, Outlines und SVG-Icons.',
+    tip: 'Tipp: Ändere nur die eine color-Zeile (z. B. bei :hover oder für Varianten) — Icon, Border und Text-Decoration passen sich sofort automatisch an.',
+    tags: ['currentcolor', 'svg', 'border', 'vererbung', 'kulturbanause', 'farben'],
+    css: `.stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.notice {
+  /* Einzige Farbangabe — alles andere nutzt currentColor */
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 2px solid currentColor;
+  background: var(--surface);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.notice:hover {
+  color: #7c3aed;
+  transform: translateY(-2px);
+}
+
+.notice svg {
+  flex: none;
+  stroke: currentColor;
+}
+
+.notice a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+
+.notice.success { color: #15803d; }
+.notice.danger  { color: #dc2626; }`,
+    html: `<div class="stack">
+  <div class="notice">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>
+    <span>Info-Box: Rahmen &amp; SVG-Icon erben <code>currentColor</code> (hover mich!).</span>
+  </div>
+  <div class="notice success">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+    <span>Erfolg: Nur <code>color: #15803d</code> überschrieben.</span>
+  </div>
+  <div class="notice danger">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 7v4m0 3h.01"/></svg>
+    <span>Warnung: Nur <code>color: #dc2626</code> gesetzt — <a href="#top">Details</a>.</span>
+  </div>
+</div>`
+  },
+  {
+    id: 'currentcolor-color-mix',
+    title: 'currentColor + color-mix(): Heller & Dunkler',
+    category: 'colors',
+    source: 'kulturbanause-currentcolor',
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: '--lighter: color-mix(in srgb, currentColor, white 20%);',
+    summary: 'Die einfachste Methode für Farbvarianten aus einer Basisfarbe: currentColor liefert die aktuelle Farbe, color-mix() mischt automatisch einen konfigurierbaren Weiß- oder Schwarzanteil hinzu.',
+    tip: 'Tipp: Probiere neben in srgb auch in oklab für wahrnehmungsgerechte Mischungen (bei Neutralfarben wie white/black aber in oklch vermeiden).',
+    tags: ['currentcolor', 'color-mix', 'tints', 'shades', 'heller', 'dunkler', 'kulturbanause'],
+    css: `.demo {
+  --base: #2563eb;
+  --mix: 20%;
+  color: var(--base);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.card {
+  padding: 1rem 0.75rem;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+}
+
+/* 20% heller / Original / 20% dunkler direkt aus currentColor */
+.lighter {
+  background: color-mix(in srgb, currentColor, white var(--mix));
+}
+
+.original {
+  background: currentColor;
+}
+
+.darker {
+  background: color-mix(in srgb, currentColor, black var(--mix));
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+}`,
+    html: `<div class="demo" id="mix-demo">
+  <div class="controls">
+    <label>Basisfarbe
+      <input type="color" value="#2563eb" oninput="document.getElementById('mix-demo').style.setProperty('--base', this.value)">
+    </label>
+    <label>Mischanteil: <strong id="mix-val">20%</strong>
+      <input type="range" min="5" max="75" value="20" oninput="document.getElementById('mix-demo').style.setProperty('--mix', this.value + '%'); document.getElementById('mix-val').textContent = this.value + '%'">
+    </label>
+  </div>
+  <div class="swatches">
+    <div class="card lighter"><span class="pill">Heller</span></div>
+    <div class="card original"><span class="pill">Original</span></div>
+    <div class="card darker"><span class="pill">Dunkler</span></div>
+  </div>
+</div>`
+  },
+  {
+    id: 'currentcolor-transparency',
+    title: 'currentColor + Transparenz (Flächen, Rahmen, Schatten)',
+    category: 'colors',
+    source: 'kulturbanause-currentcolor',
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'background: color-mix(in srgb, currentColor 10%, transparent);',
+    summary: 'Ideal für dezente Flächen, Hover-Hintergründe, feine Rahmen und farbige Schatten: Eine einzige color-Angabe erzeugt alle abgestuften Transparenzen ohne separate RGBA-Werte.',
+    tip: 'Tipp: Fahre über die Karten — der Hover-Zustand erhöht den Hintergrund-Anteil einfach von 10% auf 18%.',
+    tags: ['currentcolor', 'color-mix', 'transparent', 'alpha', 'shadow', 'hover', 'kulturbanause'],
+    css: `.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.8rem;
+}
+
+.element {
+  color: #2563eb;
+  padding: 1rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, currentColor 20%, transparent);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.element:hover {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  box-shadow: 0 6px 16px color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.element p {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.element.green { color: #16a34a; }
+.element.amber { color: #d97706; }`,
+    html: `<div class="grid">
+  <div class="element">
+    <strong>Info (#2563eb)</strong>
+    <p>10% Fläche · 30% Border · 20% Shadow</p>
+  </div>
+  <div class="element green">
+    <strong>Erfolg (#16a34a)</strong>
+    <p>Gleiche Klasse, nur <code>color</code> geändert.</p>
+  </div>
+  <div class="element amber">
+    <strong>Hinweis (#d97706)</strong>
+    <p>Kein einziger extra RGB/Alpha-Wert nötig.</p>
+  </div>
+</div>`
+  },
+  {
+    id: 'currentcolor-inverse-rgb',
+    title: 'currentColor: Echte RGB-Invertierung vs. Aufhellung',
+    category: 'colors',
+    source: 'kulturbanause-currentcolor',
+    support: 'newly',
+    supportLabel: 'Baseline Newly',
+    oneliner: 'rgb(from currentColor calc(255 - r) calc(255 - g) calc(255 - b))',
+    summary: 'Zeigt den Unterschied zwischen zwei Ansätzen: color-mix() mit Weiß hellt nur auf, während Relative Color Syntax mit calc(255 - r/g/b) die echte mathematische RGB-Komplementärfarbe berechnet.',
+    tip: 'Tipp: Wähle oben eine andere Basisfarbe — bei Blau (#2563eb) ergibt die echte RGB-Invertierung ein warmes Gelb-Orange!',
+    tags: ['currentcolor', 'relative colors', 'inverse', 'rgb', 'komplementär', 'kulturbanause'],
+    css: `.demo {
+  --base: #2563eb;
+  color: var(--base);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.swatch {
+  padding: 1rem 0.65rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 0.35rem;
+  place-items: center;
+  text-align: center;
+}
+
+.orig {
+  background: currentColor;
+}
+
+/* A. Nur eine Aufhellung, keine echte Invertierung */
+.mix-white {
+  background: color-mix(in srgb, currentColor, white);
+}
+
+/* B. Echte RGB-Invertierung per relativer Farbsyntax */
+.rgb-inverse {
+  background: rgb(
+    from currentColor
+    calc(255 - r)
+    calc(255 - g)
+    calc(255 - b)
+  );
+}
+
+.tag {
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}`,
+    html: `<div class="demo" id="inv-demo">
+  <label class="picker">Basisfarbe testen:
+    <input type="color" value="#2563eb" oninput="document.getElementById('inv-demo').style.setProperty('--base', this.value)">
+  </label>
+  <div class="compare">
+    <div class="swatch orig"><span class="tag">Original</span></div>
+    <div class="swatch mix-white"><span class="tag">A. Mix + Weiß (Aufhellung)</span></div>
+    <div class="swatch rgb-inverse"><span class="tag">B. RGB-Invertierung</span></div>
+  </div>
+</div>`
+  },
+  {
+    id: 'currentcolor-hsl-lightness',
+    title: 'currentColor + HSL: Helligkeit gezielt berechnen',
+    category: 'colors',
+    source: 'kulturbanause-currentcolor',
+    support: 'newly',
+    supportLabel: 'Baseline Newly',
+    oneliner: 'hsl(from currentColor h s calc(l + 15))',
+    summary: 'Noch eleganter mit relativen HSL-Farbwerten: Du veränderst gezielt nur die Helligkeit (l), während Farbton (h) und Sättigung (s) exakt erhalten bleiben — inklusive @supports-Fallback.',
+    tip: 'Tipp: Mit @supports (color: hsl(from red h s l)) sicherst du ältere Browser sauber ab. Mehr dazu bei MDN: Relative Farben.',
+    tags: ['currentcolor', 'hsl', 'relative colors', 'lightness', '@supports', 'kulturbanause'],
+    css: `.demo {
+  --base: #2563eb;
+  color: var(--base);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 0.5rem;
+}
+
+.step {
+  padding: 0.85rem 0.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  text-align: center;
+  /* Fallback für ältere Browser */
+  background: currentColor;
+}
+
+@supports (color: hsl(from red h s l)) {
+  .light      { background: hsl(from currentColor h s 95%); }
+  .lighter    { background: hsl(from currentColor h s calc(l + 15)); }
+  .base       { background: currentColor; }
+  .darker     { background: hsl(from currentColor h s calc(l - 15)); }
+  .half-light { background: hsl(from currentColor h s calc(l * 0.5)); }
+  .dark       { background: hsl(from currentColor h s 10%); }
+}
+
+.label {
+  display: inline-block;
+  padding: 0.18rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.76);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}`,
+    html: `<div class="demo" id="hsl-demo">
+  <label class="picker">Basisfarbe:
+    <input type="color" value="#2563eb" oninput="document.getElementById('hsl-demo').style.setProperty('--base', this.value)">
+  </label>
+  <div class="scale">
+    <div class="step light"><span class="label">l = 95%</span></div>
+    <div class="step lighter"><span class="label">l + 15</span></div>
+    <div class="step base"><span class="label">Original</span></div>
+    <div class="step darker"><span class="label">l - 15</span></div>
+    <div class="step half-light"><span class="label">l * 0.5</span></div>
+    <div class="step dark"><span class="label">l = 10%</span></div>
+  </div>
+</div>`
+  },
+  {
+    id: 'currentcolor-channel-math',
+    title: 'currentColor: Kanal-Tausch, Sättigung, Alpha & Hue',
+    category: 'colors',
+    source: 'kulturbanause-currentcolor',
+    support: 'newly',
+    supportLabel: 'Baseline Newly',
+    oneliner: 'hsl(from currentColor calc(h + 180) s l)',
+    summary: 'Das volle Potenzial relativer Farbsyntax mit currentColor: RGB-Kanäle tauschen (b g r), Sättigung skalieren, Graustufen bilden, Alpha halbieren oder den Farbton um +30° / +180° drehen.',
+    tip: 'Tipp: Mit rgb(from currentColor r g b / calc(alpha * 0.5)) halbierst du sogar eine bereits vorhandene Transparenz dynamisch.',
+    tags: ['currentcolor', 'relative colors', 'hue', 'saturation', 'alpha', 'grayscale', 'kulturbanause'],
+    css: `.demo {
+  --base: #2563eb;
+  color: var(--base);
+  display: grid;
+  gap: 0.8rem;
+}
+
+.picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.55rem;
+}
+
+.tile {
+  padding: 0.75rem 0.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+/* RGB-Kanäle vertauschen (Rot <-> Blau) */
+.swap-rb   { background: rgb(from currentColor b g r); }
+/* Sättigung erhöhen, reduzieren & Graustufe */
+.sat-up    { background: hsl(from currentColor h calc(s * 1.5) l); }
+.sat-down  { background: hsl(from currentColor h calc(s * 0.5) l); }
+.grayscale { background: hsl(from currentColor h 0% l); }
+/* Transparenz dynamisch setzen */
+.alpha-50  { background: rgb(from currentColor r g b / 0.5); }
+.alpha-dyn { background: rgb(from currentColor r g b / calc(alpha * 0.5)); }
+/* Farbton verschieben: +180° Komplementär & +30° Analog */
+.hue-180   { background: hsl(from currentColor calc(h + 180) s l); }
+.hue-30    { background: hsl(from currentColor calc(h + 30) s l); }
+
+.chip {
+  display: inline-block;
+  padding: 0.18rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}`,
+    html: `<div class="demo" id="math-demo">
+  <label class="picker">Basisfarbe:
+    <input type="color" value="#2563eb" oninput="document.getElementById('math-demo').style.setProperty('--base', this.value)">
+  </label>
+  <div class="grid">
+    <div class="tile swap-rb"><span class="chip">RGB → BGR</span></div>
+    <div class="tile sat-up"><span class="chip">Sättigung ×1.5</span></div>
+    <div class="tile sat-down"><span class="chip">Sättigung ×0.5</span></div>
+    <div class="tile grayscale"><span class="chip">Graustufe (0%)</span></div>
+    <div class="tile alpha-50"><span class="chip">Alpha 0.5</span></div>
+    <div class="tile alpha-dyn"><span class="chip">alpha × 0.5</span></div>
+    <div class="tile hue-180"><span class="chip">Hue +180°</span></div>
+    <div class="tile hue-30"><span class="chip">Hue +30°</span></div>
+  </div>
+</div>`
+  },
+  {
+    id: 'currentcolor-design-system',
+    title: 'Automatisches Farb-Design-System mit currentColor',
+    category: 'colors',
+    source: 'kulturbanause-currentcolor',
+    support: 'newly',
+    supportLabel: 'Baseline Newly',
+    oneliner: 'currentColor + color-mix() + relative hsl() + light-dark()',
+    summary: 'Komplettes Komponenten-Rezept ohne JavaScript: Aus einer einzigen Basisfarbe (sogar per light-dark() adaptiv) entstehen automatisch Soft-Background, Border, Hover-, Active-, Muted- und Inverse-Zustände.',
+    tip: 'Tipp: Kombiniere currentColor + color-mix() + relative hsl()-Farben + @supports-Fallback — so braucht jede Button-Variante nur noch eine einzige color-Zeile!',
+    tags: ['currentcolor', 'design system', 'color-mix', 'light-dark', 'hsl', '@supports', 'kulturbanause'],
+    css: `.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  /* Einzige Farbangabe — automatisch Hell/Dunkel-adaptiv */
+  color: light-dark(#2563eb, #60a5fa);
+  padding: 0.7rem 1.15rem;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+@supports (color: hsl(from red h s l)) {
+  .button {
+    --color-light: hsl(from currentColor h s calc(l + 15));
+    --color-dark: hsl(from currentColor h s calc(l - 15));
+    --color-muted: hsl(from currentColor h calc(s * 0.5) l);
+    --color-inverse: rgb(
+      from currentColor
+      calc(255 - r) calc(255 - g) calc(255 - b)
+    );
+  }
+
+  .button:hover {
+    background: var(--color-dark);
+  }
+
+  .button:hover span {
+    color: #ffffff;
+  }
+
+  .button:active {
+    background: var(--color-light);
+    transform: translateY(1px);
+  }
+
+  .button:active span {
+    color: #0f172a;
+  }
+}
+
+/* Neue Varianten = nur 1 Zeile color! */
+.button.success { color: light-dark(#15803d, #4ade80); }
+.button.danger  { color: light-dark(#dc2626, #f87171); }
+.button.purple  { color: light-dark(#7c3aed, #c084fc); }`,
+    html: `<div class="row">
+  <button type="button" class="button"><span>Primary (Hover / Klick)</span></button>
+  <button type="button" class="button success"><span>Success</span></button>
+  <button type="button" class="button danger"><span>Danger</span></button>
+  <button type="button" class="button purple"><span>Purple</span></button>
+</div>`
+  },
+  {
+    id: 'css-variables-basics',
+    title: 'CSS Variables (Custom Properties): Scope, Vererbung & Fallback',
+    category: 'colors',
+    source: 'mdn-light-dark',
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'color: var(--brand-color, #2563eb);',
+    summary: 'CSS Custom Properties (--name) leben direkt in der Kaskade: Global auf :root definieren, per Klasse lokal überschreiben, mit Fallback absichern und live zur Laufzeit ändern.',
+    tip: 'Tipp: Anders als Sass-Variablen werden Custom Properties vom Browser vererbt und zur Laufzeit ausgewertet — perfekt für Themes, Responsive-Werte und interaktive Controls.',
+    tags: ['css-variables', 'custom properties', 'var()', 'fallback', 'scope', 'theming'],
+    css: `:root {
+  --card-accent: #2563eb;
+  --card-radius: 14px;
+  --card-pad: 1rem;
+}
+
+.demo {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  padding: var(--card-pad);
+  border-radius: var(--card-radius);
+  background: var(--surface-2);
+  border: 2px solid var(--card-accent, #2563eb);
+  /* Fallback greift, weil --badge-bg hier nicht definiert ist */
+  box-shadow: 0 6px 18px -10px var(--card-shadow, var(--card-accent));
+}
+
+.card h4 {
+  color: var(--card-accent);
+  margin-bottom: 0.35rem;
+}
+
+.card p {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Lokaler Scope: überschreibt nur diese eine Karte */
+.card.featured {
+  --card-accent: #7c3aed;
+}
+
+/* Fallback-Demo: --custom-tint existiert nicht → Fallback #0f766e */
+.pill {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--custom-tint, #0f766e);
+}`,
+    html: `<div class="demo" id="vars-demo">
+  <div class="controls">
+    <label>Global <code>--card-accent</code>
+      <input type="color" value="#2563eb" oninput="document.getElementById('vars-demo').style.setProperty('--card-accent', this.value)">
+    </label>
+    <label><code>--card-radius</code>: <strong id="rad-val">14px</strong>
+      <input type="range" min="0" max="28" value="14" oninput="document.getElementById('vars-demo').style.setProperty('--card-radius', this.value + 'px'); document.getElementById('rad-val').textContent = this.value + 'px'">
+    </label>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <h4>Global geerbt</h4>
+      <p>Nutzt <code>--card-accent</code> und <code>--card-radius</code> von oben.</p>
+    </article>
+    <article class="card featured">
+      <h4>Lokal überschrieben</h4>
+      <p>Eigenes <code>--card-accent: #7c3aed</code>, erbt aber <code>--card-radius</code>.</p>
+    </article>
+    <article class="card">
+      <h4>var() Fallback</h4>
+      <p>Fehlende Variable fällt sauber auf den zweiten Wert zurück.</p>
+      <span class="pill">Fallback #0f766e</span>
+    </article>
+  </div>
+</div>`
+  },
+  {
+    id: 'css-variables-media-dark-mode',
+    title: 'CSS Variables: Klassischer Light/Dark Mode (@media)',
+    category: 'colors',
+    source: 'csstricks-light-dark',
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: '@media (prefers-color-scheme: dark) { :root { --background-color: black; } }',
+    summary: 'Das klassische Custom-Properties-Pattern für Light & Dark Mode: Auf :root werden Default-Werte definiert und per @media (prefers-color-scheme: dark) umgeschaltet — 100% abwärtskompatibel.',
+    tip: 'Tipp: Setze immer zusätzlich color-scheme: light dark auf :root, damit auch native Scrollbars und Formularelemente automatisch dunkel werden.',
+    tags: ['css-variables', 'custom properties', 'dark mode', 'prefers-color-scheme', 'media query', 'form'],
+    css: `/* Light default mode */
+:root {
+  color-scheme: light dark;
+  --background-color: white;
+  --text-color: black;
+  --form-color: black;
+  --form-bg: #f0f0f0;
+  --form-border: #ccc;
+  --button-bg: #e0e0e0;
+  --button-text: black;
+}
+
+/* Dark Mode über Media Query (funktioniert in allen Browsern) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #111318;
+    --text-color: white;
+    --form-color: white;
+    --form-bg: #1e1e1e;
+    --form-border: #555;
+    --button-bg: #333;
+    --button-text: white;
+  }
+}
+
+/* Zum direkten Vergleichen auch als lokale Klasse */
+.preview-dark {
+  color-scheme: dark;
+  --background-color: #111318;
+  --text-color: white;
+  --form-color: white;
+  --form-bg: #1e1e1e;
+  --form-border: #555;
+  --button-bg: #333;
+  --button-text: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.surface {
+  background: var(--background-color);
+  color: var(--text-color);
+  border: 1px solid var(--form-border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.surface input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: var(--form-bg);
+  color: var(--form-color);
+  border: 1px solid var(--form-border);
+  font: inherit;
+}
+
+.surface button {
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--form-border);
+  background: var(--button-bg);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}`,
+    html: `<div class="grid">
+  <form class="surface" onsubmit="return false">
+    <strong>Light Default (:root)</strong>
+    <input type="text" value="hallo@beispiel.de" aria-label="E-Mail Light">
+    <button type="submit">Absenden</button>
+  </form>
+  <form class="surface preview-dark" onsubmit="return false">
+    <strong>Dark Mode (@media / Override)</strong>
+    <input type="text" value="hallo@beispiel.de" aria-label="E-Mail Dark">
+    <button type="submit">Absenden</button>
+  </form>
+</div>`
+  },
+  {
+    id: 'css-variables-light-dark-refactor',
+    title: 'CSS Variables + light-dark(): Halb so viel Code',
+    category: 'colors',
+    source: 'mdn-light-dark',
+    support: 'newly',
+    supportLabel: 'Baseline Newly',
+    oneliner: '--form-bg: light-dark(#f0f0f0, #1e1e1e);',
+    summary: 'Das moderne Upgrade für CSS Variables: light-dark(hell, dunkel) ersetzt den kompletten @media (prefers-color-scheme: dark)-Block — inklusive sauberem Fallback per @supports.',
+    tip: 'Tipp: Voraussetzung ist color-scheme: light dark auf :root. Beide Werte von light-dark() stehen direkt nebeneinander — deutlich leichter zu pflegen als zwei getrennte Blöcke!',
+    tags: ['css-variables', 'custom properties', 'light-dark', 'color-scheme', 'dark mode', 'mdn', 'form'],
+    css: `:root {
+  color-scheme: light dark;
+
+  /* Fallback für ältere Browser ohne light-dark() */
+  --background-color: white;
+  --text-color: #111;
+  --form-bg: #f0f0f0;
+  --form-border: #ccc;
+  --button-bg: #e0e0e0;
+  --button-text: #111;
+  --accent-color: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #111318;
+    --text-color: #f8fafc;
+    --form-bg: #1e1e1e;
+    --form-border: #555;
+    --button-bg: #333;
+    --button-text: #f8fafc;
+    --accent-color: #60a5fa;
+  }
+}
+
+/* Moderne Einzeiler-Syntax mit light-dark() */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --background-color: light-dark(white, #111318);
+    --text-color: light-dark(#111, #f8fafc);
+    --form-bg: light-dark(#f0f0f0, #1e1e1e);
+    --form-border: light-dark(#ccc, #555);
+    --button-bg: light-dark(#e0e0e0, #333);
+    --button-text: light-dark(#111, #f8fafc);
+    --accent-color: light-dark(#2563eb, #60a5fa);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.75rem;
+}
+
+.form-card {
+  background: var(--background-color);
+  color: var(--text-color);
+  accent-color: var(--accent-color);
+  border: 1px solid var(--form-border);
+  border-radius: 12px;
+  padding: 0.95rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* Einzige Änderung für festes Theme: color-scheme! */
+.force-light { color-scheme: light; }
+.force-dark  { color-scheme: dark; }
+
+.form-card input[type="text"] {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: var(--form-bg);
+  color: var(--text-color);
+  border: 1px solid var(--form-border);
+  font: inherit;
+}
+
+.form-card label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+}
+
+.form-card button {
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--form-border);
+  background: var(--button-bg);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}`,
+    html: `<div class="grid">
+  <form class="form-card" onsubmit="return false">
+    <strong>Auto (Seiten-Theme)</strong>
+    <input type="text" value="Folgt dem Theme" aria-label="Auto Feld">
+    <label><input type="checkbox" checked> Native Checkbox</label>
+    <button type="submit">Speichern</button>
+  </form>
+  <form class="form-card force-light" onsubmit="return false">
+    <strong>color-scheme: light</strong>
+    <input type="text" value="Immer hell" aria-label="Light Feld">
+    <label><input type="checkbox" checked> Native Checkbox</label>
+    <button type="submit">Speichern</button>
+  </form>
+  <form class="form-card force-dark" onsubmit="return false">
+    <strong>color-scheme: dark</strong>
+    <input type="text" value="Immer dunkel" aria-label="Dark Feld">
+    <label><input type="checkbox" checked> Native Checkbox</label>
+    <button type="submit">Speichern</button>
+  </form>
+</div>`
+  },
+  {
+    id: 'light-dark-scoped-overrides',
+    title: 'light-dark() Theme-Switcher (System / Light / Dark) ohne JS',
+    category: 'colors',
+    source: 'csstricks-light-dark',
+    support: 'newly',
+    supportLabel: 'Baseline Newly',
+    oneliner: '.theme-box:has([value="dark"]:checked) { color-scheme: dark; }',
+    summary: 'Kombiniert :has(), Radio-Buttons, color-scheme und light-dark() zu einem echten 3-Wege-Theme-Umschalter (System / Light / Dark) — komplett ohne JavaScript.',
+    tip: 'Wichtiger Fallstrick: light-dark() löst am berechneten Wert auf! Setze auf Containern mit eigenem color-scheme immer background UND erneuere vererbte Properties wie color und accent-color.',
+    tags: ['css-variables', 'custom properties', 'light-dark', 'color-scheme', ':has', 'ohne js', 'switcher'],
+    css: `.theme-box {
+  --bg: light-dark(#ffffff, #0f172a);
+  --surface-box: light-dark(#f1f5f9, #1e293b);
+  --fg: light-dark(#0f172a, #f8fafc);
+  --fg-muted: light-dark(#475569, #94a3b8);
+  --line: light-dark(#cbd5e1, #334155);
+  --brand: light-dark(#2563eb, #38bdf8);
+
+  padding: 1.1rem;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--fg);
+  accent-color: var(--brand);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* 0 Zeilen JS: Radio-State steuert color-scheme! */
+.theme-box:has(input[value="light"]:checked) {
+  color-scheme: only light;
+}
+.theme-box:has(input[value="dark"]:checked) {
+  color-scheme: only dark;
+}
+
+.switcher {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 10px;
+  background: var(--surface-box);
+  border: 1px solid var(--line);
+  width: fit-content;
+}
+
+.switcher label {
+  padding: 0.35rem 0.7rem;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.switcher label:has(input:checked) {
+  background: var(--brand);
+  color: light-dark(#ffffff, #0f172a);
+}
+
+.switcher input {
+  margin: 0;
+}
+
+.preview-card {
+  padding: 0.9rem;
+  border-radius: 10px;
+  background: var(--surface-box);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.preview-card p {
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}`,
+    html: `<section class="theme-box">
+  <div class="switcher" role="radiogroup" aria-label="Theme wählen">
+    <label><input type="radio" name="mode" value="system" checked> System</label>
+    <label><input type="radio" name="mode" value="light"> Light</label>
+    <label><input type="radio" name="mode" value="dark"> Dark</label>
+  </div>
+  <div class="preview-card">
+    <strong>Komponenten-Vorschau</strong>
+    <p>Alle Farben (Hintergrund, Text, Rahmen, Fokus &amp; Accent) wechseln sofort über <code>light-dark()</code>.</p>
+    <input type="range" value="65" aria-label="Beispiel-Slider">
+  </div>
+</section>`
+  },
+  {
+    id: 'css-variables-token-architecture',
+    title: 'CSS Variables: 2-Layer Design Tokens (Primitives → Semantic)',
+    category: 'colors',
+    source: 'mdn-light-dark',
+    support: 'newly',
+    supportLabel: 'Baseline Newly',
+    oneliner: '--color-brand: light-dark(var(--brand-light), var(--brand-dark));',
+    summary: 'Best Practice für skalierbare Design-Systeme: Rohfarben (Primitives) in eigenen Custom Properties speichern und in semantischen Tokens per light-dark() kombinieren.',
+    tip: 'Tipp: Registriere Design-Token-Variablen mit light-dark() NICHT via @property als <color> — sonst werden sie zu früh aufgelöst und reagieren nicht mehr auf lokales color-scheme.',
+    tags: ['css-variables', 'custom properties', 'design tokens', 'light-dark', 'oklch', 'architecture'],
+    css: `.tokens {
+  /* Layer 1: Primitives (Rohwerte für Hell & Dunkel) */
+  --hue: 255;
+  --brand-light: oklch(48% 0.22 var(--hue));
+  --brand-dark: oklch(78% 0.16 var(--hue));
+  --on-brand-light: #ffffff;
+  --on-brand-dark: oklch(20% 0.05 var(--hue));
+  --bg-light: #ffffff;
+  --bg-dark: #0b1120;
+  --panel-light: #f1f5f9;
+  --panel-dark: #162033;
+  --text-light: #0f172a;
+  --text-dark: #f1f5f9;
+
+  /* Layer 2: Semantic Tokens (adaptieren automatisch) */
+  --color-brand: light-dark(var(--brand-light), var(--brand-dark));
+  --color-on-brand: light-dark(var(--on-brand-light), var(--on-brand-dark));
+  --color-bg: light-dark(var(--bg-light), var(--bg-dark));
+  --color-panel: light-dark(var(--panel-light), var(--panel-dark));
+  --color-text: light-dark(var(--text-light), var(--text-dark));
+
+  display: grid;
+  gap: 0.85rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.swatch-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.sheet {
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid color-mix(in oklab, var(--color-text) 16%, transparent);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.sheet.is-light { color-scheme: light; }
+.sheet.is-dark  { color-scheme: dark; }
+
+.sheet-box {
+  padding: 0.7rem;
+  border-radius: 8px;
+  background: var(--color-panel);
+  font-size: 0.84rem;
+}
+
+.cta {
+  justify-self: start;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}`,
+    html: `<div class="tokens" id="token-demo">
+  <div class="toolbar">
+    <span>Brand-Hue:</span>
+    <button type="button" class="swatch-btn" onclick="document.getElementById('token-demo').style.setProperty('--hue', '255')">Indigo</button>
+    <button type="button" class="swatch-btn" onclick="document.getElementById('token-demo').style.setProperty('--hue', '155')">Emerald</button>
+    <button type="button" class="swatch-btn" onclick="document.getElementById('token-demo').style.setProperty('--hue', '25')">Coral</button>
+    <button type="button" class="swatch-btn" onclick="document.getElementById('token-demo').style.setProperty('--hue', '315')">Magenta</button>
+  </div>
+  <div class="pair">
+    <div class="sheet is-light">
+      <strong>Light Token-Set</strong>
+      <div class="sheet-box">Nutzt <code>--color-panel</code> &amp; <code>--color-text</code>.</div>
+      <button type="button" class="cta">Primary Action</button>
+    </div>
+    <div class="sheet is-dark">
+      <strong>Dark Token-Set</strong>
+      <div class="sheet-box">Identisches CSS — nur <code>color-scheme: dark</code>.</div>
+      <button type="button" class="cta">Primary Action</button>
+    </div>
+  </div>
 </div>`
   }
 ];

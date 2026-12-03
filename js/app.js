@@ -47,6 +47,7 @@ const el = {
   studioNextBtn: document.getElementById('studio-next-btn'),
   studioCleanBtn: document.getElementById('studio-clean-btn'),
   studioCloseBtn: document.getElementById('studio-close-btn'),
+  studioLogoBtn: document.getElementById('studio-logo-btn'),
   toast: document.getElementById('toast'),
 };
 
@@ -997,6 +998,7 @@ function bindEvents() {
   // Studio controls
   el.studioOpenBtn.addEventListener('click', () => openStudio(0));
   el.studioCloseBtn.addEventListener('click', closeStudio);
+  el.studioLogoBtn?.addEventListener('click', closeStudio);
   el.studioPrevBtn.addEventListener('click', () => stepStudio(-1));
   el.studioNextBtn.addEventListener('click', () => stepStudio(1));
   el.studioCleanBtn.addEventListener('click', toggleStudioClean);

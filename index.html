@@ -250,22 +250,42 @@
   <dialog id="studio-dialog" class="studio-dialog" aria-labelledby="studio-title">
     <div class="studio-shell">
       <header class="studio-topbar">
-        <div class="studio-meta">
-          <span class="studio-counter" id="studio-counter">01 / 64</span>
-          <span class="studio-category-pill" id="studio-category">Layout</span>
-          <h2 class="studio-title" id="studio-title">Super Centered</h2>
-          <code class="studio-oneliner" id="studio-oneliner">place-items: center;</code>
-        </div>
-        <div class="studio-controls">
-          <div class="studio-width-presets" role="group" aria-label="Vorschaubreite">
-            <button type="button" class="preset-btn" data-studio-width="320">320px</button>
-            <button type="button" class="preset-btn" data-studio-width="520">520px</button>
-            <button type="button" class="preset-btn is-active" data-studio-width="100%">100%</button>
+        <button type="button" id="studio-logo-btn" class="studio-logo-btn" title="Studio-Modus beenden (Esc)" aria-label="Studio-Modus beenden">
+          <svg class="studio-g-logo" fill="none" width="32" height="36" viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="logo-fill-color-0" d="M68.74,136.99l-0.6,0.34 M119.74,87.93v-0.8"/>
+            <polygon class="logo-fill-color-0" points="137.45,77.7 136.14,117.03 68.74,156.63 68.74,136.99 119.74,107.55 119.74,87.92"/>
+            <line class="logo-fill-color-1" x1="98.95" x2="98.95" y1="95.12" y2="95.12"/>
+            <line class="logo-fill-color-1" x1="102.74" x2="86.43" y1="58.48" y2="67.89"/>
+            <line class="logo-fill-color-1" x1="137.45" x2="102.74" y1="77.69" y2="58.48"/>
+            <line class="logo-fill-color-1" x1="68.74" x2="102.17" y1="117.37" y2="97.74"/>
+            <line class="logo-fill-color-1" x1="34.74" x2="68.74" y1="97.74" y2="117.37"/>
+            <line class="logo-fill-color-1" x1="69.92" x2="0.74" y1="0.52" y2="38.73"/>
+            <line class="logo-fill-color-1" x1="103.44" x2="69.92" y1="19.48" y2="0.94"/>
+            <polygon class="logo-fill-color-2" points="85.89,29.11 85.74,48.65 69.34,38.49 69.18,19.13"/>
+            <path class="logo-fill-color-3" d="M86.22,49L85.9,29.64l0.48,0.01l17.04-10.01l-0.32-0.02l-0.36,20.03l0.35-0.18l-17.34,9.81"/>
+            <polyline class="logo-fill-color-3" points="34.52,97.74 34.58,58.65 69.18,38.68 68.96,19.14 68.56,18.81 16.89,48.66 17.55,48.88 17.52,107.55 33.89,98.1"/>
+            <path class="logo-fill-color-2" d="M119.74,87.13l0,20.43l0,0l-17.57-9.81l-15.83-8.84l0.09-21l33.31,20.03"/>
+            <polygon class="logo-fill-color-2" points="17.74,106.29 17.76,48.88 0.74,38.7 0.74,117.37 68.74,156.63 68.14,137.34 17.74,107.55"/>
+          </svg>
+        </button>
+        <div class="studio-topbar-main">
+          <div class="studio-meta">
+            <span class="studio-counter" id="studio-counter">01 / 64</span>
+            <span class="studio-category-pill" id="studio-category">Layout</span>
+            <h2 class="studio-title" id="studio-title">Super Centered</h2>
+            <code class="studio-oneliner" id="studio-oneliner">place-items: center;</code>
           </div>
-          <button type="button" id="studio-prev-btn" class="btn btn-ghost" title="Vorheriger Hack (←)">← Zurück</button>
-          <button type="button" id="studio-next-btn" class="btn btn-ghost" title="Nächster Hack (→)">Weiter →</button>
-          <button type="button" id="studio-clean-btn" class="btn btn-ghost" title="Clean Recording View umschalten (C)">Clean</button>
-          <button type="button" id="studio-close-btn" class="btn btn-icon btn-ghost" title="Schließen (Esc)" aria-label="Studio schließen">✕</button>
+          <div class="studio-controls">
+            <div class="studio-width-presets" role="group" aria-label="Vorschaubreite">
+              <button type="button" class="preset-btn" data-studio-width="320">320px</button>
+              <button type="button" class="preset-btn" data-studio-width="520">520px</button>
+              <button type="button" class="preset-btn is-active" data-studio-width="100%">100%</button>
+            </div>
+            <button type="button" id="studio-prev-btn" class="btn btn-ghost" title="Vorheriger Hack (←)">← Zurück</button>
+            <button type="button" id="studio-next-btn" class="btn btn-ghost" title="Nächster Hack (→)">Weiter →</button>
+            <button type="button" id="studio-clean-btn" class="btn btn-ghost" title="Clean Recording View umschalten (C)">Clean</button>
+            <button type="button" id="studio-close-btn" class="btn btn-icon btn-ghost" title="Schließen (Esc)" aria-label="Studio schließen">✕</button>
+          </div>
         </div>
       </header>
 

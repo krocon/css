@@ -410,7 +410,7 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
 
   handle.addEventListener('pointermove', (e) => {
     if (!dragging) return;
-    const parentWidth = resizable.parentElement.getBoundingClientRect().width - 32;
+    const parentWidth = resizable.parentElement.getBoundingClientRect().width;
     const nextWidth = Math.max(240, Math.min(parentWidth, startWidth + (e.clientX - startX)));
     resizable.style.inlineSize = `${Math.round(nextWidth)}px`;
   });

@@ -1076,10 +1076,14 @@
   }
 
   @media (max-width: 720px) {
-    .brand-text small,
+    .brand-text,
     .btn-studio kbd,
+    .btn-studio > span,
     .search-kbd {
       display: none;
+    }
+    .btn-studio {
+      padding-inline: 0.7rem;
     }
     .header-inner {
       gap: 0.55rem;
@@ -1164,6 +1168,34 @@
   .btn-icon:hover:not(:disabled) {
     color: var(--c-primary);
     background: var(--c-septenary);
+  }
+
+  /* DE / EN switch (same look as the language pill in angular-signals) */
+  .lang-switch {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--c-senary);
+    border-radius: 999px;
+  }
+
+  .lang-switch button {
+    border: none;
+    background: none;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font: 500 0.72rem/1.2 var(--font-mono);
+    color: var(--c-quaternary);
+    transition: color 0.3s ease, background-color 0.3s ease;
+  }
+
+  .lang-switch button:hover {
+    color: var(--c-primary);
+  }
+
+  .lang-switch button[aria-pressed='true'] {
+    background: var(--c-septenary);
+    color: var(--c-primary);
   }
 
   /* Theme Toggle */

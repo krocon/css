@@ -1,0 +1,215 @@
+// German / English switch, same rules as krocon.de/angular-signals:
+// a stored choice wins, otherwise the browser language if it starts with "de", otherwise English.
+import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=4';
+
+const STORAGE_KEY = 'css-hacks-lang';
+
+export function detectLang() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'de' || saved === 'en') return saved;
+  } catch {}
+  const nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  return /^de\b/i.test(nav) ? 'de' : 'en';
+}
+
+export function storeLang(lang) {
+  try {
+    localStorage.setItem(STORAGE_KEY, lang);
+  } catch {}
+}
+
+// --------------------------------------------------------------------------
+// UI strings: [German, English]
+// --------------------------------------------------------------------------
+const UI = {
+  docTitle: ['CSS Hacks — Interaktive Live-Referenz & Studio', 'CSS Hacks — Interactive Live Reference & Studio'],
+  docDescription: [
+    'Die interaktive CSS-Hacks-Sammlung: Links das laufende Ergebnis, rechts editierbares CSS & HTML. Inspiriert von 1linelayouts.com, modern-css-60s, css-cookbook, css-playground & CSS2.',
+    'The interactive CSS hacks collection: the live result on the left, editable CSS & HTML on the right. Inspired by 1linelayouts.com, modern-css-60s, css-cookbook, css-playground & CSS2.'
+  ],
+  skipLink: ['Direkt zu den CSS-Hacks springen', 'Skip to the CSS hacks'],
+  brandHome: ['CSS Hacks Startseite', 'CSS Hacks home'],
+  brandSub: ['Live-Labor & Studio', 'Live lab & studio'],
+  searchPlaceholder: ['Hack suchen … z. B. zentrieren, clamp, :has, oklch, popover', 'Search hacks … e.g. center, clamp, :has, oklch, popover'],
+  searchLabel: ['CSS-Hacks durchsuchen', 'Search CSS hacks'],
+  studioOpenTitle: ['YouTube-Präsentationsmodus starten (Taste P)', 'Start YouTube presentation mode (key P)'],
+  themeToggle: ['Hell / Dunkel umschalten', 'Toggle light / dark'],
+  toLight: ['Zum hellen Layout wechseln', 'Switch to light layout'],
+  toDark: ['Zum dunklen Layout wechseln', 'Switch to dark layout'],
+  language: ['Sprache', 'Language'],
+  heroCount: ['{n} interaktive CSS-Hacks', '{n} interactive CSS hacks'],
+  heroEditable: ['100% live editierbar', '100% live editable'],
+  heroTitle: [
+    'Moderne <span class="hero-accent">CSS Hacks</span><br>zum Anfassen, Testen &amp; <span class="hero-italic">Präsentieren.</span>',
+    'Modern <span class="hero-accent">CSS hacks</span><br>to touch, test &amp; <span class="hero-italic">present.</span>'
+  ],
+  heroLead: [
+    'Links das <strong>laufende Ergebnis</strong> (stufenlos skalierbar), rechts <strong>CSS &amp; HTML</strong> direkt zum Bearbeiten.',
+    'The <strong>live result</strong> on the left (resizable), <strong>CSS &amp; HTML</strong> on the right, ready to edit.'
+  ],
+  quickLabel: ['Schnell-Tipp', 'Quick picks'],
+  quickAria: ['Schnellsuche nach Problem', 'Quick search by problem'],
+  quickCenter: ['Perfekt zentrieren', 'Center perfectly'],
+  quickGrid: ['Responsive Grid', 'Responsive grid'],
+  quickEllipsis: ['Text abschneiden', 'Truncate text'],
+  quickNoJs: ['Ohne JavaScript', 'Without JavaScript'],
+  quickOklch: ['Moderne Farben', 'Modern colors'],
+  quickVars: ['CSS Variables', 'CSS variables'],
+  quickCurrent: ['currentColor', 'currentColor'],
+  quickScroll: ['Scroll-Animation', 'Scroll animation'],
+  quickHas: [':has() Selektor', ':has() selector'],
+  filterAria: ['Kategorien und Browser-Support filtern', 'Filter categories and browser support'],
+  categoriesAria: ['Kategorien', 'Categories'],
+  supportFilter: ['Browser-Support filtern', 'Filter browser support'],
+  supportFilterAria: ['Nach Browser-Support filtern', 'Filter by browser support'],
+  supportAll: ['Alle Support-Stufen', 'All support levels'],
+  supportExperimental: ['Experimental / Next', 'Experimental / Next'],
+  all: ['Alle', 'All'],
+  tocAria: ['Inhaltsverzeichnis', 'Table of contents'],
+  tocTitle: ['Inhaltsverzeichnis', 'Contents'],
+  tocTop: ['↑ Top', '↑ Top'],
+  tocTopTitle: ['Nach oben', 'Back to top'],
+  tocFilter: ['Liste filtern …', 'Filter list …'],
+  tocFilterAria: ['Inhaltsverzeichnis filtern', 'Filter table of contents'],
+  tocFilterClear: ['Filter leeren', 'Clear filter'],
+  tocEmpty: ['Keine Treffer', 'No matches'],
+  imprint: ['Impressum', 'Imprint'],
+  emptyTitle: ['Kein CSS-Hack gefunden', 'No CSS hack found'],
+  emptyText: ['Versuche einen anderen Suchbegriff oder setze die aktiven Filter zurück.', 'Try another search term or reset the active filters.'],
+  resetFilters: ['Filter zurücksetzen', 'Reset filters'],
+  resourcesTitle: ['Wichtige CSS-Links', 'Key CSS links'],
+  resourcesDesc: ['Referenzen, Browser-Support und aktuelle Spezifikationen zum Nachschlagen.', 'References, browser support and current specifications to look things up.'],
+  resCaniuse: ['Browser-Support für CSS- &amp; Web-Features prüfen', 'Check browser support for CSS &amp; web features'],
+  resMdn: ['Offizielle CSS-Referenz, Beispiele &amp; Guides', 'Official CSS reference, examples &amp; guides'],
+  resBaseline: ['Status für Widely &amp; Newly Available Features', 'Status of widely &amp; newly available features'],
+  resW3c: ['Aktuelle CSS-Spezifikationen &amp; Working Drafts', 'Current CSS specifications &amp; working drafts'],
+  resTricks: ['Kompakte Spickzettel zu Grid, Flexbox &amp; mehr', 'Compact cheat sheets for grid, flexbox &amp; more'],
+  resChrome: ['Artikel &amp; Demos zu neuen CSS- und UI-APIs', 'Articles &amp; demos on new CSS and UI APIs'],
+  studioExit: ['Studio-Modus beenden (Esc)', 'Exit studio mode (Esc)'],
+  studioExitAria: ['Studio-Modus beenden', 'Exit studio mode'],
+  studioWidthAria: ['Vorschaubreite', 'Preview width'],
+  studioPrev: ['← Zurück', '← Back'],
+  studioPrevTitle: ['Vorheriger Hack (←)', 'Previous hack (←)'],
+  studioNext: ['Weiter →', 'Next →'],
+  studioNextTitle: ['Nächster Hack (→)', 'Next hack (→)'],
+  studioCleanTitle: ['Clean Recording View umschalten (C)', 'Toggle clean recording view (C)'],
+  studioClean: ['Clean', 'Clean'],
+  studioShowUi: ['UI zeigen', 'Show UI'],
+  studioClose: ['Schließen (Esc)', 'Close (Esc)'],
+  studioCloseAria: ['Studio schließen', 'Close studio'],
+  studioShortcuts: [
+    '<kbd>←</kbd><kbd>→</kbd> Slide · <kbd>R</kbd> Reset · <kbd>C</kbd> Clean · <kbd>Esc</kbd> Beenden',
+    '<kbd>←</kbd><kbd>→</kbd> Slide · <kbd>R</kbd> Reset · <kbd>C</kbd> Clean · <kbd>Esc</kbd> Exit'
+  ],
+  liveResult: ['Live-Ergebnis', 'Live result'],
+  previewWidthAria: ['Vorschaubreite wählen', 'Choose preview width'],
+  livePreview: ['Live-Vorschau: {t}', 'Live preview: {t}'],
+  dragWidth: ['Breite stufenlos ziehen', 'Drag to resize'],
+  codeViewAria: ['Code-Ansicht', 'Code view'],
+  copyCss: ['CSS kopieren', 'Copy CSS'],
+  copyHtml: ['HTML kopieren', 'Copy HTML'],
+  resetTitle: ['Auf Original zurücksetzen', 'Reset to original'],
+  cssEditable: ['CSS · live editierbar', 'CSS · live editable'],
+  htmlEditable: ['HTML · live editierbar', 'HTML · live editable'],
+  cssCodeFor: ['CSS Code für {t}', 'CSS code for {t}'],
+  htmlCodeFor: ['HTML Code für {t}', 'HTML code for {t}'],
+  present: ['▶ Präsentieren', '▶ Present'],
+  presentTitle: ['Im YouTube-Studio-Modus präsentieren', 'Present in YouTube studio mode'],
+  linkTitle: ['Direktlink kopieren', 'Copy direct link'],
+  directLink: ['Direktlink', 'Direct link'],
+  copied: ['{x} kopiert!', '{x} copied!'],
+  copiedBtn: ['✓ Kopiert', '✓ Copied'],
+  copyFailed: ['Kopieren nicht möglich', 'Copying not possible'],
+  codeReset: ['Code zurückgesetzt', 'Code reset'],
+  slideReset: ['Slide zurückgesetzt', 'Slide reset'],
+  darkOn: ['Dark Mode aktiviert', 'Dark mode on'],
+  lightOn: ['Light Mode aktiviert', 'Light mode on']
+};
+
+let current = 'de';
+
+export function setCurrentLang(lang) {
+  current = lang === 'en' ? 'en' : 'de';
+}
+
+export function getLang() {
+  return current;
+}
+
+export function t(key, vars = {}) {
+  const entry = UI[key];
+  if (!entry) return key;
+  let s = entry[current === 'en' ? 1 : 0];
+  for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
+  return s;
+}
+
+// Static markup: data-i18n (text), data-i18n-html (markup), data-i18n-attr="attr:key;attr:key"
+export function applyStaticI18n(root = document) {
+  root.querySelectorAll('[data-i18n]').forEach((node) => {
+    node.textContent = t(node.dataset.i18n);
+  });
+  root.querySelectorAll('[data-i18n-html]').forEach((node) => {
+    node.innerHTML = t(node.dataset.i18nHtml);
+  });
+  root.querySelectorAll('[data-i18n-attr]').forEach((node) => {
+    node.dataset.i18nAttr.split(';').forEach((pair) => {
+      const [attr, key] = pair.split(':').map((x) => x.trim());
+      if (attr && key) node.setAttribute(attr, t(key));
+    });
+  });
+  root.querySelectorAll('[data-query-de]').forEach((node) => {
+    node.dataset.query = current === 'en' ? node.dataset.queryEn : node.dataset.queryDe;
+  });
+  document.documentElement.lang = current;
+  document.title = t('docTitle');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('docDescription'));
+}
+
+// --------------------------------------------------------------------------
+// Content
+// --------------------------------------------------------------------------
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Swap German text in demo code: whole text nodes, attribute values, CSS comments.
+function localizeCode(code, map) {
+  if (!map) return code;
+  let out = code;
+  for (const [de, en] of Object.entries(map)) {
+    if (de.startsWith('/*')) {
+      out = out.split(de).join(en);
+      continue;
+    }
+    const d = escapeRegExp(de);
+    out = out
+      .replace(new RegExp(`(>\\s*)${d}(\\s*<)`, 'g'), (_, a, b) => `${a}${en}${b}`)
+      .replace(new RegExp(`(="\\s*)${d}(\\s*")`, 'g'), (_, a, b) => `${a}${en}${b}`);
+  }
+  return out;
+}
+
+export function localizeCategories(categories) {
+  if (current !== 'en') return categories;
+  return categories.map((c) => ({ ...c, ...(CATEGORIES_EN[c.id] || {}) }));
+}
+
+export function localizeHacks(hacks) {
+  if (current !== 'en') return hacks;
+  return hacks.map((h) => {
+    const en = HACKS_EN[h.id];
+    if (!en) return h;
+    return {
+      ...h,
+      title: en.title || h.title,
+      summary: en.summary || h.summary,
+      tip: en.tip || h.tip,
+      css: localizeCode(h.css, en.text),
+      html: localizeCode(h.html, en.text),
+      // keep the German words searchable too
+      searchExtra: [h.title, h.summary, h.tip].join(' ')
+    };
+  });
+}

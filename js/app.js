@@ -1,5 +1,14 @@
-import { CATEGORIES, HACKS } from '../data/index.js?v=3';
+import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=4';
 import { highlightCode } from './syntax.js';
+import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=4';
+
+// ==========================================================================
+// LANGUAGE (German / English) — content is re-derived from the German source
+// ==========================================================================
+setCurrentLang(detectLang());
+let HACKS = localizeHacks(BASE_HACKS);
+let CATEGORIES = localizeCategories(BASE_CATEGORIES);
+let categoryMap = new Map(CATEGORIES.map((c) => [c.id, c]));
 
 // ==========================================================================
 // STATE
@@ -51,7 +60,6 @@ const el = {
   toast: document.getElementById('toast'),
 };
 
-const categoryMap = new Map(CATEGORIES.map((c) => [c.id, c]));
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let toastTimer = null;
 let lazyObserver = null;
@@ -85,7 +93,7 @@ function applyThemeChange() {
   }
 
   refreshAllHydratedIframes();
-  showToast(target === 'dark' ? 'Dark Mode aktiviert' : 'Light Mode aktiviert');
+  showToast(t(target === 'dark' ? 'darkOn' : 'lightOn'));
 }
 
 function toggleTheme(event) {
@@ -138,7 +146,7 @@ function buildPreviewSrcdoc(css, html) {
   const theme = getEffectiveTheme();
   const safeCss = css.replace(/<\/style/gi, '<\\/style');
   return `<!DOCTYPE html>
-<html lang="de" style="color-scheme: ${theme};">
+<html lang="${getLang()}" style="color-scheme: ${theme};">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -230,11 +238,11 @@ function debounce(fn, ms = 90) {
 async function copyText(text, label, triggerBtn = null) {
   try {
     await navigator.clipboard.writeText(text);
-    showToast(`${label} kopiert!`);
+    showToast(t('copied', { x: label }));
     if (triggerBtn) {
       const original = triggerBtn.dataset.origText || triggerBtn.textContent;
       triggerBtn.dataset.origText = original;
-      triggerBtn.textContent = '✓ Kopiert';
+      triggerBtn.textContent = t('copiedBtn');
       triggerBtn.classList.add('is-copied');
       clearTimeout(triggerBtn._copyTimer);
       triggerBtn._copyTimer = setTimeout(() => {
@@ -243,7 +251,7 @@ async function copyText(text, label, triggerBtn = null) {
       }, 1400);
     }
   } catch {
-    showToast('Kopieren nicht möglich');
+    showToast(t('copyFailed'));
   }
 }
 
@@ -260,10 +268,10 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
       <div class="pane-toolbar">
         <div class="pane-toolbar-left">
           <span class="live-dot" aria-hidden="true"></span>
-          <span>Live-Ergebnis</span>
+          <span>${t('liveResult')}</span>
           <span class="width-readout" data-width-readout>— px</span>
         </div>
-        <div class="preset-group" role="group" aria-label="Vorschaubreite wählen">
+        <div class="preset-group" role="group" aria-label="${t('previewWidthAria')}">
           <button type="button" class="preset-btn" data-width="300">S</button>
           <button type="button" class="preset-btn" data-width="460">M</button>
           <button type="button" class="preset-btn is-active" data-width="100%">100%</button>
@@ -273,32 +281,32 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
         <div class="preview-resizable" data-resizable>
           <iframe
             class="preview-iframe"
-            title="Live-Vorschau: ${escapeHtml(hack.title)}"
+            title="${escapeHtml(t('livePreview', { t: hack.title }))}"
             sandbox="allow-scripts allow-forms allow-modals"
             data-hack-id="${escapeHtml(hack.id)}"
           ></iframe>
-          <div class="resize-handle" data-resize-handle title="Breite stufenlos ziehen" aria-hidden="true"></div>
+          <div class="resize-handle" data-resize-handle title="${t('dragWidth')}" aria-hidden="true"></div>
         </div>
       </div>
     </div>
 
     <div class="editor-pane">
       <div class="editor-toolbar">
-        <div class="editor-tabs" role="tablist" aria-label="Code-Ansicht">
+        <div class="editor-tabs" role="tablist" aria-label="${t('codeViewAria')}">
           <button type="button" class="editor-tab is-active" data-editor-mode="split">Split</button>
           <button type="button" class="editor-tab" data-editor-mode="css">CSS</button>
           <button type="button" class="editor-tab" data-editor-mode="html">HTML</button>
         </div>
         <div class="editor-actions">
-          <button type="button" class="code-action-btn" data-action="copy-css" title="CSS kopieren">CSS kopieren</button>
-          <button type="button" class="code-action-btn" data-action="copy-html" title="HTML kopieren">HTML</button>
-          <button type="button" class="code-action-btn" data-action="reset" title="Auf Original zurücksetzen">Reset</button>
+          <button type="button" class="code-action-btn" data-action="copy-css" title="${t('copyCss')}">${t('copyCss')}</button>
+          <button type="button" class="code-action-btn" data-action="copy-html" title="${t('copyHtml')}">HTML</button>
+          <button type="button" class="code-action-btn" data-action="reset" title="${t('resetTitle')}">Reset</button>
         </div>
       </div>
 
       <div class="editor-panels" data-mode="split">
         <div class="code-block-wrap" data-panel="css">
-          <span class="code-block-label">CSS · live editierbar</span>
+          <span class="code-block-label">${t('cssEditable')}</span>
           <div class="code-editor-stage">
             <pre class="code-highlight" data-lang="css" aria-hidden="true"><code></code></pre>
             <textarea
@@ -308,12 +316,12 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
               autocomplete="off"
               autocorrect="off"
               autocapitalize="off"
-              aria-label="CSS Code für ${escapeHtml(hack.title)}"
+              aria-label="${escapeHtml(t('cssCodeFor', { t: hack.title }))}"
             ></textarea>
           </div>
         </div>
         <div class="code-block-wrap" data-panel="html">
-          <span class="code-block-label">HTML · live editierbar</span>
+          <span class="code-block-label">${t('htmlEditable')}</span>
           <div class="code-editor-stage">
             <pre class="code-highlight" data-lang="html" aria-hidden="true"><code></code></pre>
             <textarea
@@ -323,7 +331,7 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
               autocomplete="off"
               autocorrect="off"
               autocapitalize="off"
-              aria-label="HTML Code für ${escapeHtml(hack.title)}"
+              aria-label="${escapeHtml(t('htmlCodeFor', { t: hack.title }))}"
             ></textarea>
           </div>
         </div>
@@ -487,7 +495,7 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
     syncHighlight(cssArea, cssCodeEl, 'css');
     syncHighlight(htmlArea, htmlCodeEl, 'html');
     hydrateIframe(iframe, hack);
-    showToast('Code zurückgesetzt');
+    showToast(t('codeReset'));
   });
 
   return { split, resizable, cssArea, htmlArea, iframe };
@@ -497,7 +505,7 @@ function createSplitPlayground(hack, { isStudio = false } = {}) {
 // RENDER FILTERS, TOC, SCROLL-SPY & HACK CARDS
 // ==========================================================================
 function initFilterControls() {
-  el.heroCountLabel.textContent = `${HACKS.length} interaktive CSS-Hacks`;
+  el.heroCountLabel.textContent = t('heroCount', { n: HACKS.length });
 
   renderCategoryTabs();
 }
@@ -508,7 +516,7 @@ function renderCategoryTabs() {
 
   const tabsHtml = [
     `<button type="button" class="cat-tab ${state.category === 'all' ? 'is-active' : ''}" data-cat="all" role="tab" aria-selected="${state.category === 'all'}">
-      <span>Alle</span><span class="tab-count">${HACKS.length}</span>
+      <span>${t('all')}</span><span class="tab-count">${HACKS.length}</span>
     </button>`,
     ...CATEGORIES.map(
       (cat) => `<button type="button" class="cat-tab ${state.category === cat.id ? 'is-active' : ''}" data-cat="${cat.id}" role="tab" aria-selected="${state.category === cat.id}">
@@ -545,6 +553,7 @@ function filterHacks() {
       hack.oneliner,
       hack.tip,
       hack.css,
+      hack.searchExtra || '',
       ...(hack.tags || []),
       cat?.label || '',
     ]
@@ -617,7 +626,7 @@ function renderTocSidebar() {
     if (matches.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'toc-empty';
-      empty.textContent = 'Keine Treffer';
+      empty.textContent = t('tocEmpty');
       el.tocList.appendChild(empty);
       return;
     }
@@ -785,10 +794,10 @@ function applyFiltersAndRender() {
           </div>
 
           <div class="hack-header-actions">
-            <button type="button" class="mini-btn is-accent" data-present-idx="${filteredIdx}" title="Im YouTube-Studio-Modus präsentieren">
-              ▶ Präsentieren
+            <button type="button" class="mini-btn is-accent" data-present-idx="${filteredIdx}" title="${t('presentTitle')}">
+              ${t('present')}
             </button>
-            <button type="button" class="mini-btn" data-share-id="${escapeHtml(hack.id)}" title="Direktlink kopieren">
+            <button type="button" class="mini-btn" data-share-id="${escapeHtml(hack.id)}" title="${t('linkTitle')}">
               Link
             </button>
           </div>
@@ -821,7 +830,7 @@ function applyFiltersAndRender() {
       shareBtn.addEventListener('click', () => {
         const url = `${location.origin}${location.pathname}#hack-${hack.id}`;
         history.replaceState(null, '', `#hack-${hack.id}`);
-        copyText(url, 'Direktlink', shareBtn);
+        copyText(url, t('directLink'), shareBtn);
       });
 
       section.appendChild(card);
@@ -894,7 +903,7 @@ function stepStudio(delta) {
 function toggleStudioClean() {
   state.studioClean = !state.studioClean;
   el.studioDialog.classList.toggle('is-clean', state.studioClean);
-  el.studioCleanBtn.textContent = state.studioClean ? 'UI zeigen' : 'Clean';
+  el.studioCleanBtn.textContent = t(state.studioClean ? 'studioShowUi' : 'studioClean');
 }
 
 // ==========================================================================
@@ -1019,6 +1028,11 @@ function bindEvents() {
     });
   });
 
+  // Language switch
+  document.querySelectorAll('[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => switchLang(btn.dataset.lang));
+  });
+
   // Sync theme changes across tabs
   window.addEventListener('storage', (e) => {
     if (e.key === 'css-hacks-color-scheme') {
@@ -1062,16 +1076,41 @@ function bindEvents() {
         if (hack) {
           state.edits.delete(hack.id);
           renderStudioSlide(0);
-          showToast('Slide zurückgesetzt');
+          showToast(t('slideReset'));
         }
       }
     }
   });
 }
 
+function updateLangButtons() {
+  document.querySelectorAll('[data-lang]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === getLang()));
+  });
+}
+
+function switchLang(lang) {
+  if (lang === getLang()) return;
+  setCurrentLang(lang);
+  storeLang(lang);
+  HACKS = localizeHacks(BASE_HACKS);
+  CATEGORIES = localizeCategories(BASE_CATEGORIES);
+  categoryMap = new Map(CATEGORIES.map((c) => [c.id, c]));
+  applyStaticI18n();
+  updateLangButtons();
+  initFilterControls();
+  const scrollY = window.scrollY;
+  applyFiltersAndRender();
+  window.scrollTo(0, scrollY);
+  el.studioCleanBtn.textContent = t(state.studioClean ? 'studioShowUi' : 'studioClean');
+  if (state.studioOpen) renderStudioSlide(0);
+}
+
 // ==========================================================================
 // BOOTSTRAP
 // ==========================================================================
+applyStaticI18n();
+updateLangButtons();
 initFilterControls();
 bindEvents();
 initScrollProgressFallback();

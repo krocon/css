@@ -174,7 +174,7 @@ export const TYPOGRAPHY_HACKS = [
 }
 
 .stack {
-  border: 2px solid #0018a8;
+  border: 2px solid #8514f5;
   border-radius: 12px;
   background: var(--surface-2);
   overflow: hidden;
@@ -182,7 +182,7 @@ export const TYPOGRAPHY_HACKS = [
 
 .stack.trimmed {
   margin-trim: block;
-  border-color: #e00034;
+  border-color: #e90364;
 }
 
 .stack p {
@@ -190,13 +190,13 @@ export const TYPOGRAPHY_HACKS = [
   margin-inline: 0.75rem;
   padding: 0.55rem 0.8rem;
   border-radius: 8px;
-  background: #0098db;
+  background: #0546ff;
   color: #fff;
   font-weight: 600;
 }
 
 .stack.trimmed p {
-  background: #0018a8;
+  background: #8514f5;
 }`,
     html: `<div class="compare">
   <div class="stack">
@@ -547,12 +547,12 @@ input:user-valid {
     source: 'modern-css-60s',
     support: 'widely',
     supportLabel: 'Baseline Widely',
-    oneliner: 'accent-color: #E57200;',
+    oneliner: 'accent-color: #fa2c05;',
     summary: 'Färbt native Checkboxen, Radio-Buttons, Range-Slider und Progress-Bars in deiner Markenfarbe — inklusive automatischem Kontrast-Häkchen.',
     tip: 'Tipp: Erspart dir fehleranfällige Custom-Checkbox-Nachbauten und behält 100% native Barrierefreiheit.',
     tags: ['accent-color', 'checkbox', 'radio', 'range', 'slider', 'formular'],
     css: `.controls {
-  accent-color: #E57200;
+  accent-color: #fa2c05;
   display: grid;
   gap: 0.85rem;
   padding: 1.1rem;

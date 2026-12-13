@@ -14,15 +14,15 @@ export const LAYOUT_HACKS = [
   display: grid;
   place-items: center;
   min-block-size: 260px;
-  border: 2px dashed #0098db;
+  border: 2px dashed #0546ff;
   border-radius: 14px;
-  background: light-dark(#eaf1f7, #142238);
+  background: light-dark(#f6f5f6, #232125);
 }
 
 .child {
   padding: 1.25rem 1.75rem;
   border-radius: 12px;
-  background: #e00034;
+  background: #e90364;
   color: #fff;
   font-weight: 700;
 }`,
@@ -55,7 +55,7 @@ export const LAYOUT_HACKS = [
   flex: 1 1 140px;
   padding: 1.5rem 1rem;
   border-radius: 12px;
-  background: #e00034;
+  background: #e90364;
   color: white;
   font-weight: 700;
   text-align: center;
@@ -87,7 +87,7 @@ export const LAYOUT_HACKS = [
 .sidebar {
   padding: 1rem;
   border-radius: 12px;
-  background: #0098db;
+  background: #0546ff;
   color: #fff;
   font-weight: 600;
 }
@@ -95,7 +95,7 @@ export const LAYOUT_HACKS = [
 .content {
   padding: 1rem 1.25rem;
   border-radius: 12px;
-  background: #e00034;
+  background: #e90364;
   color: #fff;
 }`,
     html: `<div class="parent">
@@ -130,7 +130,7 @@ export const LAYOUT_HACKS = [
 header {
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  background: #0018a8;
+  background: #8514f5;
   color: #fff;
   font-weight: 700;
 }
@@ -138,14 +138,14 @@ header {
 main {
   padding: 1rem;
   border-radius: 10px;
-  background: #e00034;
+  background: #e90364;
   color: #fff;
 }
 
 footer {
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  background: #002244;
+  background: #fa2c05;
   color: #fff;
   font-weight: 700;
 }`,
@@ -180,11 +180,11 @@ footer {
   border-radius: 10px;
 }
 
-header { grid-column: 1 / 4; background: #0018a8; color: #fff; }
-.left  { grid-column: 1 / 2; background: #0098db; color: #fff; }
-main   { grid-column: 2 / 3; background: #e00034; color: #fff; }
+header { grid-column: 1 / 4; background: #8514f5; color: #fff; }
+.left  { grid-column: 1 / 2; background: #0546ff; color: #fff; }
+main   { grid-column: 2 / 3; background: #e90364; color: #fff; }
 .right { grid-column: 3 / 4; background: #666666; color: #fff; }
-footer { grid-column: 1 / 4; background: #002244; color: #fff; }`,
+footer { grid-column: 1 / 4; background: #fa2c05; color: #fff; }`,
     html: `<div class="grail">
   <header>Header</header>
   <aside class="left">Left Nav</aside>
@@ -219,10 +219,10 @@ footer { grid-column: 1 / 4; background: #002244; color: #fff; }`,
   font-size: 0.82rem;
 }
 
-.span-12 { grid-column: 1 / 13; background: #0018a8; }
-.span-6  { grid-column: 1 / 7;  background: #0098db; }
-.span-4  { grid-column: 4 / 9;  background: #002244; }
-.span-2  { grid-column: 3 / 5;  background: #e00034; }`,
+.span-12 { grid-column: 1 / 13; background: #8514f5; }
+.span-6  { grid-column: 1 / 7;  background: #0546ff; }
+.span-4  { grid-column: 4 / 9;  background: #fa2c05; }
+.span-2  { grid-column: 3 / 5;  background: #e90364; }`,
     html: `<div class="grid-12">
   <div class="tile span-12">Span 12 (1 / 13)</div>
   <div class="tile span-6">Span 6 (1 / 7)</div>
@@ -250,15 +250,15 @@ footer { grid-column: 1 / 4; background: #002244; color: #fff; }`,
 .card {
   padding: 1.5rem 1rem;
   border-radius: 12px;
-  background: #0018a8;
+  background: #8514f5;
   color: #fff;
   font-weight: 800;
   text-align: center;
   font-size: 1.1rem;
 }
 
-.card:nth-child(2) { background: #0098db; }
-.card:nth-child(3) { background: #002244; }
+.card:nth-child(2) { background: #0546ff; }
+.card:nth-child(3) { background: #fa2c05; }
 .card:nth-child(4) { background: #666666; }`,
     html: `<div class="gallery">
   <div class="card">1</div>
@@ -298,7 +298,7 @@ footer { grid-column: 1 / 4; background: #002244; color: #fff; }`,
 .visual {
   block-size: 64px;
   border-radius: 8px;
-  background: #00a3e0;
+  background: #f637e3;
 }`,
     html: `<div class="cards">
   <article class="card">
@@ -385,12 +385,12 @@ footer { grid-column: 1 / 4; background: #002244; color: #fff; }`,
 
 .ratio-16-9 {
   aspect-ratio: 16 / 9;
-  background: #0018a8;
+  background: #8514f5;
 }
 
 .ratio-1-1 {
   aspect-ratio: 1 / 1;
-  background: #0098db;
+  background: #0546ff;
 }`,
     html: `<div class="grid">
   <div class="media ratio-16-9">16 / 9</div>
@@ -491,7 +491,7 @@ footer { grid-column: 1 / 4; background: #002244; color: #fff; }`,
   .profile-card {
     grid-template-columns: auto 1fr;
     align-items: center;
-    background: light-dark(#eaf1f7, #142238);
+    background: light-dark(#f6f5f6, #232125);
   }
 }`,
     html: `<div class="card-wrapper">
@@ -562,7 +562,7 @@ footer { grid-column: 1 / 4; background: #002244; color: #fff; }`,
   column-count: 3;
   column-gap: 2rem;
   /* Shorthand: width | style | color */
-  column-rule: 3px double #e00034;
+  column-rule: 3px double #e90364;
   padding: 1rem;
   border-radius: 12px;
   background: var(--surface-2);
@@ -573,7 +573,7 @@ footer { grid-column: 1 / 4; background: #002244; color: #fff; }`,
     <strong>Einzel-Properties:</strong> <code>column-rule-style</code>, <code>column-rule-width</code> und <code>column-rule-color</code> lassen sich unabhängig voneinander setzen und überschreiben.
   </div>
   <div class="article-shorthand">
-    <strong>Shorthand:</strong> Mit <code>column-rule: 3px double #e00034</code> definierst du Breite, Stil und Farbe elegant in einer einzigen Zeile — genau wie bei <code>border</code>.
+    <strong>Shorthand:</strong> Mit <code>column-rule: 3px double #e90364</code> definierst du Breite, Stil und Farbe elegant in einer einzigen Zeile — genau wie bei <code>border</code>.
   </div>
 </div>`
   },
@@ -611,7 +611,7 @@ footer { grid-column: 1 / 4; background: #002244; color: #fff; }`,
   column-span: all;
   margin-block: 0.85rem;
   padding: 0.65rem 0.9rem;
-  border-inline-start: 4px solid #e00034;
+  border-inline-start: 4px solid #e90364;
   border-radius: 8px;
   background: var(--surface);
   font-weight: 600;

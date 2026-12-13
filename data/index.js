@@ -1,7 +1,7 @@
-import { LAYOUT_HACKS } from './hacks-layout.js?v=2';
-import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=2';
-import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=2';
-import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=2';
+import { LAYOUT_HACKS } from './hacks-layout.js?v=3';
+import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=3';
+import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=3';
+import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=3';
 
 export const CATEGORIES = [
   {

@@ -1,4 +1,4 @@
-import { CATEGORIES, HACKS } from '../data/index.js?v=2';
+import { CATEGORIES, HACKS } from '../data/index.js?v=3';
 import { highlightCode } from './syntax.js';
 
 // ==========================================================================

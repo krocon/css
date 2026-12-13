@@ -154,7 +154,7 @@ export const SELECTOR_HACKS = [
     border-radius: 10px;
     border: none;
     font-weight: 700;
-    background: #e00034;
+    background: #e90364;
     color: white;
   }
 }`,
@@ -174,7 +174,7 @@ export const SELECTOR_HACKS = [
     tip: 'Tipp: @scope berücksichtigt außerdem Baum-Nähe (Proximity) — ideal für verschachtelte Light/Dark-Inseln.',
     tags: ['@scope', 'donut scope', 'scoping', 'komponenten', 'architektur'],
     css: `p {
-  color: #e00034;
+  color: #e90364;
   font-weight: 700;
 }
 
@@ -270,10 +270,10 @@ export const NEXT_HACKS = [
   transition: corner-shape 0.35s ease, transform 0.25s ease;
 }
 
-.squircle { background: #0018a8; corner-shape: squircle; }
-.scoop    { background: #e00034; corner-shape: scoop; }
-.bevel    { background: #0098db; corner-shape: bevel; }
-.notch    { background: #002244; corner-shape: notch; }
+.squircle { background: #8514f5; corner-shape: squircle; }
+.scoop    { background: #e90364; corner-shape: scoop; }
+.bevel    { background: #0546ff; corner-shape: bevel; }
+.notch    { background: #fa2c05; corner-shape: notch; }
 
 .box:hover {
   corner-shape: round;
@@ -395,9 +395,9 @@ export const NEXT_HACKS = [
   text-align: center;
 }
 
-.s1 { background: #0018a8; }
+.s1 { background: #8514f5; }
 .s2 { background: #007096; }
-.s3 { background: #00a3e0; }`,
+.s3 { background: #f637e3; }`,
     html: `<div class="carousel">
   <div class="slide s1">Slide 1 — Wisch / Scroll →</div>
   <div class="slide s2">Slide 2 — Rastet exakt ein!</div>
@@ -436,9 +436,9 @@ export const NEXT_HACKS = [
   rotate: random(-7deg, 7deg);
 }
 
-.note:nth-child(1) { background: #0C2340; }
-.note:nth-child(2) { background: #00A3E0; }
-.note:nth-child(3) { background: #4AC9E3; color: #0C2340; }`,
+.note:nth-child(1) { background: #8514f5; }
+.note:nth-child(2) { background: #f637e3; }
+.note:nth-child(3) { background: #00ad9a; color: #151417; }`,
     html: `<div class="board">
   <div class="note" style="--fallback-r: -3deg">Notiz A</div>
   <div class="note" style="--fallback-r: 2.5deg">Notiz B</div>

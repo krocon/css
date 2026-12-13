@@ -184,8 +184,8 @@ export const MOTION_HACKS = [
   block-size: calc(sibling-index() * 28px);
   background: color-mix(
     in oklab,
-    #0018a8 calc(100% * sibling-index() / sibling-count()),
-    #4ac9e3
+    #8514f5 calc(100% * sibling-index() / sibling-count()),
+    #00ad9a
   );
   animation: pop 1.6s ease-in-out infinite alternate;
   animation-delay: calc(sibling-index() * 110ms);

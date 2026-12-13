@@ -142,21 +142,22 @@ function buildPreviewSrcdoc(css, html) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   :root {
     color-scheme: ${theme};
-    --surface: light-dark(#f6f8fa, #0f1624);
-    --surface-2: light-dark(#eaf1f7, #172236);
-    --text: light-dark(#0c2340, #f2f6fa);
-    --muted: light-dark(#3d4f66, #9cb0c9);
-    --border: light-dark(rgba(12, 35, 64, 0.12), rgba(255, 255, 255, 0.12));
-    --accent: light-dark(#0018a8, #00a3e0);
+    --surface: light-dark(#ffffff, oklch(16.93% 0.004 285.95));
+    --surface-2: light-dark(oklch(97.12% 0.002 325.59), oklch(25.16% 0.008 308.11));
+    --text: light-dark(oklch(19.37% 0.006 300.98), oklch(98.81% 0 0));
+    --muted: light-dark(oklch(36.98% 0.014 302.71), oklch(84.01% 0.009 308.34));
+    --border: light-dark(oklch(91.75% 0.004 301.42), oklch(36.98% 0.014 302.71));
+    --accent: light-dark(oklch(53.18% 0.28 296.97), color-mix(in srgb, oklch(53.18% 0.28 296.97), white 70%));
   }
   html, body {
     margin: 0;
     min-block-size: 100%;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     background: var(--surface);
     color: var(--text);
     line-height: 1.55;
@@ -168,7 +169,7 @@ function buildPreviewSrcdoc(css, html) {
   h1, h2, h3, h4, p { margin: 0; }
   p + p { margin-block-start: 0.5rem; }
   code {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.86em;
     padding: 0.12rem 0.38rem;
     border-radius: 6px;

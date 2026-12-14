@@ -1,4 +1,4 @@
-import { LAYOUT_HACKS } from './hacks-layout.js?v=4';
+import { LAYOUT_HACKS } from './hacks-layout.js?v=5';
 import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=4';
 import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=4';
 import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=4';

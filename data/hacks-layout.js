@@ -298,7 +298,7 @@ footer { grid-column: 1 / 4; background: #fa2c05; color: #fff; }`,
 .visual {
   block-size: 64px;
   border-radius: 8px;
-  background: #f637e3;
+  background: #0546ff;
 }`,
     html: `<div class="cards">
   <article class="card">
@@ -385,12 +385,12 @@ footer { grid-column: 1 / 4; background: #fa2c05; color: #fff; }`,
 
 .ratio-16-9 {
   aspect-ratio: 16 / 9;
-  background: #8514f5;
+  background: #0546ff;
 }
 
 .ratio-1-1 {
   aspect-ratio: 1 / 1;
-  background: #0546ff;
+  background: #3d8bff;
 }`,
     html: `<div class="grid">
   <div class="media ratio-16-9">16 / 9</div>

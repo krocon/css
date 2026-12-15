@@ -295,6 +295,228 @@ details[open]::details-content {
   <div class="tile"><strong>Hover B</strong><br><small>Kein Layout-Reflow</small></div>
   <div class="tile"><strong>Hover C</strong><br><small>A11y-freundlich</small></div>
 </div>`
+  },
+  {
+    id: 'smooth-scroll-behavior',
+    title: 'scroll-behavior: smooth — Sanfte Anker-Sprünge',
+    category: 'motion',
+    source: 'developedbyed-oneliners',
+    sourceLink: {
+      label: 'developedbyed',
+      url: 'https://www.youtube.com/watch?v=Xc6G3oV24yE&t=154s'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: '@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }',
+    summary: 'Eine einzige Zeile CSS verwandelt abrupte Sprünge zu Anker-Links (#kapitel-2) in weiches, natives Scrollen — ganz ohne JavaScript-Scroll-Bibliothek. Eingepackt in prefers-reduced-motion: no-preference bleibt das Springen für bewegungsempfindliche Nutzer automatisch barrierefrei.',
+    tip: 'Tipp: Klicke oben auf Kapitel 1, 2 und 3 und schalte „Smooth Scroll aktiv“ zum direkten Vergleich ein/aus! Mit scroll-margin-top verhinderst du zudem, dass ein Sticky-Header das Sprungziel verdeckt.',
+    tags: ['scroll-behavior', 'smooth', 'anchor', 'scroll', 'a11y', 'ohne js', 'developedbyed'],
+    css: `.demo {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.links {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.links a {
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.links a:hover { border-color: var(--accent); }
+
+.ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.scroller {
+  block-size: 185px;
+  overflow-y: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 0.85rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+/* Der 1-Zeilen-Effekt (respektiert prefers-reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .demo:has(.smooth-toggle:checked) .scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.chapter {
+  min-block-size: 155px;
+  padding: 1rem;
+  border-radius: 12px;
+  scroll-margin-top: 0.85rem;
+  color: #ffffff;
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+}
+
+.c1 { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+.c2 { background: linear-gradient(135deg, #0284c7, #0d9488); }
+.c3 { background: linear-gradient(135deg, #db2777, #ea580c); }`,
+    html: `<div class="demo">
+  <div class="bar">
+    <nav class="links" aria-label="Kapitel-Sprünge">
+      <a href="#kap-1">Kapitel 1</a>
+      <a href="#kap-2">Kapitel 2</a>
+      <a href="#kap-3">Kapitel 3</a>
+    </nav>
+    <label class="ctrl">
+      <input type="checkbox" class="smooth-toggle" checked>
+      <span>Smooth Scroll aktiv</span>
+    </label>
+  </div>
+
+  <div class="scroller" id="b7-scroller">
+    <section id="kap-1" class="chapter c1">
+      <strong>Kapitel 1 — Start</strong>
+      <small>Klicke oben auf Kapitel 3 und schau beim Scrollen zu.</small>
+    </section>
+    <section id="kap-2" class="chapter c2">
+      <strong>Kapitel 2 — Mitte</strong>
+      <small>scroll-margin-top hält sauber Abstand zur Oberkante.</small>
+    </section>
+    <section id="kap-3" class="chapter c3">
+      <strong>Kapitel 3 — Ziel</strong>
+      <small>100 % natives CSS — 0 Zeilen JavaScript.</small>
+    </section>
+  </div>
+</div>
+
+<script>
+  // Im srcdoc-Iframe verhindert e.preventDefault() das Laden der Eltern-URL;
+  // scrollTo() ohne behavior-Option nutzt direkt das CSS scroll-behavior!
+  const scroller = document.getElementById('b7-scroller');
+  document.querySelectorAll('.links a').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) scroller.scrollTo({ top: target.offsetTop - scroller.offsetTop - 14 });
+    });
+  });
+</script>`
+  },
+  {
+    id: 'scroll-reveal-view-timeline',
+    title: 'Scroll-Reveal Karten (animation-timeline: view())',
+    category: 'motion',
+    source: 'cssnippets-8-pro-tips',
+    sourceLink: {
+      label: 'CSSnippets',
+      url: 'https://www.youtube.com/watch?v=gDCDhJTx0iI&t=109s'
+    },
+    support: 'newly',
+    supportLabel: 'Chrome / Edge / Safari 26+',
+    oneliner: '.card { animation: fadeUp linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }',
+    summary: 'Statt IntersectionObserver in JavaScript koppelt animation-timeline: view() eine Einblend-Animation direkt an den Sichtbarkeits-Fortschritt jeder einzelnen Karte im Scroll-Container. Mit animation-range: entry 0% cover 32% ist die Karte weich hochgeglitten und vollständig sichtbar, sobald sie zu einem Drittel im Bild steht.',
+    tip: 'Tipp: Scrolle langsam in der Box nach unten und wieder hoch — die Animation läuft vorwärts wie rückwärts exakt synchron zum Scroll-Balken! Mit @supports und prefers-reduced-motion bleibt alles sicher zugänglich.',
+    tags: ['view()', 'animation-timeline', 'animation-range', 'scroll-driven', 'reveal', 'ohne js', 'cssnippets'],
+    css: `.feed {
+  block-size: 245px;
+  overflow-y: auto;
+  padding: 0.9rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.lead {
+  min-block-size: 135px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.card {
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: grid;
+  gap: 0.25rem;
+}
+
+.card small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Reine CSS Scroll-Reveal-Animation ohne IntersectionObserver */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      animation: fadeUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    translate: 0 38px;
+    scale: 0.88;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}`,
+    html: `<div class="feed">
+  <div class="lead">↓ Langsam nach unten scrollen, um den view()-Reveal zu sehen</div>
+
+  <article class="card">
+    <strong>01 · Kein IntersectionObserver</strong>
+    <small>animation-timeline: view() beobachtet jede Karte nativ im Compositor.</small>
+  </article>
+  <article class="card">
+    <strong>02 · Präziser Bereich</strong>
+    <small>animation-range: entry 0% cover 32% beendet den Einflug rechtzeitig.</small>
+  </article>
+  <article class="card">
+    <strong>03 · Vor- &amp; rückwärts flüssig</strong>
+    <small>Scrolle hoch und runter — die Bewegung folgt direkt deinem Finger.</small>
+  </article>
+  <article class="card">
+    <strong>04 · 0 Zeilen JavaScript</strong>
+    <small>Komplett barrierefrei geschützt durch prefers-reduced-motion.</small>
+  </article>
+</div>`
   }
 ];
 
@@ -1562,6 +1784,201 @@ export const COLOR_HACKS = [
       <div class="sheet-box">Identisches CSS — nur <code>color-scheme: dark</code>.</div>
       <button type="button" class="cta">Primary Action</button>
     </div>
+  </div>
+</div>`
+  },
+  {
+    id: 'light-dark-images',
+    title: 'light-dark() für Bilder & Gradients',
+    category: 'colors',
+    source: 'css2',
+    sourceLink: {
+      label: 'Web Dev Simplified',
+      url: 'https://www.youtube.com/watch?v=mUdAoSwJ8Uw&t=516s'
+    },
+    support: 'experimental',
+    supportLabel: 'CSS Images 5 / Preview',
+    oneliner: 'background-image: light-dark(url(day.webp), url(night.webp));',
+    summary: 'light-dark() funktioniert künftig nicht nur für Farben, sondern auch für Bilder (url()) und CSS-Gradients: Der erste Wert gilt im Light Mode, der zweite im Dark Mode — automatisch gesteuert über color-scheme. So wechseln Hintergründe, Illustrationen und Verläufe beim Theme-Wechsel ohne doppelte Media-Queries.',
+    tip: 'Tipp: Schalte oben zwischen Light und Dark um — sowohl das Cover-Bild (Ember ↔ Aurora) als auch der Badge-Verlauf wechseln automatisch! Für Browser, die light-dark() bisher nur bei Farben kennen, greift der @supports-Fallback.',
+    tags: ['light-dark()', 'images', 'gradients', 'dark mode', 'color-scheme', 'css2'],
+    css: `.demo {
+  color-scheme: light;
+  color: var(--text);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.demo:has(#ld-dark:checked) {
+  color-scheme: dark;
+}
+
+/* Native light-dark() Syntax für Bilder und Verläufe */
+.hero {
+  min-block-size: 165px;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  color: #ffffff;
+  display: grid;
+  align-content: space-between;
+  background: light-dark(
+    url(./assets/cover-ember.webp),
+    url(./assets/cover-aurora.webp)
+  ) center / cover;
+}
+
+.badge {
+  justify-self: start;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: light-dark(
+    linear-gradient(120deg, #f97316, #e11d48),
+    linear-gradient(120deg, #06b6d4, #10b981)
+  );
+}
+
+/* Fallback für Browser, die light-dark() noch auf <color> beschränken */
+@supports not (background-image: light-dark(linear-gradient(#000, #000), linear-gradient(#fff, #fff))) {
+  .hero { background: url(./assets/cover-ember.webp) center / cover; }
+  .demo:has(#ld-dark:checked) .hero { background: url(./assets/cover-aurora.webp) center / cover; }
+  .badge { background: linear-gradient(120deg, #f97316, #e11d48); }
+  .demo:has(#ld-dark:checked) .badge { background: linear-gradient(120deg, #06b6d4, #10b981); }
+}
+
+.hero strong {
+  font-size: 1.15rem;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.55);
+}
+
+.switcher {
+  display: inline-flex;
+  justify-self: start;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.switcher label {
+  position: relative;
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switcher input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+}
+
+.switcher label:has(:checked) {
+  background: var(--accent);
+  color: light-dark(#ffffff, #151417);
+}`,
+    html: `<div class="demo">
+  <div class="switcher" role="radiogroup" aria-label="Theme für Bild und Verlauf wählen">
+    <label><input type="radio" name="ld-img" id="ld-light" checked><span>Light Mode</span></label>
+    <label><input type="radio" name="ld-img" id="ld-dark"><span>Dark Mode</span></label>
+  </div>
+
+  <div class="hero">
+    <span class="badge">color-scheme gesteuert</span>
+    <strong>Ember (Tag) ↔ Aurora (Nacht)</strong>
+  </div>
+</div>`
+  },
+  {
+    id: 'css-alpha-function',
+    title: 'alpha() — Transparenz aus jeder Farbe',
+    category: 'colors',
+    source: 'css2',
+    sourceLink: {
+      label: 'Web Dev Simplified',
+      url: 'https://www.youtube.com/watch?v=mUdAoSwJ8Uw&t=589s'
+    },
+    support: 'experimental',
+    supportLabel: 'CSS Color 5 / Preview',
+    oneliner: 'background: alpha(from var(--brand) / 18%);',
+    summary: 'alpha(from <color> / <prozent>) leitet halbtransparente Varianten direkt aus jeder beliebigen Farb-Variable ab — egal ob Hex, OKLCH oder Named Color und ganz ohne Zerlegen in RGB/HSL-Kanäle. Eine einzige Markenfarbe genügt damit für Text, Rahmen, zarte Flächen und Hover-Zustände.',
+    tip: 'Tipp: Wähle oben eine beliebige Farbe aus — alle vier Transparenz-Stufen berechnen sich live aus einer einzigen Variable --brand! Bis alpha() überall landet, dient color-mix(..., transparent) direkt darüber als nahtloser Fallback.',
+    tags: ['alpha()', 'transparency', 'color', 'design tokens', 'color-mix', 'css2'],
+    css: `.demo {
+  --brand: #6366f1;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.swatch {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: 600 0.78rem / 1 inherit;
+  cursor: pointer;
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 0.6rem;
+}
+
+.step {
+  padding: 0.9rem 0.75rem;
+  border-radius: 12px;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid color-mix(in oklch, var(--brand) 38%, transparent);
+  border-color: alpha(from var(--brand) / 38%);
+}
+
+/* Fallback per color-mix + modernes alpha(from var(--brand) / %) */
+.a100 { background: var(--brand); color: #ffffff; }
+.a70  { background: color-mix(in oklch, var(--brand) 70%, transparent); background: alpha(from var(--brand) / 70%); color: #ffffff; }
+.a35  { background: color-mix(in oklch, var(--brand) 35%, transparent); background: alpha(from var(--brand) / 35%); color: var(--text); }
+.a14  { background: color-mix(in oklch, var(--brand) 14%, transparent); background: alpha(from var(--brand) / 14%); color: var(--text); }
+
+.step code {
+  font-size: 0.7rem;
+  font-weight: 500;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  opacity: 0.85;
+}`,
+    html: `<div class="demo" id="alpha-demo">
+  <div class="toolbar">
+    <span>--brand:</span>
+    <button type="button" class="swatch" onclick="document.getElementById('alpha-demo').style.setProperty('--brand', '#6366f1')">Indigo</button>
+    <button type="button" class="swatch" onclick="document.getElementById('alpha-demo').style.setProperty('--brand', '#e11d48')">Crimson</button>
+    <button type="button" class="swatch" onclick="document.getElementById('alpha-demo').style.setProperty('--brand', '#059669')">Emerald</button>
+    <button type="button" class="swatch" onclick="document.getElementById('alpha-demo').style.setProperty('--brand', '#d97706')">Amber</button>
+  </div>
+
+  <div class="scale">
+    <div class="step a100"><span>100 %</span><code>var(--brand)</code></div>
+    <div class="step a70"><span>70 %</span><code>/ 70%</code></div>
+    <div class="step a35"><span>35 %</span><code>/ 35%</code></div>
+    <div class="step a14"><span>14 %</span><code>/ 14%</code></div>
   </div>
 </div>`
   }

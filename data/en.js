@@ -35,6 +35,14 @@ export const CATEGORIES_EN = {
   gimmicks: {
     label: 'Gimmicks',
     description: 'Playful CSS effects, showstoppers & visual tricks with zero JavaScript.'
+  },
+  neumorphism: {
+    label: 'Neumorphism',
+    description: 'Tactile Soft-UI surfaces, controls, clock, loader & standalone micro-library (css/neumorphism.css).'
+  },
+  gradients: {
+    label: 'Gradient Generator',
+    description: 'Modern CSS-variables gradient generator with in oklch/oklab interpolation, color-mix() easing curves & gradient recipes.'
   }
 };
 
@@ -172,6 +180,34 @@ export const HACKS_EN = {
       'Funktioniert in allen Browsern ohne JavaScript.': 'Works in all browsers without JavaScript.'
     }
   },
+  'object-fit-image-control': {
+    title: 'object-fit: cover vs. contain & fill',
+    summary: 'Once an <img> gets fixed width and height, the default fill stretches the image. object-fit: cover crops proportionally to fill the box edge-to-edge, while contain fits the whole image undistorted — no wrapper div or background-image needed.',
+    tip: 'Tip: Compare fill (stretched), cover (cleanly fills the vertical frame), and contain (entire image visible) below! Add object-position: 20% 50% to shift the focal crop under cover.',
+    text: {
+      'Ember mit object-fit: fill': 'Ember with object-fit: fill',
+      'Standard (verzerrt)': 'Default (stretched)',
+      'Ember mit object-fit: cover': 'Ember with object-fit: cover',
+      'Proportional voll': 'Fills proportionally',
+      'Ember mit object-fit: contain': 'Ember with object-fit: contain',
+      'Komplettes Bild': 'Entire image'
+    }
+  },
+  'dynamic-viewport-units': {
+    title: '100dvh / svh / lvh — Mobile Viewport Height',
+    summary: 'On mobile browsers, classic 100vh often extends behind the address bar and clips bottom CTAs. Dynamic viewport units fix this cleanly: 100svh always targets the smallest safe area (bar visible), 100lvh the largest (bar hidden), and 100dvh resizes dynamically.',
+    tip: 'Tip: Toggle the simulated mobile address bar above to watch 100vh clip while 100dvh adapts and 100svh stays steady! For hero sections without scroll jank on iOS/Android, 100svh is often the calmest pick.',
+    text: {
+      '/* Simuliert ein Smartphone mit ein-/ausklappbarer Adressleiste */': '/* Simulates a mobile viewport with an expanding/collapsing address bar */',
+      '/* 100vh: immer maximale Höhe -> Button rutscht unter die Leiste */': '/* 100vh: always max height -> CTA slides beneath the bar */',
+      '/* 100dvh: passt sich live an die sichtbare Höhe (180px - Leiste) an */': '/* 100dvh: adapts live to the visible height (180px - bar) */',
+      '/* 100svh: immer sicher für die kleinste Viewport-Höhe (kein Springen) */': '/* 100svh: always safe for the smallest viewport height (zero jump) */',
+      'Mobile Browser-Adressleiste sichtbar': 'Mobile browser address bar visible',
+      'Abgeschnitten!': 'Clipped!',
+      'Passt sich an': 'Adapts live',
+      'Immer stabil': 'Always stable'
+    }
+  },
   'starting-style': {
     title: '@starting-style Entry Animation',
     summary: 'Enables smooth fade-in transitions straight from display: none — e.g. for popovers, dialogs or dynamically inserted elements.',
@@ -222,6 +258,42 @@ export const HACKS_EN = {
     text: {
       'Kein Layout-Reflow': 'No layout reflow',
       'A11y-freundlich': 'A11y friendly'
+    }
+  },
+  'smooth-scroll-behavior': {
+    title: 'scroll-behavior: smooth — Smooth Anchor Jumps',
+    summary: 'One line of CSS turns abrupt jumps to anchor links (#chapter-2) into native smooth scrolling — with zero JavaScript scroll libraries. Wrapping it in prefers-reduced-motion: no-preference keeps jumps accessible automatically.',
+    tip: 'Tip: Click Chapter 1, 2, and 3 above and toggle “Smooth scroll active” to compare directly! Pair with scroll-margin-top so sticky headers never overlap your anchor target.',
+    text: {
+      '/* Der 1-Zeilen-Effekt (respektiert prefers-reduced-motion) */': '/* The 1-line effect (respects prefers-reduced-motion) */',
+      'Kapitel-Sprünge': 'Chapter links',
+      'Kapitel 1': 'Chapter 1',
+      'Kapitel 2': 'Chapter 2',
+      'Kapitel 3': 'Chapter 3',
+      'Smooth Scroll aktiv': 'Smooth scroll active',
+      'Kapitel 1 — Start': 'Chapter 1 — Start',
+      'Klicke oben auf Kapitel 3 und schau beim Scrollen zu.': 'Click Chapter 3 above and watch the smooth scroll.',
+      'Kapitel 2 — Mitte': 'Chapter 2 — Middle',
+      'scroll-margin-top hält sauber Abstand zur Oberkante.': 'scroll-margin-top keeps clean breathing room at the top edge.',
+      'Kapitel 3 — Ziel': 'Chapter 3 — Target',
+      '100 % natives CSS — 0 Zeilen JavaScript.': '100% native CSS — 0 lines of JavaScript.'
+    }
+  },
+  'scroll-reveal-view-timeline': {
+    title: 'Scroll-Reveal Cards (animation-timeline: view())',
+    summary: 'Instead of JavaScript IntersectionObserver boilerplate, animation-timeline: view() links each card’s entrance animation directly to its visibility inside the scrollport. With animation-range: entry 0% cover 32%, every card glides up into full opacity by the time one-third of it is in view.',
+    tip: 'Tip: Scroll slowly down and back up inside the box — the animation scrubs smoothly in both directions on the compositor! Guarded with @supports and prefers-reduced-motion.',
+    text: {
+      '/* Reine CSS Scroll-Reveal-Animation ohne IntersectionObserver */': '/* Pure CSS scroll-reveal animation with zero IntersectionObserver */',
+      '↓ Langsam nach unten scrollen, um den view()-Reveal zu sehen': '↓ Scroll down slowly to watch the view() reveal',
+      '01 · Kein IntersectionObserver': '01 · No IntersectionObserver',
+      'animation-timeline: view() beobachtet jede Karte nativ im Compositor.': 'animation-timeline: view() tracks each card natively on the compositor.',
+      '02 · Präziser Bereich': '02 · Precise range',
+      'animation-range: entry 0% cover 32% beendet den Einflug rechtzeitig.': 'animation-range: entry 0% cover 32% finishes the reveal right on cue.',
+      '03 · Vor- &amp; rückwärts flüssig': '03 · Smooth both ways',
+      'Scrolle hoch und runter — die Bewegung folgt direkt deinem Finger.': 'Scroll up and down — motion scrubs smoothly with your scroll position.',
+      '04 · 0 Zeilen JavaScript': '04 · 0 lines of JavaScript',
+      'Komplett barrierefrei geschützt durch prefers-reduced-motion.': 'Safely gated behind prefers-reduced-motion for accessibility.'
     }
   },
   'color-mix-palette': {
@@ -422,6 +494,26 @@ export const HACKS_EN = {
       '/* Layer 2: Semantic Tokens (adaptieren automatisch) */': '/* Layer 2: semantic tokens (adapt automatically) */'
     }
   },
+  'light-dark-images': {
+    title: 'light-dark() for Images & Gradients',
+    summary: 'light-dark() extends beyond plain colors to images (url()) and CSS gradients: the first value applies in light mode and the second in dark mode, driven automatically by color-scheme. Backgrounds, artwork, and gradients switch themes without duplicate media queries.',
+    tip: 'Tip: Toggle Light and Dark above — both the cover artwork (Ember ↔ Aurora) and the badge gradient swap automatically! Browsers that only support light-dark() for colors fall back cleanly via @supports.',
+    text: {
+      '/* Native light-dark() Syntax für Bilder und Verläufe */': '/* Native light-dark() syntax for images and gradients */',
+      '/* Fallback für Browser, die light-dark() noch auf <color> beschränken */': '/* Fallback for browsers where light-dark() is still color-only */',
+      'Theme für Bild und Verlauf wählen': 'Choose theme for image and gradient',
+      'color-scheme gesteuert': 'color-scheme driven',
+      'Ember (Tag) ↔ Aurora (Nacht)': 'Ember (Day) ↔ Aurora (Night)'
+    }
+  },
+  'css-alpha-function': {
+    title: 'alpha() — Transparency From Any Color',
+    summary: 'alpha(from <color> / <percentage>) derives translucent shades straight from any base color variable — hex, OKLCH, or named — without unpacking RGB/HSL channels. A single brand token can drive text, borders, subtle surfaces, and hover fills.',
+    tip: 'Tip: Pick any color swatch above — all four alpha steps compute live from one --brand custom property! Until alpha() ships everywhere, color-mix(..., transparent) directly above acts as a seamless fallback.',
+    text: {
+      '/* Fallback per color-mix + modernes alpha(from var(--brand) / %) */': '/* Fallback via color-mix + modern alpha(from var(--brand) / %) */'
+    }
+  },
   'text-ellipsis-cookbook': {
     summary: 'From krocon/css-cookbook (recipe 01): truncates one-line titles with “…” and multi-line text with -webkit-line-clamp — including the famous min-width: 0 pitfall!',
     tip: 'Tip: In flexbox, children need min-width: 0; in CSS grid use minmax(0, 1fr) instead of 1fr — otherwise long text blows up the layout!',
@@ -472,6 +564,39 @@ export const HACKS_EN = {
     text: {
       'Startseite': 'Home',
       'Kontakt': 'Contact'
+    }
+  },
+  'text-overflow-custom-string': {
+    title: 'text-overflow: Custom String & 2-Value Scroll',
+    summary: 'Beyond standard ellipsis, text-overflow accepts custom truncation strings like " →" or " [more]". With two values (text-overflow: "← " " →") on a horizontally scrollable box, the browser shows independent overflow indicators at the start and end edges as you scroll.',
+    tip: 'Tip: Drag the width slider or scroll horizontally in the bottom row! Two-value indicators are currently fullest in Firefox while other browsers degrade cleanly to ellipsis.',
+    text: {
+      '/* Eigener String statt "…" (Fallback: ellipsis) */': '/* Custom string instead of "…" (fallback: ellipsis) */',
+      '/* 2-Wert-Syntax: getrennte Zeichen links & rechts beim Scrollen */': '/* 2-value syntax: independent start & end indicators while scrolling */',
+      'Container-Breite': 'Container width',
+      'Moderne CSS-Typografie ohne JavaScript-Truncate-Helfer': 'Modern CSS typography without JavaScript truncation helpers',
+      'overflow-x: auto; text-overflow: "← " " →" (horizontal scrollen)': 'overflow-x: auto; text-overflow: "← " " →" (scroll horizontally)',
+      'Anfang der Zeile · Mitte beim Scrollen sichtbar · Ende der langen CSS-Zeile': 'Start of line · middle visible while scrolling · end of the long CSS line'
+    }
+  },
+  'vertical-writing-mode': {
+    title: 'writing-mode: vertical-rl — Vertical Typography',
+    summary: 'writing-mode: vertical-rl rotates both text flow and layout box vertically without pulling elements out of flow like transform: rotate(). Paired with text-orientation: upright, you can even stack upright editorial type rails cleanly with zero manual width hacks.',
+    tip: 'Tip: Switch between vertical-rl, vertical-lr, and upright above! Unlike transform: rotate(-90deg), the browser automatically sizes the box to fit vertical text flow.',
+    text: {
+      '/* Der 1-Zeilen-Trick: dreht Textfluss UND Layout-Box sauber vertikal */': '/* The 1-line trick: rotates text flow AND layout box cleanly */',
+      'Schreibrichtung wählen': 'Choose writing mode',
+      'Editorial-Layout ohne transform: rotate()': 'Editorial layout without transform: rotate()',
+      'Die Rand-Beschriftung bleibt ein echtes Flow-Element — der Browser berechnet ihre exakte Breite und Höhe automatisch.': 'The side rail remains a real in-flow element — the browser computes its exact width and height automatically.'
+    }
+  },
+  'gradient-text-clip': {
+    title: 'Gradient Text (background-clip: text)',
+    summary: 'Because CSS color cannot take a gradient directly, you apply the gradient to background, clip it to the letterforms with background-clip: text, and reveal it via color: transparent — creating bold Apple-style gradient headlines in three lines of CSS.',
+    tip: 'Tip: Key gotcha: always declare background-clip: text AFTER the background shorthand — otherwise background silently resets the clip back to border-box!',
+    text: {
+      '/* Reihenfolge beachten: erst background, DANN background-clip: text */': '/* Order matters: declare background first, THEN background-clip: text */',
+      'Farbverlauf wählen': 'Choose gradient'
     }
   },
   'exclusive-accordion': {
@@ -535,6 +660,32 @@ export const HACKS_EN = {
     tip: 'Tip: Saves you error-prone custom checkbox rebuilds and keeps 100% native accessibility.',
     text: { 'Newsletter aktivieren': 'Enable newsletter' }
   },
+  'anchor-positioning-popover': {
+    title: 'Anchor Positioning + Popover (position-area & flip-block)',
+    summary: 'CSS Anchor Positioning tethers a native popover directly to its trigger button via position-area (using the implicit popovertarget anchor) and matches its width with anchor-size(width). With position-try-fallbacks: flip-block, the panel flips automatically at viewport edges — no Popper.js or Floating UI.',
+    tip: 'Tip: Open “Open actions ▾” and scroll up and down inside the box — the popover flips cleanly above/below the button and hides via anchors-visible when the trigger leaves view!',
+    text: {
+      '/* Nur aktivieren, wenn Anchor Positioning unterstützt wird (sonst bleibt Popover zentriert) */': '/* Only enable when Anchor Positioning is supported (otherwise popover stays centered) */',
+      '↑ Nach oben scrollen, um flip-block zu testen': '↑ Scroll up to test flip-block',
+      'Aktionen öffnen ▾': 'Open actions ▾',
+      'Duplizieren': 'Duplicate',
+      'Link kopieren': 'Copy link',
+      'Archivieren': 'Archive',
+      '↓ Nach unten scrollen (auto-flip &amp; anchors-visible)': '↓ Scroll down (auto-flip &amp; anchors-visible)'
+    }
+  },
+  'css-resize-handle': {
+    title: 'resize: both — Make Any Element Resizable',
+    summary: 'Not only <textarea> can have a resize drag handle: pairing resize: both (or horizontal / vertical) with overflow: auto makes any <div> or panel user-resizable right in the browser — 0 lines of drag JavaScript.',
+    tip: 'Tip: Grab and drag the bottom-right corner of the box! Without overflow set to something other than visible (like auto or hidden), the browser ignores resize.',
+    text: {
+      '/* resize wirkt erst zusammen mit overflow != visible */': '/* resize only activates when overflow is not visible */',
+      'Resize-Achse wählen': 'Choose resize axis',
+      'Ziehbare CSS-Box': 'Resizable CSS box',
+      'Unten rechts anfassen &amp; ziehen — komplett nativ mit': 'Drag the bottom-right corner — 100% native with',
+      'Ziehen ↘': 'Drag ↘'
+    }
+  },
   'has-parent-selector': {
     title: ':has() — The Parent Selector',
     summary: 'The biggest CSS game changer in years: style a parent based on the state or content of its children — without JS classes.',
@@ -594,6 +745,16 @@ export const HACKS_EN = {
       '— Spart CPU &amp; Render-Zeit': '— Saves CPU &amp; render time'
     }
   },
+  'media-playback-pseudo-classes': {
+    title: 'Media Pseudo-Classes (:playing, :paused, :seeking, :muted)',
+    summary: 'The media pseudo-classes :playing, :paused, :seeking, :buffering, and :muted expose live <video> and <audio> playback state directly to CSS selectors. Combined with :has(), your entire player chrome reacts automatically — with zero JavaScript event listeners.',
+    tip: 'Tip: Play, pause, scrub, or mute the video! In Safari and Firefox :playing/:paused/:muted work natively in pure CSS; a small feature-detected fallback keeps the live demo responsive in Chromium builds without the flag.',
+    text: {
+      '/* Reagiert direkt auf den Live-Wiedergabestatus (:is() bleibt fehlertolerant) */': '/* Reacts directly to live playback state (:is() stays forgiving) */',
+      '/* Eltern-Styling via :has() + Media-Pseudo-Klassen */': '/* Parent styling via :has() + media pseudo-classes */',
+      'Live-CSS-Status': 'Live CSS status'
+    }
+  },
   'corner-shape-scoop': {
     summary: 'From the CSS2 video: turns border-radius into Apple-style squircles, ticket cut-outs (scoop), beveled corners (bevel) or animates them on hover!',
     tip: 'Tip: Works as progressive enhancement — older browsers simply show the normal border-radius.'
@@ -632,6 +793,18 @@ export const HACKS_EN = {
       'Notiz B': 'Note B',
       'Notiz C': 'Note C',
       '/* Fallback + natives CSS random() für organische Drehung */': '/* Fallback + native CSS random() for organic rotation */'
+    }
+  },
+  'css-progress-function': {
+    title: 'progress() — Normalize Values & Thresholds to 0–1',
+    summary: 'progress(value, min, max) maps any number or length automatically into a clamped 0-to-1 factor. Paired with round(down, var(--p)), it even acts as a pure-CSS “if” statement (0 below the target, 1 at or above) — e.g. unlocking a free-shipping badge with zero JS state logic.',
+    tip: 'Tip: Drag the cart slider to €75 or higher — bar width, OKLCH hue (indigo → green), and the unlocked free-shipping badge all react through pure CSS math!',
+    text: {
+      '/* Fallback per clamp() + natives CSS progress(wert, min, max) */': '/* Fallback via clamp() + native CSS progress(value, min, max) */',
+      '/* Farbe wandert synchron zu --p von Violett nach Smaragdgrün */': '/* Hue shifts in sync with --p from violet to emerald */',
+      '/* round(down, --p) ergibt 0 unter 75 € und exakt 1 ab 75 € = CSS "if" */': '/* round(down, --p) yields 0 below €75 and 1 at €75+ = pure CSS "if" */',
+      'Warenkorb (Gratis-Versand ab 75 €)': 'Cart total (free shipping at €75)',
+      '✓ Gratis-Versand freigeschaltet!': '✓ Free shipping unlocked!'
     }
   },
   'holographic-effect': {
@@ -690,6 +863,17 @@ export const HACKS_EN = {
     text: {
       '/* Inline-<span> lässt den Verlauf zeilenweise über den Text wandern */': '/* Inline <span> lets the gradient sweep line by line across wrapped text */',
       '↓ Scrolle nach unten': '↓ Scroll down'
+    }
+  },
+  'neon-glow-border-blur': {
+    title: 'Animated Neon Glow Border (::before + blur)',
+    summary: 'Two pseudo-elements place the same rotating rainbow conic-gradient driven by @property --angle behind a dark card (z-index: -1): ::before sits 3px larger to form the crisp neon edge, while ::after blurs the same gradient with filter: blur(26px) into a luminous halo. It serves as the classic opaque precursor to the transparent background-clip: border-area technique right below.',
+    tip: 'Tip: Toggle the blur glow below to inspect the crisp border layer (::before) and soft aura (::after) separately! Putting isolation: isolate on .stage keeps z-index: -1 cleanly visible even in light mode.',
+    text: {
+      '/* ::before zeichnet die scharfe Neon-Kante, ::after den weichen Blur-Glow */': '/* ::before draws the crisp neon edge, ::after adds the soft blur glow */',
+      '/* isolation auf dem Parent hält z-index: -1 sicher über der Bühne */': '/* isolation on the parent keeps z-index: -1 safely above the stage */',
+      'Blur-Glow aktiv': 'Blur glow active',
+      'Animation pausieren': 'Pause animation'
     }
   },
   'border-area-spin-button': {
@@ -791,6 +975,7 @@ export const HACKS_EN = {
       '/* Aus-Zustand: kleiner 16px-Knopf in der linken Mitte (x = 16px) */': '/* Off state: compact 16px thumb centered on the left (x = 16px) */',
       '/* An-Zustand: 24px-Knopf in der rechten Mitte (x = 36px) */': '/* On state: 24px thumb centered on the right (x = 36px) */',
       '/* Gedrückt (:active): Knopf bläht sich symmetrisch auf 28px auf */': '/* Pressed (:active): thumb blooms symmetrically to 28px */',
+      '/* Material-3-Haken im aktiven Knopf (per SVG-Maske in Track-Farbe) */': '/* Material 3 checkmark inside the active thumb (SVG mask in track color) */',
       'WLAN': 'Wi-Fi',
       'Nicht stören': 'Do Not Disturb',
       'Klicke &amp; halte kurz gedrückt für den 28px-Press-Effekt': 'Click &amp; hold briefly for the 28px press effect'
@@ -837,14 +1022,282 @@ export const HACKS_EN = {
   },
   'card-sheen-hover-sweep': {
     title: 'Hover Light-Sheen Sweep (::after)',
-    summary: '::after parks a diagonal translucent light band (linear-gradient(115deg, #0000 38%, #fff5 50%, #0000 62%)) just off the left edge (translate: -100% 0), clipped invisibly by overflow: hidden. On hover, translate: 100% 0 sweeps the sheen smoothly across the card on the compositor — no extra markup or JavaScript.',
-    tip: 'Tip: Hover over either card (or Tab to focus it)! Four-digit hex colors #0000 (0% alpha) and #fff5 (~33% white) keep the gradient ultra-compact.',
+    summary: '::after parks a diagonal translucent light band (linear-gradient(115deg, #0000 34%, #fff4 50%, #0000 66%)) just off the left edge (translate: -100% 0), clipped invisibly by overflow: hidden. On hover, translate: 100% 0 sweeps the sheen smoothly across the brushed metal card on the compositor — no extra markup or JavaScript.',
+    tip: 'Tip: Hover over the Noir Metal card (or Tab to focus it)! Four-digit hex colors #0000 (0% alpha) and #fff4 (~27% white) keep the sheen gradient ultra-compact.',
     text: {
       '/* Schräger Lichtstreifen wartet links außerhalb (-100% 0) */': '/* Diagonal light strip waits off the left edge (-100% 0) */',
       '/* Gleitet bei Hover oder Tastatur-Fokus quer über die Karte */': '/* Sweeps across the card on hover or keyboard focus */',
-      'Gebürstetes Finish': 'Brushed finish',
-      'Diagonaler Glanz-Sweep': 'Diagonal sheen sweep',
-      'Über eine Karte fahren (oder per Tab fokussieren)': 'Hover a card (or Tab to focus it)'
+      'Noir Metal Kreditkarte mit Glanz-Effekt beim Hover': 'Noir Metal credit card with hover sheen effect',
+      'Über die Karte fahren (oder per Tab fokussieren)': 'Hover over the card (or Tab to focus it)'
+    }
+  },
+  'glass-slider-variable': {
+    title: 'Dynamic Glass Slider (--g + backdrop-filter)',
+    summary: 'Every glass panel reads a single CSS custom property --g (0 to 1) updated on :root by a range slider in one line of JavaScript. Both the backdrop blur and white tint alpha scale through calc() from --g so every surface dials smoothly from clear glass to frosted glass in sync.',
+    tip: 'Tip: Drag the slider from 0.00 (clear glass) to 1.00 (heavy frost)! Because no panel hardcodes its own values, every glass surface in the UI adapts together.',
+    text: {
+      'Wetter': 'Weather',
+      '21° Klar': '21° Clear',
+      'Glas-Intensität (--g)': 'Glass intensity (--g)'
+    }
+  },
+  'self-ticking-checkbox': {
+    title: 'Self-Ticking Checkbox (SVG stroke-dashoffset)',
+    summary: 'The checkmark is a tiny SVG path with stroke-dasharray: 24 and stroke-dashoffset: 24 — pushing the stroke completely out of sight. Once the real <input type="checkbox"> is checked (:checked), transitioning stroke-dashoffset to 0 draws the tick left-to-right like a pen alongside a Material state layer — 0 lines of JavaScript.',
+    tip: 'Tip: Click the tasks and watch the soft circular state layer bloom behind the box on press! It stays a real native checkbox with full keyboard support.',
+    text: {
+      '/* Material State Layer blüht bei Hover & Press hinter der Box auf */': '/* Material state layer blooms behind the box on hover & press */',
+      '/* Haken per stroke-dasharray + stroke-dashoffset komplett versteckt */': '/* Checkmark completely hidden via stroke-dasharray + stroke-dashoffset */',
+      '/* Zeichnet den Haken von links nach rechts ein */': '/* Draws the checkmark in from left to right */',
+      'CSS-Variablen geprüft': 'CSS variables verified',
+      'Dark Mode getestet': 'Dark mode tested',
+      'Release veröffentlichen': 'Publish release'
+    }
+  },
+  'material-split-slider': {
+    title: 'Material 3 Expressive Split Slider',
+    summary: 'A single percentage custom property --v positions all three layers of Google’s modern slider: the active track stops 6px short of the tall 44px handle via calc(var(--v) - 6px), and the inactive track mirrors the radii (8px outer / 2px inner) with a 4px stop dot at the end. Holding :active narrows the handle tactilely to 2px while an invisible <input type="range"> preserves full keyboard and screen-reader control.',
+    tip: 'Tip: Drag the slider or use the arrow keys! That 6px gap on either side of the handle creates the signature Material 3 Expressive split-track look.',
+    text: {
+      '/* Aktive Spur: 8px außen, 2px innen, endet 6px vor dem Griff */': '/* Active track: 8px outer, 2px inner, stops 6px before the handle */',
+      '/* Inaktive Spur: gespiegelte Radien + 4px Stop-Indikator rechts */': '/* Inactive track: mirrored radii + 4px stop indicator on the right */',
+      '/* Hoher 4x44px Griff verjüngt sich beim Halten auf 2px */': '/* Tall 4x44px handle narrows to 2px while held */',
+      'Lautstärke': 'Volume'
+    }
+  },
+  'tv-intro-clip-reveal': {
+    title: 'TV Show Intro Reveal (clip-path: inset)',
+    summary: 'At rest, clip-path: inset(50% 0) crops the image from top and bottom down to a horizontal seam while scaling it to 1.15. On hover, clip-path: inset(0) wipes the cinematic bars open in sync with a gentle push-out to scale: 1 — like a video edit in two lines of CSS.',
+    tip: 'Tip: Hover over the stage (or check “Keep wipe open” below)! Swap inset(50% 0) for circle(0% at 50% 50%) or polygon(...) for completely different cinema wipes.',
+    text: {
+      '/* Balken geschlossen */': '/* bars closed */',
+      '/* Balken öffnen */': '/* bars open */',
+      '/* sanfter Push-Out */': '/* slow push-out */',
+      'TV-Intro-Blende öffnen': 'Open TV intro reveal',
+      'Blende geöffnet halten': 'Keep wipe open'
+    }
+  },
+  'gliding-pill-anchor-nav': {
+    title: 'Gliding Pill Nav (Anchor Positioning)',
+    summary: 'With CSS Anchor Positioning, the hovered or active link dynamically claims anchor-name: --pill while a single ::before pseudo-element tethers to its edges via position-anchor: --pill. Because those edges are ordinary inset values, a simple transition: inset turns every jump into a smooth glide — no getBoundingClientRect() needed.',
+    tip: 'Tip: Hover across the nav links or click an item to lock it as active! Browsers without anchor positioning automatically fall back to a static active pill.',
+    text: {
+      '/* Aktiver Link hält --pill, bis ein anderer Link gehovert/fokussiert wird */': '/* Active link holds --pill until another link is hovered or focused */',
+      '/* Eine einzige Pill dockt an --pill an und gleitet per transition: inset */': '/* One shared pill tethers to --pill and glides via transition: inset */',
+      '/* Fallback für Browser ohne CSS Anchor Positioning */': '/* Fallback for browsers without CSS anchor positioning */',
+      'Hauptnavigation': 'Primary navigation',
+      'Start': 'Home',
+      'Preise': 'Pricing',
+      'Über die Links fahren oder klicken': 'Hover or click the links'
+    }
+  },
+  'metaball-goo-filters': {
+    title: 'Liquid Metaballs in 2 CSS Filters',
+    summary: 'Two plain CSS filters on the container create a WebGL-style liquid metaball effect: blur(16px) melts nearby circles into a soft cloud, and contrast(30) snaps the fuzzy edges right back into a razor-sharp fluid silhouette. Animate the circles inside and droplets stretch and fuse organically — no shaders or JavaScript.',
+    tip: 'Tip: Uncheck “Goo filter active” below to reveal the secret — it is literally just 5 plain circles sliding back and forth!',
+    text: {
+      '/* Erst verschmelzen (blur), dann Kanten hart abschneiden (contrast) */': '/* First melt together (blur), then snap edges crisp (contrast) */',
+      'Animierte flüssige Metaball-Tropfen': 'Animated liquid metaball drops',
+      'Goo-Filter aktiv': 'Goo filter active',
+      'Animation pausieren': 'Pause animation'
+    }
+  },
+  'fx-animations-micro-lib': {
+    title: 'Mini Animation Lib: 7 Effects (.fx-*)',
+    summary: 'Instead of pulling in a heavy third-party stylesheet, ~2 KB of native CSS covers all 7 classics (Bounce, FadeIn, Flip, Tada, HeartBeat, HeadShake, ZoomIn) as composable utility classes (.fx + .fx-*). Custom properties (--fx-duration, --fx-repeat) control timing and looping centrally while @media (prefers-reduced-motion: reduce) automatically disables motion safely.',
+    tip: 'Tip: Click any card to replay its animation individually — or toggle “Infinite loop” and “Pause” below! The standalone reusable stylesheet is ready to copy from css/fx-animations.css.',
+    text: {
+      '/* Basis-Utility + wiederverwendbare Effektklassen (auch als css/fx-animations.css) */': '/* Base utility + reusable effect classes (also standalone in css/fx-animations.css) */',
+      '/* Showcase-Bühne & Steuerung */': '/* Showcase stage & controls */',
+      'Alle abspielen': 'Play all',
+      'Endlos-Loop': 'Infinite loop',
+      'Pausieren': 'Pause'
+    }
+  },
+  'image-box-reflect': {
+    title: 'One-Line Image Reflection (-webkit-box-reflect)',
+    summary: '-webkit-box-reflect mirrors any element — including its transparent cutout silhouette — directly below itself at a given offset in one CSS declaration, with no duplicate <img>. The trailing linear-gradient acts as an alpha mask (applied before flipping), so the reflection starts crisp right under the tires and fades smoothly downward.',
+    tip: 'Tip: Toggle “Reflection active” above or drag the gap down to 0px so the tires meet their reflection directly! Note: -webkit-box-reflect works in Chrome, Edge, and Safari, but not Firefox (use a mirrored clone with scale: 1 -1 and mask-image there).',
+    text: {
+      '/* Einzeiler: Spiegelt das freigestellte Fahrzeug darunter & blendet per Verlauf aus */': '/* One-liner: mirrors the cutout vehicle below & fades via gradient mask */',
+      '/* Genug Platz unterhalb des Motivs, da box-reflect keinen Layout-Raum reserviert */': '/* Reserve space below the subject since box-reflect does not affect layout height */',
+      'Spiegelung aktiv': 'Reflection active',
+      'Abstand': 'Gap',
+      'Freigestellter roter Sportwagen nach links fahrend mit Boden-Spiegelung': 'Cutout crimson sports car facing left with floor reflection'
+    }
+  },
+  'glassmorphism-card-5-lines': {
+    title: 'Glassmorphism Card in 5 Lines (backdrop-filter)',
+    summary: 'Classic glassmorphism relies on three ingredients: a translucent fill (rgba(255, 255, 255, 0.15)), backdrop-filter: blur(10px) to frost whatever sits behind the panel, and a crisp 1px light edge (rgba(255, 255, 255, 0.3)). Key point: the frosted refraction needs vivid shapes or imagery behind it — over a flat solid background, backdrop-filter disappears.',
+    tip: 'Tip: Uncheck “Glassmorphism active” below for an instant before/after comparison — zero JavaScript! Including -webkit-backdrop-filter keeps older Safari builds supported too.',
+    text: {
+      '/* Das 5-Zeilen-Glassmorphism-Rezept */': '/* The 5-line glassmorphism recipe */',
+      '/* Vorher-Zustand zum Vergleich: flache, blickdichte Karte */': '/* Before state for comparison: flat opaque card */',
+      '/* Farbige Licht-Orbs hinter der Karte machen blur(10px) erst sichtbar */': '/* Vivid light orbs behind the card make blur(10px) visibly refract */',
+      'Ein moderner Milchglas-Effekt in 5 Zeilen CSS.': 'A modern frosted-glass UI effect in 5 lines of CSS.',
+      'Mehr erfahren →': 'Learn More →',
+      'Glassmorphism aktiv (Vorher / Nachher)': 'Glassmorphism active (Before / After)'
+    }
+  },
+  'liquid-glass-svg-filter': {
+    title: 'Liquid Glass with CSS & One SVG Filter (feDisplacementMap)',
+    summary: 'For true Liquid Glass edge refraction, backdrop-filter: url(#lens) blur(2px) saturate(160%) pairs three inset rim-light shadows with an SVG <feDisplacementMap> whose red/blue gradients bend only the softly feathered outer rim while keeping the #800080 center flat. Because Safari and Firefox ignore SVG filters inside backdrop-filter (and @supports cannot detect it), a Chromium check adds .no-lens for a clean frosted-glass fallback.',
+    tip: 'Tip: Drag the Liquid Glass card across the moon and hills, adjust the “Refraction” slider, or toggle off SVG-Lens to compare! Crucial: never add an outer box-shadow to .glass — only inset shadows keep the lens refraction intact in Chrome.',
+    text: {
+      '/* Liquid Glass: 3 inset-Lichtkanten + SVG-Linsen-Brechung (kein äußerer box-shadow!) */': '/* Liquid Glass: 3 inset rim lights + SVG lens refraction (no outer box-shadow!) */',
+      '/* Safari- & Firefox-Fallback (und manueller Vorher/Nachher-Vergleich) */': '/* Safari & Firefox fallback (and manual before/after comparison) */',
+      '/* Mond- und Hügellandschaft dahinter macht die Kantenbrechung sofort sichtbar */': '/* Moonlit hill scene behind the card makes rim refraction immediately visible */',
+      '<!-- Unsichtbarer SVG-Linsenfilter: R = X-Versatz, B = Y-Versatz, #800080 = flache Mitte -->': '<!-- Hidden SVG lens filter: R = X offset, B = Y offset, #800080 = flat center -->',
+      'Karte ziehen ✥': 'Drag card ✥',
+      'CSS + ein SVG-Filter': 'CSS + one SVG filter',
+      'Los geht’s': 'Get started',
+      'SVG-Lens aktiv (vs. .no-lens)': 'SVG lens active (vs. .no-lens)',
+      'Brechung': 'Refraction'
+    }
+  },
+  'image-flip-scale': {
+    title: 'Flip Any Image in 1 Line (scaleX(-1) / scale)',
+    summary: 'A negative scale factor mirrors any image or icon instantly without exporting a duplicate asset: scale: -1 1 (or transform: scaleX(-1)) flips direction horizontally, and scale: 1 -1 flips vertically. Adding transition: scale even animates the mirror flip smoothly.',
+    tip: 'Tip: Toggle “Flip horizontally” below to send the sports car driving the opposite way (EU ↔ UK)! Using the modern scale property keeps rotate and translate independently animatable.',
+    text: {
+      '/* Einzeiler: negative Skalierung spiegelt das Bild horizontal / vertikal */': '/* One-liner: negative scale mirrors the image horizontally / vertically */',
+      'Freigestellter roter Sportwagen zum Spiegeln per scale': 'Cutout crimson sports car ready to mirror via scale',
+      'Horizontal spiegeln (': 'Flip horizontally (',
+      'Vertikal kippen (': 'Flip vertically ('
+    }
+  },
+  'neu-surfaces-flat-convex-concave': {
+    title: '4 Base Surfaces: Flat, Convex, Concave & Inset',
+    summary: 'Neumorphism works when the element and its backdrop share the exact same base color while two opposing box-shadows (dark bottom-right, light top-left) sculpt the bevel. A subtle 145deg gradient bows the surface outward (Convex) or inward (Concave), while inset presses the entire shape into the material.',
+    tip: 'Tip: Toggle Dark and Light Mode in the top-right bar — via light-dark(), all four Soft-UI shapes adapt seamlessly across light (#e6ecf5) and dark (#232734) canvases!',
+    text: {
+      '/* 1. Flat: gleiche Farbe, zwei äußere Gegenschatten */': '/* 1. Flat: matching base color, two opposing outer shadows */',
+      '/* 2. Convex: Verlauf von Hell oben links nach Dunkel unten rechts */': '/* 2. Convex: highlight top-left to shade bottom-right */',
+      '/* 3. Concave: umgekehrter Verlauf formt eine weiche Mulde */': '/* 3. Concave: reversed gradient forms a gentle bowl */',
+      '/* 4. Inset: beide Schatten nach innen geklappt */': '/* 4. Inset: both shadows flipped inward */'
+    }
+  },
+  'neu-depth-blur-generator': {
+    title: 'Soft-UI Generator: Live Depth, Blur & Radius',
+    summary: 'Two custom properties (--d for distance, --b for blur) drive both opposing shadows symmetrically via calc(var(--d) * -1) from one source of truth. Dial any card smoothly from flat design to deep Soft-UI relief.',
+    tip: 'Tip: Keep blur roughly double the distance (--b ≈ 2 × --d) for the softest, most natural neumorphic shadow!',
+    text: {
+      '/* Symmetrische Schatten aus --d und --b */': '/* Symmetrical dual shadows from --d and --b */',
+      'Tiefe (--d)': 'Depth (--d)',
+      'Nach innen (inset)': 'Pressed inward (inset)'
+    }
+  },
+  'neu-tactile-buttons-icons': {
+    title: 'Tactile Soft-UI Buttons, Icon Circles & Squishy Press',
+    summary: 'On press (:active) or latch (:has(:checked)), outer Soft-UI shadows instantly flip to inset shadows while scale: 0.96 sinks the control into the canvas. That creates physical push-button tactility for round icon buttons and pill CTAs — zero JavaScript.',
+    tip: 'Tip: Press and hold the big pill button or toggle the circular icon buttons! Combining scale + inset makes every click feel like a real silicone switch.',
+    text: {
+      '/* Weicher Squishy-Button mit hoher Rundung */': '/* Soft squishy pill button with full rounding */',
+      '/* Gedrückt oder eingerastet: Schatten kippen per inset nach innen */': '/* Pressed or latched: shadows flip inward via inset */',
+      'Gefällt mir': 'Like',
+      'Lesezeichen': 'Bookmark',
+      'Stumm': 'Mute',
+      'Teilen': 'Share',
+      'Drücken &amp; halten': 'Press &amp; hold'
+    }
+  },
+  'neu-recessed-toggle-checkbox': {
+    title: 'Switch & Recessed Checkbox',
+    summary: 'A recessed inset groove paired with a raised circular thumb (::after) gives native checkboxes and switches physical depth. With :has(:checked), the thumb glides smoothly across and lights up with a status accent — 0 lines of JavaScript.',
+    tip: 'Tip: Both controls use real <input type="checkbox"> elements, preserving full Tab and Space keyboard accessibility!',
+    text: {
+      '/* Eingelassene Switch-Rinne */': '/* Recessed switch track */',
+      '/* Eingedrückte Soft-UI-Checkbox */': '/* Recessed Soft-UI checkbox */',
+      'Flugmodus': 'Airplane Mode'
+    }
+  },
+  'neu-pagination-bar': {
+    title: 'Pagination Bar',
+    summary: 'A raised Soft-UI frame houses all page numbers together; via radio state (:has(:checked)), the active page sinks into an inset well while inactive numbers stay raised. Interactive pagination with zero JavaScript.',
+    tip: 'Tip: Click any page number — the active button sinks straight into the surface while the rest stay raised!',
+    text: {
+      'Seiten-Navigation': 'Page navigation'
+    }
+  },
+  'neu-login-form-glow': {
+    title: 'Login Form (Inset Inputs + Glow)',
+    summary: 'A raised Soft-UI panel frames deep inset input slots and a tactile submit button — focusing an input deepens its recessed shadow. An optional animated conic-gradient border (@property --angle) blends Soft-UI with modern dark glow.',
+    tip: 'Tip: Click into an input field and toggle the animated gradient border below! @property --angle smoothly spins the border around the Soft-UI card.',
+    text: {
+      '/* Optionaler animierter Gradient-Rahmen hinter der Soft-UI-Karte */': '/* Optional animated gradient border behind the Soft-UI card */',
+      'Anmelden': 'Sign In',
+      'E-Mail-Adresse': 'Email address',
+      'Passwort': 'Password',
+      'Gradient-Border aktiv': 'Gradient border active'
+    }
+  },
+  'neu-profile-card-pro': {
+    title: 'Soft-UI Profile Card with Light Sweep',
+    summary: 'A raised avatar bezel, recessed metric chips, and a diagonal light sheen (::after) on hover combine classic neumorphism with crisp modern polish.',
+    tip: 'Tip: Hover over the profile card to watch the diagonal light sheen glide across the Soft-UI surface!',
+    text: {
+      '/* Subtiler diagonaler Licht-Sweep beim Hover */': '/* Subtle diagonal light sweep on hover */'
+    }
+  },
+  'neu-analog-clock': {
+    title: 'Analog Clock (Double Bezel)',
+    summary: 'One circle combining outer AND inset shadows sculpts a raised watch bezel with a sunken dial face. Three custom properties (--h, --m, --s) rotate hour, minute, and second hands cleanly via CSS rotate in real time.',
+    tip: 'Tip: Notice the four-layer box-shadow on .dial — the outer pair lifts the casing while the inset pair sinks the clock face!',
+    text: {
+      '/* Äußerer + innerer Schatten auf demselben Kreis = Doppel-Lünette */': '/* Outer + inset shadow on the same circle = double bezel */',
+      'Neumorphism Analoguhr': 'Neumorphism analog clock'
+    }
+  },
+  'neu-equalizer-loader': {
+    title: 'Equalizer Loader (5 Bars)',
+    summary: 'Five recessed vertical inset slots with overflow: hidden clip colorful gradient bars topped with white Soft-UI orbs that glide up and down via staggered animation-delay. A tactile equalizer animation with zero Canvas or JavaScript.',
+    tip: 'Tip: Tweak the --i delays in the HTML or pause motion below — overflow: hidden keeps every rising bar neatly nested inside its rounded trough!',
+    text: {
+      '/* Eingelassene vertikale Soft-UI-Rinne */': '/* Recessed vertical Soft-UI trough */',
+      '/* Weiße Soft-UI-Kugel auf der Spitze jedes Balkens */': '/* White Soft-UI orb crowning each bar */',
+      'Animierter Neumorphism-Equalizer': 'Animated neumorphism equalizer',
+      'Animation pausieren': 'Pause animation'
+    }
+  },
+  'neu-micro-lib-showcase': {
+    title: 'Mini-Lib: All Classes (.neu-*)',
+    summary: 'All Soft-UI building blocks bundled as composable utility classes (.neu-flat, .neu-inset, .neu-convex, .neu-btn, .neu-input, .neu-pill) in a tiny zero-dependency stylesheet (css/neumorphism.css). Four shared custom properties adapt the entire kit cleanly to light and dark themes via light-dark().',
+    tip: 'Tip: Copy css/neumorphism.css straight from the repo into your project! Every piece in the playground below is built solely by combining these utility classes.',
+    text: {
+      '/* Mini-Lib Tokens (vollständige Datei: css/neumorphism.css) */': '/* Mini-lib tokens (full standalone file: css/neumorphism.css) */',
+      '.neu-input — Suche testen…': '.neu-input — try typing…',
+      '.neu-btn (aktiv)': '.neu-btn (active)'
+    }
+  },
+  'gradient-oklch-vs-srgb': {
+    title: 'Perceptual Gradients Without Gray Dead Zones (in oklch & in oklab)',
+    summary: 'Classic sRGB gradients dip through a muddy gray dead zone between opposing hues (such as indigo and yellow). Adding in oklch keeps midtones rich and saturated, while in oklab blends cleanly in-gamut and works reliably with neutrals.',
+    tip: 'Tip: Edit --c1 and --c2 in :root — all three comparison bars update live. The @supports trick via --in-oklch falls back to sRGB automatically in older browsers.',
+    text: {
+      'Klassisch (Grauzone)': 'Classic (gray dead zone)',
+      'Perzeptuell &amp; In-Gamut': 'Perceptual &amp; in-gamut',
+      'Satt &amp; Lebendig': 'Lush &amp; vivid'
+    }
+  },
+  'gradient-oklch-longer-hue': {
+    title: 'Full Rainbow from Just 2 Colors (in oklch longer hue)',
+    summary: 'By default polar color spaces like oklch take the shortest path around the hue wheel (shorter hue). Adding longer hue routes around the long arc instead — producing a full vivid spectrum from just two CSS custom properties.',
+    tip: 'Tip: Try increasing hue or decreasing hue as well, or pass the same variable twice (--c1, --c1) inside conic-gradient(in oklch longer hue, …) for a full 360° prism ring!',
+    text: {
+      'Kurzer Weg': 'Short path',
+      'Vollspektrum aus 2 Farben': 'Full spectrum from 2 colors',
+      '360°-Ring mit nur 1 Farbe (--c1 → --c1)': '360° ring from just 1 color (--c1 → --c1)'
+    }
+  },
+  'gradient-eased-scrim-colormix': {
+    title: 'Smooth Eased Scrim Gradients with color-mix() & Variables',
+    summary: 'A plain linear transparent-to-dark overlay almost always leaves a visible hard edge where the fade begins. Instead of static rgba() values, a single --scrim custom property drives eased color-mix(in oklab, …) stops for a seamless transition.',
+    tip: 'Tip: Always prefer in oklab over in oklch for alpha fades and neutral tints — oklab scales Cartesian coordinates cleanly without any magenta hue drift. Try changing --scrim: #1d103a;!',
+    text: {
+      '/* Klassisch linear: sichtbare Kante in der Mitte */': '/* Classic linear: visible seam across the middle */',
+      '/* Eased Scrim via CSS-Variable + color-mix(in oklab) */': '/* Eased scrim via CSS variable + color-mix(in oklab) */',
+      'Harte Übergangskante': 'Harsh transition edge',
+      'Nahtloser Verlauf via --scrim': 'Seamless fade via --scrim'
     }
   }
 };

@@ -712,5 +712,197 @@ footer { grid-column: 1 / 4; background: #fa2c05; color: #fff; }`,
     Funktioniert in allen Browsern ohne JavaScript.
   </article>
 </div>`
+  },
+  {
+    id: 'object-fit-image-control',
+    title: 'object-fit: cover vs. contain & fill',
+    category: 'layout',
+    source: 'developedbyed-oneliners',
+    sourceLink: {
+      label: 'developedbyed',
+      url: 'https://www.youtube.com/watch?v=Xc6G3oV24yE&t=533s'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'img { width: 100%; height: 100%; object-fit: cover; }',
+    summary: 'Sobald ein <img> feste Breite und Höhe bekommt, verzerrt der Standardwert fill das Motiv. object-fit: cover schneidet das Bild proportional und randfüllend zu, während contain das gesamte Bild unverzerrt in den Rahmen einpasst — ganz ohne Wrapper-Div oder background-image.',
+    tip: 'Tipp: Vergleiche unten fill (verzerrt), cover (füllt den Hochkant-Rahmen sauber) und contain (komplettes Motiv)! Mit object-position: 20% 50% verschiebst du bei cover zusätzlich den Bildausschnitt.',
+    tags: ['object-fit', 'cover', 'contain', 'images', 'aspect-ratio', 'developedbyed'],
+    css: `.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.frame {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+}
+
+.frame img {
+  inline-size: 100%;
+  block-size: 168px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: block;
+}
+
+.is-fill    { object-fit: fill; }
+.is-cover   { object-fit: cover; }
+.is-contain { object-fit: contain; }
+
+.frame code {
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.frame small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}`,
+    html: `<div class="cards">
+  <figure class="frame" style="margin:0">
+    <img class="is-fill" src="./assets/cover-ember.webp" alt="Ember mit object-fit: fill">
+    <code>fill</code>
+    <small>Standard (verzerrt)</small>
+  </figure>
+
+  <figure class="frame" style="margin:0">
+    <img class="is-cover" src="./assets/cover-ember.webp" alt="Ember mit object-fit: cover">
+    <code>cover</code>
+    <small>Proportional voll</small>
+  </figure>
+
+  <figure class="frame" style="margin:0">
+    <img class="is-contain" src="./assets/cover-ember.webp" alt="Ember mit object-fit: contain">
+    <code>contain</code>
+    <small>Komplettes Bild</small>
+  </figure>
+</div>`
+  },
+  {
+    id: 'dynamic-viewport-units',
+    title: '100dvh / svh / lvh — Mobile Viewport-Höhe',
+    category: 'layout',
+    source: 'cssnippets-8-pro-tips',
+    sourceLink: {
+      label: 'CSSnippets',
+      url: 'https://www.youtube.com/watch?v=gDCDhJTx0iI&t=16s'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: '.hero { min-block-size: 100vh; min-block-size: 100dvh; /* oder 100svh gegen Scroll-Sprünge */ }',
+    summary: 'Auf Smartphones ragt das klassische 100vh oft hinter die Browser-Adressleiste, sodass CTA-Buttons abgeschnitten werden. Die neuen Viewport-Einheiten lösen das gezielt: 100svh misst immer den kleinsten sicheren Bereich (Leiste sichtbar), 100lvh den größten (Leiste versteckt) und 100dvh passt sich dynamisch an.',
+    tip: 'Tipp: Schalte oben die mobile Browser-Leiste ein/aus und beobachte, wie 100vh abschneidet, während 100dvh dynamisch mitwächst und 100svh ruhig bleibt! Für Hero-Sektionen ohne Scroll-Ruckeln auf iOS/Android ist 100svh oft die ruhigste Wahl.',
+    tags: ['dvh', 'svh', 'lvh', 'viewport', 'mobile', 'hero', 'cssnippets'],
+    css: `.demo {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  inline-size: min(440px, 100%);
+}
+
+/* Simuliert ein Smartphone mit ein-/ausklappbarer Adressleiste */
+.phone {
+  --bar: 28px;
+  position: relative;
+  block-size: 184px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.demo:has(.bar-toggle:not(:checked)) .phone {
+  --bar: 0px;
+}
+
+.chrome {
+  position: relative;
+  z-index: 2;
+  block-size: var(--bar);
+  background: light-dark(#cbd5e1, #334155);
+  color: var(--text);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: block-size 0.3s ease;
+}
+
+.hero-box {
+  padding: 0.5rem;
+  color: #ffffff;
+  font-size: 0.72rem;
+  display: grid;
+  align-content: space-between;
+  transition: block-size 0.3s ease;
+}
+
+/* 100vh: immer maximale Höhe -> Button rutscht unter die Leiste */
+.u-vh  { block-size: 180px; background: linear-gradient(155deg, #ef4444, #991b1b); }
+/* 100dvh: passt sich live an die sichtbare Höhe (180px - Leiste) an */
+.u-dvh { block-size: calc(180px - var(--bar)); background: linear-gradient(155deg, #4f46e5, #7c3aed); }
+/* 100svh: immer sicher für die kleinste Viewport-Höhe (kein Springen) */
+.u-svh { block-size: 152px; background: linear-gradient(155deg, #0d9488, #047857); }
+
+.cta-chip {
+  justify-self: center;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.24);
+  font-weight: 700;
+  font-size: 0.66rem;
+}`,
+    html: `<div class="demo">
+  <label class="ctrl">
+    <input type="checkbox" class="bar-toggle" checked>
+    <span>Mobile Browser-Adressleiste sichtbar</span>
+  </label>
+
+  <div class="phones">
+    <div class="phone">
+      <div class="chrome">url.dev</div>
+      <div class="hero-box u-vh">
+        <strong>100vh</strong>
+        <span class="cta-chip">Abgeschnitten!</span>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="chrome">url.dev</div>
+      <div class="hero-box u-dvh">
+        <strong>100dvh</strong>
+        <span class="cta-chip">Passt sich an</span>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="chrome">url.dev</div>
+      <div class="hero-box u-svh">
+        <strong>100svh</strong>
+        <span class="cta-chip">Immer stabil</span>
+      </div>
+    </div>
+  </div>
+</div>`
   }
 ];

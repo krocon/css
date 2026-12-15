@@ -566,6 +566,128 @@ body { margin: 0; padding: 0 1.4rem; }
 <div class="outro" aria-hidden="true"></div>`
   },
   {
+    id: 'neon-glow-border-blur',
+    title: 'Animierter Neon-Glow-Border (::before + blur)',
+    category: 'gimmicks',
+    source: 'crackinterviewai-neon-border',
+    sourceLink: {
+      label: 'CrackInterviewAI',
+      url: 'https://www.youtube.com/shorts/J6R9XAAgiUc'
+    },
+    support: 'newly',
+    supportLabel: 'Baseline Newly',
+    oneliner: '.card::before, .card::after { inset: -3px; z-index: -1; background: conic-gradient(from var(--angle), ...); } .card::after { filter: blur(26px); }',
+    summary: 'Zwei Pseudo-Elemente legen denselben per @property --angle rotierenden Regenbogen-conic-gradient hinter eine dunkle Karte (z-index: -1): ::before formt als 3px größerer Rahmen die scharfe Neon-Kante, während ::after denselben Verlauf per filter: blur(26px) als weichen Halo aufglühen lässt. Damit liefert diese Technik den klassischen, voll deckenden Vorläufer zum transparenten background-clip: border-area direkt darunter.',
+    tip: 'Tipp: Schalte unten den Blur-Glow an/aus, um scharfe Rahmen-Ebene (::before) und weiche Aura (::after) getrennt zu sehen! Dank isolation: isolate auf .stage bleibt z-index: -1 auch im Light Mode sauber sichtbar.',
+    tags: ['border', 'glow', 'blur', '@property', 'conic-gradient', '::before', 'gimmicks', 'ohne js'],
+    css: `@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.neon-card {
+  position: relative;
+  inline-size: min(250px, 100%);
+  block-size: 148px;
+  padding: 1rem;
+  border-radius: 15px;
+  background: #090b12;
+  color: #ffffff;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+/* ::before zeichnet die scharfe Neon-Kante, ::after den weichen Blur-Glow */
+.neon-card::before,
+.neon-card::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: 18px;
+  background: conic-gradient(
+    from var(--angle),
+    #ff2a85, #ff8a00, #ffe600, #00f59b, #00d4ff, #6c4dff, #ff2a85
+  );
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spin 3s linear infinite;
+  }
+}
+
+.neon-card::after {
+  inset: -2px;
+  filter: blur(26px);
+  opacity: 0.85;
+}
+
+@keyframes spin {
+  to { --angle: 360deg; }
+}
+
+.neon-card strong {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.neon-card small {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.74rem;
+  color: rgb(255 255 255 / 0.68);
+}
+
+/* isolation auf dem Parent hält z-index: -1 sicher über der Bühne */
+.stage {
+  min-block-size: 270px;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.4rem;
+  padding-block: 1.2rem 0.4rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.stage:has(.glow-toggle:not(:checked)) .neon-card::after { opacity: 0; }
+.stage:has(.pause-input:checked) .neon-card::before,
+.stage:has(.pause-input:checked) .neon-card::after { animation-play-state: paused; }`,
+    html: `<div class="stage">
+  <div class="neon-card">
+    <strong>Animated Border</strong>
+    <small>blur(26px) + conic-gradient</small>
+  </div>
+
+  <div class="controls">
+    <label class="ctrl">
+      <input type="checkbox" class="glow-toggle" checked>
+      <span>Blur-Glow aktiv</span>
+    </label>
+    <label class="ctrl">
+      <input type="checkbox" class="pause-input">
+      <span>Animation pausieren</span>
+    </label>
+  </div>
+</div>`
+  },
+  {
     id: 'border-area-spin-button',
     title: 'Animierter Gradient-Border (border-area)',
     category: 'gimmicks',
@@ -1438,10 +1560,38 @@ body { margin: 0; padding: 0 1.4rem; }
   left: 22px;
 }
 
+/* Material-3-Haken im aktiven Knopf (per SVG-Maske in Track-Farbe) */
+.switch::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 36px;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  translate: -50% -50%;
+  scale: 0;
+  opacity: 0;
+  background: var(--track-on);
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5 9.5 17 19 7.5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.16s ease,
+      scale 0.24s cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+}
+
+.switch:has(:checked)::before {
+  scale: 1;
+  opacity: 1;
+}
+
 .stage {
   min-block-size: 260px;
   display: grid;
-  place-content: center;
+  align-content: center;
   justify-items: center;
   gap: 0.9rem;
 }
@@ -1826,17 +1976,11 @@ body { margin: 0; padding: 0 1.4rem; }
 
 /* Zwei weitere Cover: ::before erbt automatisch jede neue Farbe */
 .stage:has(#c2:checked) .cover {
-  background:
-    radial-gradient(circle at 25% 25%, #38bdf8 0%, transparent 56%),
-    radial-gradient(circle at 78% 78%, #2dd4bf 0%, transparent 56%),
-    linear-gradient(145deg, #0f172a, #1d4ed8);
+  background: url(./assets/cover-aurora.webp) center / cover;
 }
 
 .stage:has(#c3:checked) .cover {
-  background:
-    radial-gradient(circle at 26% 74%, #facc15 0%, transparent 54%),
-    radial-gradient(circle at 76% 24%, #fb7185 0%, transparent 56%),
-    linear-gradient(145deg, #4c0519, #ea580c);
+  background: url(./assets/cover-ember.webp) center / cover;
 }
 
 /* isolation auf dem Parent hält z-index: -1 sauber über dem Hintergrund */
@@ -1899,11 +2043,11 @@ body { margin: 0; padding: 0 1.4rem; }
     </label>
     <label class="chip">
       <input type="radio" name="art" id="c2">
-      <span>Lagoon</span>
+      <span>Aurora</span>
     </label>
     <label class="chip">
       <input type="radio" name="art" id="c3">
-      <span>Amber</span>
+      <span>Ember</span>
     </label>
   </div>
 </div>`
@@ -1919,27 +2063,37 @@ body { margin: 0; padding: 0 1.4rem; }
     },
     support: 'widely',
     supportLabel: 'Baseline Widely',
-    oneliner: '.card::after { background: linear-gradient(115deg, #0000 38%, #fff5 50%, #0000 62%); translate: -100% 0; } .card:hover::after { translate: 100% 0; }',
-    summary: '::after parkt einen diagonalen, halbtransparenten Lichtstreifen (linear-gradient(115deg, #0000 38%, #fff5 50%, #0000 62%)) links außerhalb der Karte (translate: -100% 0), während overflow: hidden ihn unsichtbar abschneidet. Beim Hover fährt der Glanz per translate: 100% 0 flüssig auf dem Compositor quer über die Karte — ohne Extra-Markup oder JavaScript.',
-    tip: 'Tipp: Fahre mit der Maus über beide Karten (oder fokussiere sie per Tab)! Die 4-stelligen Hex-Farben #0000 (0 % Deckkraft) und #fff5 (~33 % Weiß) halten den Gradienten ultrakompakt.',
+    oneliner: '.card::after { background: linear-gradient(115deg, #0000 34%, #fff4 50%, #0000 66%); translate: -100% 0; } .card:hover::after { translate: 100% 0; }',
+    summary: '::after parkt einen diagonalen, halbtransparenten Lichtstreifen (linear-gradient(115deg, #0000 34%, #fff4 50%, #0000 66%)) links außerhalb der Karte (translate: -100% 0), während overflow: hidden ihn unsichtbar abschneidet. Beim Hover fährt der Glanz per translate: 100% 0 flüssig auf dem Compositor quer über die gebürstete Metall-Karte — ohne Extra-Markup oder JavaScript.',
+    tip: 'Tipp: Fahre mit der Maus über die Noir-Metal-Karte (oder fokussiere sie per Tab)! Die 4-stelligen Hex-Farben #0000 (0 % Deckkraft) und #fff4 (~27 % Weiß) halten den Licht-Gradienten ultrakompakt.',
     tags: ['sheen', 'shimmer', 'hover', '::after', 'translate', 'gimmicks', 'ohne js'],
     css: `.card {
   position: relative;
   overflow: hidden;
-  padding: 1.35rem 1.4rem;
+  inline-size: min(334px, 100%);
+  aspect-ratio: 1.586 / 1;
+  padding: 1.25rem 1.45rem 1.2rem;
   border-radius: 18px;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  color: #ffffff;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  color: #f4f4f6;
   text-align: start;
   cursor: pointer;
   display: grid;
-  gap: 0.45rem;
-  box-shadow: 0 16px 32px rgb(0 0 0 / 0.24);
+  grid-template-rows: auto auto 1fr auto;
+  align-content: space-between;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.028) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 24% 10%, rgb(255 255 255 / 0.14) 0%, transparent 52%),
+    linear-gradient(135deg, #25272e 0%, #111216 44%, #1c1e25 72%, #0b0c0f 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 -1px 0 rgb(0 0 0 / 0.65),
+    0 22px 44px rgb(0 0 0 / 0.42);
 }
 
 .card:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 /* Schräger Lichtstreifen wartet links außerhalb (-100% 0) */
@@ -1948,10 +2102,10 @@ body { margin: 0; padding: 0 1.4rem; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(115deg, #0000 38%, #fff5 50%, #0000 62%);
+  background: linear-gradient(115deg, #0000 34%, #fff4 50%, #0000 66%);
   translate: -100% 0;
   @media (prefers-reduced-motion: no-preference) {
-    transition: translate 0.8s ease;
+    transition: translate 0.85s ease;
   }
 }
 
@@ -1962,39 +2116,90 @@ body { margin: 0; padding: 0 1.4rem; }
   }
 }
 
-.metal {
-  background: linear-gradient(145deg, #272b3b 0%, #141722 60%, #1e2230 100%);
+.card-top,
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.pro {
-  background: linear-gradient(145deg, #6c4dff 0%, #3b1d8c 55%, #1e1348 100%);
+.brand {
+  font: italic 600 1.65rem / 1 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.01em;
 }
 
-.stage {
-  min-block-size: 260px;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 1.15rem;
+.tier {
+  font: 500 0.72rem / 1 'DM Mono', ui-monospace, monospace;
+  letter-spacing: 0.26em;
+  color: rgb(255 255 255 / 0.65);
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 0.9rem;
-  inline-size: min(410px, 100%);
+.chip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-start: 0.55rem;
 }
 
-.badge {
-  font-family: 'DM Mono', ui-monospace, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.emv-chip {
+  inline-size: 42px;
+  block-size: 30px;
+  border-radius: 6px;
+  display: block;
+  background: linear-gradient(135deg, #faeaab 0%, #d4a64a 38%, #f2d982 58%, #ab7c26 100%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.65),
+    0 1px 4px rgb(0 0 0 / 0.55);
+}
+
+.nfc {
+  inline-size: 20px;
+  block-size: 20px;
   color: rgb(255 255 255 / 0.72);
 }
 
-.card strong { font-size: 1.08rem; }
-.card small  { font-size: 0.8rem; color: rgb(255 255 255 / 0.78); }
+.card-number {
+  align-self: end;
+  margin-block-end: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font: 500 1.02rem / 1 'DM Mono', ui-monospace, monospace;
+  letter-spacing: 0.14em;
+}
+
+.dots {
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.holder {
+  font: 500 0.75rem / 1 'DM Mono', ui-monospace, monospace;
+  letter-spacing: 0.2em;
+  color: rgb(255 255 255 / 0.78);
+}
+
+.disc {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    #262830, #7a8090, #1e2026, #8f96a8, #1b1d23, #6a707e, #262830
+  );
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.35),
+    0 3px 8px rgb(0 0 0 / 0.55);
+}
+
+.stage {
+  min-block-size: 270px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.05rem;
+}
 
 .hint {
   text-align: center;
@@ -2002,20 +2207,1569 @@ body { margin: 0; padding: 0 1.4rem; }
   color: var(--muted);
 }`,
     html: `<div class="stage">
-  <div class="cards">
-    <button type="button" class="card metal">
-      <span class="badge">METAL</span>
-      <strong>Black Card</strong>
-      <small>Gebürstetes Finish</small>
-    </button>
+  <button type="button" class="card" aria-label="Noir Metal Kreditkarte mit Glanz-Effekt beim Hover">
+    <span class="card-top">
+      <span class="brand">Noir</span>
+      <span class="tier">METAL</span>
+    </span>
 
-    <button type="button" class="card pro">
-      <span class="badge">PRO PASS</span>
-      <strong>Studio Plus</strong>
-      <small>Diagonaler Glanz-Sweep</small>
+    <span class="chip-row" aria-hidden="true">
+      <svg class="emv-chip" viewBox="0 0 42 30" fill="none">
+        <path d="M0 10H14M28 10H42M0 20H14M28 20H42M14 0V30M28 0V30" stroke="rgb(92 61 14 / 0.55)" stroke-width="1"/>
+        <rect x="14" y="8" width="14" height="14" rx="2.5" stroke="rgb(92 61 14 / 0.55)" stroke-width="1"/>
+      </svg>
+      <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M8.5 9.5a4 4 0 0 1 0 5"/>
+        <path d="M12 7a7.5 7.5 0 0 1 0 10"/>
+        <path d="M15.5 4.5a11 11 0 0 1 0 15"/>
+      </svg>
+    </span>
+
+    <span class="card-number">
+      <span class="dots">••••</span>
+      <span class="dots">••••</span>
+      <span class="dots">••••</span>
+      <span>2604</span>
+    </span>
+
+    <span class="card-bottom">
+      <span class="holder">ANIA KUBOW</span>
+      <span class="disc" aria-hidden="true"></span>
+    </span>
+  </button>
+
+  <p class="hint">Über die Karte fahren (oder per Tab fokussieren)</p>
+</div>`
+  },
+  {
+    id: 'glass-slider-variable',
+    title: 'Dynamischer Glas-Slider (--g + backdrop-filter)',
+    category: 'gimmicks',
+    source: 'ania-kubow-glass-slider',
+    sourceLink: {
+      label: 'Ania Kubów',
+      url: 'https://www.youtube.com/shorts/0XnsUTG2IT4'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'backdrop-filter: blur(calc(2px + var(--g) * 22px)); background: rgb(255 255 255 / calc(.06 + var(--g) * .36));',
+    summary: 'Alle Glas-Elemente lesen eine einzige CSS-Variable --g (0 bis 1), die ein Range-Slider per Einzeiler auf :root setzt. Sowohl die Unschärfe (blur) als auch die weiße Tönung berechnen sich über calc() aus --g, sodass alle Panels synchron von klarem Glas bis Milchglas wechseln.',
+    tip: 'Tipp: Ziehe den Regler von 0.00 (klares Glas) bis 1.00 (dichtes Milchglas)! Weil keine Komponente eigene Werte hartcodiert, reagieren alle Glas-Flächen im gesamten UI sofort mit.',
+    tags: ['backdrop-filter', 'glassmorphism', 'calc()', 'css variables', 'slider', 'gimmicks'],
+    css: `:root {
+  --g: 0.45;
+}
+
+.glass {
+  backdrop-filter: blur(calc(2px + var(--g) * 22px));
+  -webkit-backdrop-filter: blur(calc(2px + var(--g) * 22px));
+  background: rgb(255 255 255 / calc(0.06 + var(--g) * 0.36));
+  border: 1px solid rgb(255 255 255 / calc(0.18 + var(--g) * 0.28));
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.55), 0 0 2px rgb(0 0 0 / 0.35);
+}
+
+.wallpaper {
+  min-block-size: 270px;
+  padding: 1.1rem;
+  border-radius: 18px;
+  background: url(./assets/art.svg) center / cover;
+  display: grid;
+  align-content: space-between;
+  gap: 0.85rem;
+}
+
+.widgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.tile {
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.tile small {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.tile strong { font-size: 1.15rem; }
+
+.dock {
+  padding: 0.7rem 1rem;
+  border-radius: 16px;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.dock-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dock output {
+  font-family: 'DM Mono', ui-monospace, monospace;
+}
+
+.dock input[type="range"] {
+  inline-size: 100%;
+  accent-color: #ffffff;
+  cursor: pointer;
+}`,
+    html: `<div class="wallpaper">
+  <div class="widgets">
+    <div class="glass tile">
+      <small>Wetter</small>
+      <strong>21° Klar</strong>
+    </div>
+    <div class="glass tile">
+      <small>Audio</small>
+      <strong>Solaris</strong>
+    </div>
+  </div>
+
+  <label class="glass dock">
+    <span class="dock-head">
+      <span>Glas-Intensität (--g)</span>
+      <output id="g-out">0.45</output>
+    </span>
+    <input id="g-range" type="range" min="0" max="1" step="0.01" value="0.45">
+  </label>
+</div>
+
+<script>
+  const range = document.getElementById('g-range');
+  const out = document.getElementById('g-out');
+  range.addEventListener('input', () => {
+    document.documentElement.style.setProperty('--g', range.value);
+    out.textContent = Number(range.value).toFixed(2);
+  });
+</script>`
+  },
+  {
+    id: 'self-ticking-checkbox',
+    title: 'Selbst-zeichnende Checkbox (SVG stroke-dashoffset)',
+    category: 'gimmicks',
+    source: 'ania-kubow-self-ticking-checkbox',
+    sourceLink: {
+      label: 'Ania Kubów',
+      url: 'https://www.youtube.com/shorts/f9dwY5G9a6g'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: '.cb svg path { stroke-dasharray: 24; stroke-dashoffset: 24; } .cb:has(:checked) svg path { stroke-dashoffset: 0; }',
+    summary: 'Der Haken ist ein winziger SVG-Pfad mit stroke-dasharray: 24 und stroke-dashoffset: 24 — die Strichlücke schiebt ihn unsichtbar aus dem Pfad. Beim Abhaken (:checked) animiert stroke-dashoffset: 0 den Haken wie von Hand gezeichnet von links nach rechts, begleitet von einem Material-State-Layer — 0 Zeilen JavaScript.',
+    tip: 'Tipp: Klicke die Aufgaben an und achte beim Gedrückthalten auf den sanften runden State-Layer hinter der Box! Es bleibt eine echte native Checkbox mit voller Tastatur-Bedienung.',
+    tags: ['checkbox', 'svg', 'stroke-dashoffset', ':has', 'material', 'gimmicks', 'ohne js'],
+    css: `:root {
+  --cb-accent: light-dark(#415f91, #adc6ff);
+  --cb-tick: light-dark(#ffffff, #002e69);
+  --cb-border: light-dark(#6b7280, #94a3b8);
+}
+
+.cb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-block-size: 46px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.94rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cb input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  margin: 0;
+}
+
+.box {
+  position: relative;
+  flex: none;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 5px;
+  border: 2px solid var(--cb-border);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease;
+}
+
+/* Material State Layer blüht bei Hover & Press hinter der Box auf */
+.box::before {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--cb-accent) 18%, transparent);
+  scale: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale 0.2s ease;
+  }
+}
+
+.cb:hover .box::before  { scale: 0.85; }
+.cb:active .box::before { scale: 1.05; }
+
+.cb:has(:focus-visible) .box {
+  outline: 2px solid var(--cb-accent);
+  outline-offset: 4px;
+}
+
+/* Haken per stroke-dasharray + stroke-dashoffset komplett versteckt */
+.cb svg {
+  inline-size: 15px;
+  block-size: 15px;
+  overflow: visible;
+}
+
+.cb svg path {
+  fill: none;
+  stroke: var(--cb-tick);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: stroke-dashoffset 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) 0.06s;
+  }
+}
+
+.cb:has(:checked) .box {
+  background: var(--cb-accent);
+  border-color: var(--cb-accent);
+  border-radius: 6px;
+}
+
+/* Zeichnet den Haken von links nach rechts ein */
+.cb:has(:checked) svg path {
+  stroke-dashoffset: 0;
+}
+
+.stage {
+  min-block-size: 260px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+
+.list {
+  inline-size: min(300px, 100%);
+  padding: 0.5rem 0.65rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: grid;
+}
+
+.cb + .cb { border-block-start: 1px solid var(--border); }`,
+    html: `<div class="stage">
+  <div class="list">
+    <label class="cb">
+      <input type="checkbox" checked>
+      <span class="box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 L9.5 17.5 L19.5 7"/></svg>
+      </span>
+      <span>CSS-Variablen geprüft</span>
+    </label>
+
+    <label class="cb">
+      <input type="checkbox">
+      <span class="box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 L9.5 17.5 L19.5 7"/></svg>
+      </span>
+      <span>Dark Mode getestet</span>
+    </label>
+
+    <label class="cb">
+      <input type="checkbox">
+      <span class="box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 L9.5 17.5 L19.5 7"/></svg>
+      </span>
+      <span>Release veröffentlichen</span>
+    </label>
+  </div>
+</div>`
+  },
+  {
+    id: 'material-split-slider',
+    title: 'Material-3-Expressive Split-Slider',
+    category: 'gimmicks',
+    source: 'ania-kubow-modern-sliders',
+    sourceLink: {
+      label: 'Ania Kubów',
+      url: 'https://www.youtube.com/shorts/rtaqbWsttLI'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: '.active-track { width: calc(var(--v) - 6px); border-radius: 8px 2px 2px 8px; } .handle { left: var(--v); width: 4px; height: 44px; }',
+    summary: 'Eine einzige Prozent-Variable --v positioniert alle drei Ebenen des modernen Google-Sliders: Die aktive Spur endet per calc(var(--v) - 6px) exakt 6px vor dem 44px hohen Griff, und die inaktive Spur spiegelt die Eckenradien (8px außen / 2px innen) samt 4px-Endpunkt. Beim Ziehen verjüngt sich der Griff taktil auf 2px, während ein unsichtbares <input type="range"> volle Tastatur-Bedienung liefert.',
+    tip: 'Tipp: Ziehe den Slider oder bediene ihn per Pfeiltasten! Durch den 6px-Abstand links und rechts vom Griff entsteht die charakteristische gespaltene Material-3-Optik.',
+    tags: ['slider', 'range', 'material 3', 'calc()', 'css variables', 'gimmicks'],
+    css: `:root {
+  --m3-primary: light-dark(#415f91, #adc6ff);
+  --m3-track: light-dark(#dce3f2, #323846);
+}
+
+.slider {
+  --v: 62%;
+  position: relative;
+  inline-size: min(320px, 100%);
+  block-size: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.active-track,
+.inactive-track {
+  position: absolute;
+  block-size: 16px;
+  pointer-events: none;
+}
+
+/* Aktive Spur: 8px außen, 2px innen, endet 6px vor dem Griff */
+.active-track {
+  inset-inline-start: 0;
+  inline-size: max(0px, calc(var(--v) - 6px));
+  border-radius: 8px 2px 2px 8px;
+  background: var(--m3-primary);
+}
+
+/* Inaktive Spur: gespiegelte Radien + 4px Stop-Indikator rechts */
+.inactive-track {
+  inset-inline-end: 0;
+  inline-size: max(0px, calc(100% - var(--v) - 6px));
+  border-radius: 2px 8px 8px 2px;
+  background: var(--m3-track);
+}
+
+.inactive-track::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 6px;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: var(--m3-primary);
+}
+
+/* Hoher 4x44px Griff verjüngt sich beim Halten auf 2px */
+.handle {
+  position: absolute;
+  inset-inline-start: var(--v);
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  inline-size: 4px;
+  block-size: 44px;
+  border-radius: 999px;
+  background: var(--m3-primary);
+  pointer-events: none;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: inline-size 0.16s ease;
+  }
+}
+
+.slider:active .handle { inline-size: 2px; }
+
+.slider input[type="range"] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.slider:has(:focus-visible) {
+  outline: 2px solid var(--m3-primary);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.stage {
+  min-block-size: 260px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+}
+
+.meta {
+  inline-size: min(320px, 100%);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.meta output {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  color: var(--muted);
+}`,
+    html: `<div class="stage">
+  <div class="meta">
+    <label for="m3-range">Lautstärke</label>
+    <output id="m3-out" for="m3-range">62%</output>
+  </div>
+
+  <div class="slider" id="m3-slider">
+    <div class="active-track" aria-hidden="true"></div>
+    <div class="inactive-track" aria-hidden="true"></div>
+    <div class="handle" aria-hidden="true"></div>
+    <input id="m3-range" type="range" min="0" max="100" value="62">
+  </div>
+</div>
+
+<script>
+  const slider = document.getElementById('m3-slider');
+  const range = document.getElementById('m3-range');
+  const out = document.getElementById('m3-out');
+  range.addEventListener('input', () => {
+    slider.style.setProperty('--v', range.value + '%');
+    out.textContent = range.value + '%';
+  });
+</script>`
+  },
+  {
+    id: 'tv-intro-clip-reveal',
+    title: 'TV-Intro-Reveal (clip-path: inset)',
+    category: 'gimmicks',
+    source: 'ania-kubow-tv-intro',
+    sourceLink: {
+      label: 'Ania Kubów',
+      url: 'https://www.youtube.com/shorts/0fafjfUmgIY'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: '.show .frame { clip-path: inset(50% 0); scale: 1.15; } .show:hover .frame { clip-path: inset(0); scale: 1; }',
+    summary: 'Im Ruhezustand schneidet clip-path: inset(50% 0) das Motiv von oben und unten auf eine horizontale Linie zu und zoomt es per scale: 1.15 heran. Beim Hover öffnet clip-path: inset(0) die Blende synchron zum sanften Push-Out auf scale: 1 — wie ein kinoreifer TV-Intro-Schnitt in zwei Zeilen CSS.',
+    tip: 'Tipp: Fahre über die Bühne (oder aktiviere „Blende öffnen“ darunter)! Ändere inset(50% 0) z. B. zu circle(0% at 50% 50%) oder polygon(...) für komplett andere Kino-Übergänge.',
+    tags: ['clip-path', 'inset()', 'reveal', 'hover', 'scale', 'gimmicks', 'ohne js'],
+    css: `.show {
+  position: relative;
+  inline-size: min(350px, 100%);
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: #080912;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 36px rgb(0 0 0 / 0.3);
+}
+
+.show:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  background: url(./assets/air-scene.svg) center / cover;
+  clip-path: inset(50% 0); /* Balken geschlossen */
+  scale: 1.15;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.show:is(:hover, :focus-visible) .frame,
+.stage:has(.open-input:checked) .frame {
+  clip-path: inset(0); /* Balken öffnen */
+  scale: 1;            /* sanfter Push-Out */
+}
+
+.title-card {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #ffffff;
+  pointer-events: none;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.35s ease, scale 0.35s ease;
+  }
+}
+
+.title-card small {
+  display: block;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  color: #fbbf24;
+  margin-block-end: 0.35rem;
+}
+
+.title-card strong {
+  font-size: 1.5rem;
+  letter-spacing: 0.18em;
+}
+
+.show:is(:hover, :focus-visible) .title-card,
+.stage:has(.open-input:checked) .title-card {
+  opacity: 0;
+  scale: 0.92;
+}
+
+.stage {
+  min-block-size: 270px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.85rem;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+}`,
+    html: `<div class="stage">
+  <button type="button" class="show" aria-label="TV-Intro-Blende öffnen">
+    <div class="frame" aria-hidden="true"></div>
+    <div class="title-card">
+      <small>EPISODE 01</small>
+      <strong>HORIZON</strong>
+    </div>
+  </button>
+
+  <label class="toggle">
+    <input type="checkbox" class="open-input">
+    <span>Blende geöffnet halten</span>
+  </label>
+</div>`
+  },
+  {
+    id: 'gliding-pill-anchor-nav',
+    title: 'Gleitende Nav-Pill (Anchor Positioning)',
+    category: 'gimmicks',
+    source: 'ania-kubow-gliding-pill-nav',
+    sourceLink: {
+      label: 'Ania Kubów',
+      url: 'https://www.youtube.com/shorts/n3hKcTz9Hb4'
+    },
+    support: 'newly',
+    supportLabel: 'Baseline Newly',
+    oneliner: 'nav a:hover { anchor-name: --pill; } nav::before { position-anchor: --pill; inset: anchor(top) anchor(right) anchor(bottom) anchor(left); }',
+    summary: 'Mit CSS Anchor Positioning übernimmt der gehoverte oder aktive Link dynamisch anchor-name: --pill, während ein einzelnes ::before per position-anchor: --pill exakt an dessen Kanten andockt. Weil die Kanten normale inset-Werte sind, macht eine einfache transition: inset aus jedem Sprung ein weiches Gleiten — ganz ohne getBoundingClientRect().',
+    tip: 'Tipp: Fahre mit der Maus über die Nav-Links oder klicke einen Eintrag an, um ihn als aktiv zu fixieren! In Browsern ohne Anchor-Positioning-Support greift automatisch ein statischer Aktiv-Pill-Fallback.',
+    tags: ['anchor positioning', 'anchor-name', 'position-anchor', 'nav', 'pill', 'gimmicks'],
+    css: `:root {
+  --pill-fill: light-dark(#e3e9f6, #283148);
+  --pill-border: light-dark(#c5d1ec, #3d4d73);
+}
+
+.pill-nav {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.pill-nav a {
+  position: relative;
+  z-index: 1;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pill-nav a:is([aria-current="page"], :hover, :focus-visible) {
+  color: var(--text);
+}
+
+.pill-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Aktiver Link hält --pill, bis ein anderer Link gehovert/fokussiert wird */
+.pill-nav:not(:has(a:is(:hover, :focus-visible))) a[aria-current="page"],
+.pill-nav a:is(:hover, :focus-visible) {
+  anchor-name: --pill;
+}
+
+/* Eine einzige Pill dockt an --pill an und gleitet per transition: inset */
+.pill-nav::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  position-anchor: --pill;
+  inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+  border-radius: 999px;
+  background: var(--pill-fill);
+  border: 1px solid var(--pill-border);
+  pointer-events: none;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: inset 0.26s cubic-bezier(0.3, 1.2, 0.5, 1);
+  }
+  @media (forced-colors: active) {
+    background: Highlight;
+  }
+}
+
+/* Fallback für Browser ohne CSS Anchor Positioning */
+@supports not (position-anchor: --pill) {
+  .pill-nav::before { content: none; }
+  .pill-nav a[aria-current="page"] {
+    background: var(--pill-fill);
+    border: 1px solid var(--pill-border);
+  }
+}
+
+.stage {
+  min-block-size: 260px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+}`,
+    html: `<div class="stage">
+  <nav class="pill-nav" aria-label="Hauptnavigation">
+    <a href="#start" aria-current="page">Start</a>
+    <a href="#features">Features</a>
+    <a href="#preise">Preise</a>
+    <a href="#docs">Docs</a>
+  </nav>
+  <p class="hint">Über die Links fahren oder klicken</p>
+</div>
+
+<script>
+  const links = document.querySelectorAll('.pill-nav a');
+  links.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      links.forEach((l) => l.removeAttribute('aria-current'));
+      link.setAttribute('aria-current', 'page');
+    });
+  });
+</script>`
+  },
+  {
+    id: 'metaball-goo-filters',
+    title: 'Flüssige Metaballs in 2 CSS-Filtern',
+    category: 'gimmicks',
+    source: 'ania-kubow-metaball-goo',
+    sourceLink: {
+      label: 'Ania Kubów',
+      url: 'https://www.youtube.com/shorts/ti5cE4-BcTc'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: '.goo { background: #000; filter: blur(16px) contrast(30); }',
+    summary: 'Zwei einfache CSS-Filter auf dem Container genügen für einen WebGL-artigen Liquid-Metaball-Effekt: blur(16px) verschmilzt sich nähernde Kreise zu einer weichen Wolke, und contrast(30) schneidet die verwaschenen Ränder wieder zu einer gestochen scharfen, flüssigen Kontur zurück. Sobald sich die Kreise bewegen, fließen sie wie echte Quecksilber-Tropfen ineinander — ohne Shader oder JavaScript.',
+    tip: 'Tipp: Deaktiviere unten kurz den Goo-Filter, um das Geheimnis dahinter zu sehen — es sind tatsächlich nur 5 normale Kreise, die horizontal hin- und hergleiten!',
+    tags: ['filter', 'blur', 'contrast', 'metaball', 'gooey', 'gimmicks', 'ohne js'],
+    css: `.goo-frame {
+  position: relative;
+  inline-size: min(340px, 100%);
+  block-size: 160px;
+  border-radius: 18px;
+  background: #000000;
+  border: 1px solid light-dark(#cbd5e1, #272b3a);
+  overflow: hidden;
+}
+
+.goo {
+  position: absolute;
+  inset: -24px;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Erst verschmelzen (blur), dann Kanten hart abschneiden (contrast) */
+  filter: blur(16px) contrast(30);
+}
+
+.dot {
+  position: absolute;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  background: #ffffff;
+  translate: var(--x, 0px) 0;
+}
+
+.d1 { --x: -56px; }
+.d2 { --x: 0px; inline-size: 54px; block-size: 54px; }
+.d3 { --x: 56px; }
+
+.orbit {
+  inline-size: 38px;
+  block-size: 38px;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: swing 2.6s ease-in-out infinite alternate;
+  }
+}
+
+.orbit-2 {
+  inline-size: 32px;
+  block-size: 32px;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: swing 2.1s ease-in-out -1.1s infinite alternate-reverse;
+  }
+}
+
+@keyframes swing {
+  from { translate: -102px 0; }
+  to   { translate: 102px 0; }
+}
+
+.stage {
+  min-block-size: 270px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.stage:has(.goo-toggle:not(:checked)) .goo { filter: none; }
+.stage:has(.pause-input:checked) .dot { animation-play-state: paused; }`,
+    html: `<div class="stage">
+  <div class="goo-frame" role="img" aria-label="Animierte flüssige Metaball-Tropfen">
+    <div class="goo">
+      <span class="dot d1"></span>
+      <span class="dot d2"></span>
+      <span class="dot d3"></span>
+      <span class="dot orbit"></span>
+      <span class="dot orbit-2"></span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label class="ctrl">
+      <input type="checkbox" class="goo-toggle" checked>
+      <span>Goo-Filter aktiv</span>
+    </label>
+    <label class="ctrl">
+      <input type="checkbox" class="pause-input">
+      <span>Animation pausieren</span>
+    </label>
+  </div>
+</div>`
+  },
+  {
+    id: 'fx-animations-micro-lib',
+    title: 'Mini-Animations-Lib: 7 Effekte (.fx-*)',
+    category: 'gimmicks',
+    source: 'talha-fx-animations-lib',
+    sourceLink: {
+      label: 'Coding with Talha Sajjad',
+      url: 'https://www.youtube.com/shorts/UYZW5Upwrt0'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: '.fx { animation: var(--fx-duration, 1s) both var(--fx-repeat, 1); } .fx-bounce { animation-name: fx-bounce; }',
+    summary: 'Statt einer schweren externen Bibliothek reichen rund 2 KB natives CSS für alle 7 Klassiker (Bounce, FadeIn, Flip, Tada, HeartBeat, HeadShake, ZoomIn) als kombinierbare Utility-Klassen (.fx + .fx-*). Custom Properties (--fx-duration, --fx-repeat) steuern Tempo und Endlos-Loop zentral, während @media (prefers-reduced-motion: reduce) automatisch barrierefrei abschaltet.',
+    tip: 'Tipp: Klicke jede Karte an, um die Animation einzeln auszulösen — oder schalte unten „Endlos-Loop“ bzw. „Pausieren“ um! Die komplette, direkt wiederverwendbare Datei liegt als css/fx-animations.css im Projekt.',
+    tags: ['animations', 'library', 'keyframes', 'utility classes', 'bounce', 'tada', 'gimmicks'],
+    css: `:root {
+  --fx-duration: 1s;
+  --fx-repeat: 1;
+}
+
+/* Basis-Utility + wiederverwendbare Effektklassen (auch als css/fx-animations.css) */
+.fx {
+  display: inline-block;
+  animation-duration: var(--fx-duration);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-iteration-count: var(--fx-repeat);
+  animation-fill-mode: both;
+}
+
+.fx-bounce    { animation-name: fx-bounce; transform-origin: center bottom; }
+.fx-fade-in   { animation-name: fx-fade-in; }
+.fx-flip      { animation-name: fx-flip; backface-visibility: visible; }
+.fx-tada      { animation-name: fx-tada; }
+.fx-heartbeat { animation-name: fx-heartbeat; animation-timing-function: ease-in-out; }
+.fx-headshake { animation-name: fx-headshake; animation-timing-function: ease-in-out; }
+.fx-zoom-in   { animation-name: fx-zoom-in; }
+
+@keyframes fx-bounce {
+  0%, 20%, 53%, 100% { translate: 0 0; }
+  40%, 43% { translate: 0 -16px; }
+  70% { translate: 0 -8px; }
+  85% { translate: 0 -3px; }
+}
+
+@keyframes fx-fade-in {
+  from { opacity: 0; translate: 0 8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes fx-flip {
+  0%   { transform: perspective(420px) rotate3d(0, 1, 0, -360deg); }
+  45%  { transform: perspective(420px) translate3d(0, 0, 50px) rotate3d(0, 1, 0, -180deg) scale(1.06); }
+  100% { transform: perspective(420px) rotate3d(0, 1, 0, 0deg); }
+}
+
+@keyframes fx-tada {
+  0%, 100% { scale: 1; rotate: 0deg; }
+  15%      { scale: 0.92; rotate: -4deg; }
+  30%, 50%, 70%, 90% { scale: 1.09; rotate: 4deg; }
+  40%, 60%, 80%      { scale: 1.09; rotate: -4deg; }
+}
+
+@keyframes fx-heartbeat {
+  0%, 28%, 70%, 100% { scale: 1; }
+  14%, 42%           { scale: 1.22; }
+}
+
+@keyframes fx-headshake {
+  0%, 50%, 100% { translate: 0 0; rotate: 0deg; }
+  10% { translate: -7px 0; rotate: -5deg; }
+  22% { translate: 6px 0;  rotate: 4deg; }
+  34% { translate: -4px 0; rotate: -2deg; }
+  44% { translate: 2px 0;  rotate: 1deg; }
+}
+
+@keyframes fx-zoom-in {
+  from { opacity: 0; scale: 0.35; }
+  55%  { opacity: 1; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Showcase-Bühne & Steuerung */
+.stage {
+  min-block-size: 270px;
+  display: grid;
+  align-content: center;
+  gap: 0.9rem;
+}
+
+.fx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 0.55rem;
+}
+
+.fx-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.72rem 0.5rem 0.62rem;
+  background: var(--surface-2);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, translate 0.15s ease;
+}
+
+.fx-card:hover { border-color: var(--accent); }
+.fx-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.fx-card .fx {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: light-dark(#4f46e5, #c4b5fd);
+}
+
+.fx-card:nth-child(even) .fx {
+  color: light-dark(#be185d, #f9a8d4);
+}
+
+.fx-card code {
+  font-size: 0.68rem;
+  color: var(--muted);
+  background: transparent;
+  padding: 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+}
+
+.ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.play-all {
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: 600 0.76rem / 1 inherit;
+  cursor: pointer;
+}
+
+.play-all:hover { border-color: var(--accent); }
+
+.stage:has(.loop-input:checked) .fx { --fx-repeat: infinite; }
+.stage:has(.pause-input:checked) .fx { animation-play-state: paused; }`,
+    html: `<div class="stage">
+  <div class="fx-grid">
+    <button type="button" class="fx-card" data-fx="fx-bounce">
+      <span class="fx fx-bounce">Bounce</span>
+      <code>.fx-bounce</code>
+    </button>
+    <button type="button" class="fx-card" data-fx="fx-fade-in">
+      <span class="fx fx-fade-in">FadeIn</span>
+      <code>.fx-fade-in</code>
+    </button>
+    <button type="button" class="fx-card" data-fx="fx-flip">
+      <span class="fx fx-flip">Flip</span>
+      <code>.fx-flip</code>
+    </button>
+    <button type="button" class="fx-card" data-fx="fx-tada">
+      <span class="fx fx-tada">Tada</span>
+      <code>.fx-tada</code>
+    </button>
+    <button type="button" class="fx-card" data-fx="fx-heartbeat">
+      <span class="fx fx-heartbeat">HeartBeat</span>
+      <code>.fx-heartbeat</code>
+    </button>
+    <button type="button" class="fx-card" data-fx="fx-headshake">
+      <span class="fx fx-headshake">HeadShake</span>
+      <code>.fx-headshake</code>
+    </button>
+    <button type="button" class="fx-card" data-fx="fx-zoom-in">
+      <span class="fx fx-zoom-in">ZoomIn</span>
+      <code>.fx-zoom-in</code>
     </button>
   </div>
-  <p class="hint">Über eine Karte fahren (oder per Tab fokussieren)</p>
+
+  <div class="controls">
+    <button type="button" class="play-all" id="fx-replay">Alle abspielen</button>
+    <label class="ctrl">
+      <input type="checkbox" class="loop-input" checked>
+      <span>Endlos-Loop</span>
+    </label>
+    <label class="ctrl">
+      <input type="checkbox" class="pause-input">
+      <span>Pausieren</span>
+    </label>
+  </div>
+</div>
+
+<script>
+  const replay = (card) => {
+    const el = card.querySelector('.fx');
+    const cls = card.dataset.fx;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  };
+  document.querySelectorAll('.fx-card').forEach((card) => {
+    card.addEventListener('click', () => replay(card));
+  });
+  document.getElementById('fx-replay').addEventListener('click', () => {
+    document.querySelectorAll('.fx-card').forEach((card, i) => {
+      setTimeout(() => replay(card), i * 80);
+    });
+  });
+</script>`
+  },
+  {
+    id: 'image-box-reflect',
+    title: 'Bild-Spiegelung per Einzeiler (-webkit-box-reflect)',
+    category: 'gimmicks',
+    source: 'coding-coney-box-reflect',
+    sourceLink: {
+      label: 'Coding Coney',
+      url: 'https://www.youtube.com/shorts/eNqjoy4aKo0'
+    },
+    support: 'experimental',
+    supportLabel: 'Chrome / Edge / Safari',
+    oneliner: 'img { -webkit-box-reflect: below 4px linear-gradient(to bottom, transparent 15%, rgb(0 0 0 / 0.48)); }',
+    summary: '-webkit-box-reflect spiegelt jedes Element — inklusive transparenter Freisteller-Kontur — mit einer einzigen CSS-Zeile direkt unterhalb (below) im definierten Abstand, ohne doppeltes <img>. Der angehängte linear-gradient wirkt als Alpha-Maske (vor dem Spiegeln), sodass die Reflexion direkt unter den Reifen kräftig startet und weich nach unten ausläuft.',
+    tip: 'Tipp: Schalte oben „Spiegelung aktiv“ um oder ziehe den Abstand bis auf 0px, sodass sich Reifen und Spiegelbild direkt berühren! Hinweis: -webkit-box-reflect läuft in Chrome, Edge und Safari, aber nicht in Firefox (dort spiegelt man eine Kopie per scale: 1 -1 + mask-image).',
+    tags: ['-webkit-box-reflect', 'reflection', 'image', 'mask', 'linear-gradient', 'gimmicks', 'ohne js'],
+    css: `:root {
+  --gap: 4px;
+}
+
+.car {
+  inline-size: min(320px, 100%);
+  block-size: auto;
+  display: block;
+}
+
+/* Einzeiler: Spiegelt das freigestellte Fahrzeug darunter & blendet per Verlauf aus */
+.stage:has(.reflect-toggle:checked) .car {
+  -webkit-box-reflect: below var(--gap)
+    linear-gradient(to bottom, transparent 15%, rgb(0 0 0 / 0.48));
+}
+
+/* Genug Platz unterhalb des Motivs, da box-reflect keinen Layout-Raum reserviert */
+.stage {
+  min-block-size: 280px;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 1.25rem;
+  padding-block: 0.4rem 6.5rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.ctrl output {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  min-inline-size: 3ch;
+}
+
+.ctrl input[type="range"] {
+  inline-size: 92px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}`,
+    html: `<div class="stage">
+  <div class="controls">
+    <label class="ctrl">
+      <input type="checkbox" class="reflect-toggle" checked>
+      <span>Spiegelung aktiv</span>
+    </label>
+    <label class="ctrl">
+      <span>Abstand</span>
+      <input id="gap-range" type="range" min="0" max="20" value="4">
+      <output id="gap-out">4px</output>
+    </label>
+  </div>
+
+  <img class="car" src="./assets/sports-car.webp" alt="Freigestellter roter Sportwagen nach links fahrend mit Boden-Spiegelung">
+</div>
+
+<script>
+  const range = document.getElementById('gap-range');
+  const out = document.getElementById('gap-out');
+  range.addEventListener('input', () => {
+    document.documentElement.style.setProperty('--gap', range.value + 'px');
+    out.textContent = range.value + 'px';
+  });
+</script>`
+  },
+  {
+    id: 'glassmorphism-card-5-lines',
+    title: 'Glassmorphism-Karte in 5 Zeilen (backdrop-filter)',
+    category: 'gimmicks',
+    source: 'buglaugh-glass-card',
+    sourceLink: {
+      label: 'BugLaugh Code',
+      url: 'https://www.youtube.com/shorts/zDVS0EpA3AI'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: '.glass { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 16px; }',
+    summary: 'Das klassische Glassmorphism-Rezept braucht genau drei Zutaten: einen halbtransparenten Hintergrund (rgba(255, 255, 255, 0.15)), backdrop-filter: blur(10px) zum Weichzeichnen der dahinterliegenden Farben und eine helle 1px-Lichtkante (rgba(255, 255, 255, 0.3)). Wichtig: Der Milchglas-Effekt lebt von kräftigen Formen oder Bildern dahinter — auf einer einfarbigen Fläche bleibt die Brechung unsichtbar.',
+    tip: 'Tipp: Deaktiviere unten kurz „Glassmorphism aktiv“ für den direkten Vorher/Nachher-Vergleich — komplett ohne JavaScript! Mit -webkit-backdrop-filter bleibt der Effekt auch in älteren Safari-Versionen stabil.',
+    tags: ['glassmorphism', 'backdrop-filter', 'blur', 'card', 'rgba', 'gimmicks', 'ohne js'],
+    css: `/* Das 5-Zeilen-Glassmorphism-Rezept */
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  inline-size: min(252px, 100%);
+  padding: 1.35rem 1.25rem 1.2rem;
+  color: #ffffff;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 20px 44px rgba(0, 0, 0, 0.38);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Vorher-Zustand zum Vergleich: flache, blickdichte Karte */
+.stage:has(.glass-toggle:not(:checked)) .card {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.stage:has(.glass-toggle:not(:checked)) .card p {
+  color: #475569;
+}
+
+.stage:has(.glass-toggle:not(:checked)) .cta {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.icon {
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card p {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.cta {
+  margin-block-start: 0.3rem;
+  padding: 0.48rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font: 600 0.78rem / 1 inherit;
+  cursor: pointer;
+}
+
+.cta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Farbige Licht-Orbs hinter der Karte machen blur(10px) erst sichtbar */
+.scene {
+  position: relative;
+  overflow: hidden;
+  min-block-size: 238px;
+  inline-size: min(370px, 100%);
+  padding: 1.3rem;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 18% 76%, #f97316 0%, transparent 44%),
+    radial-gradient(circle at 82% 22%, #c026d3 0%, transparent 48%),
+    radial-gradient(circle at 24% 26%, #2563eb 0%, transparent 48%),
+    linear-gradient(145deg, #0b1026 0%, #151136 55%, #090d1f 100%);
+}
+
+.stage {
+  min-block-size: 270px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.85rem;
+}
+
+.ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+}`,
+    html: `<div class="stage">
+  <div class="scene">
+    <div class="glass card">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
+        <path d="m3 12 9 5 9-5"/>
+        <path d="m3 16 9 5 9-5"/>
+      </svg>
+      <h3>Glass Card</h3>
+      <p>Ein moderner Milchglas-Effekt in 5 Zeilen CSS.</p>
+      <button type="button" class="cta">Mehr erfahren →</button>
+    </div>
+  </div>
+
+  <label class="ctrl">
+    <input type="checkbox" class="glass-toggle" checked>
+    <span>Glassmorphism aktiv (Vorher / Nachher)</span>
+  </label>
+</div>`
+  },
+  {
+    id: 'liquid-glass-svg-filter',
+    title: 'Liquid Glass mit CSS & einem SVG-Filter (feDisplacementMap)',
+    category: 'gimmicks',
+    source: 'nt-coding-liquid-glass',
+    sourceLink: {
+      label: 'NT Coding',
+      url: 'https://www.youtube.com/watch?v=fnPXuKTr_2w'
+    },
+    support: 'experimental',
+    supportLabel: 'Chrome / Edge (+ Fallback)',
+    oneliner: '.glass { backdrop-filter: url(#lens) blur(2px) saturate(160%); }',
+    summary: 'Für echtes Liquid Glass mit optischer Rand-Brechung kombiniert backdrop-filter: url(#lens) blur(2px) saturate(160%) drei innere Lichtkanten-Schatten mit einem SVG-<feDisplacementMap>-Filter, dessen Rot-/Blau-Verläufe nur den weich ausgeblendeten Rand verzerren und die Mitte (#800080) ruhig halten. Weil Safari und Firefox SVG-Filter in backdrop-filter ignorieren (und @supports das nicht erkennt), setzt ein 3-Zeilen-Check auf navigator.userAgentData dort automatisch .no-lens als Milchglas-Fallback.',
+    tip: 'Tipp: Ziehe die Liquid-Glass-Karte mit der Maus über Mond und Hügel, drehe an „Brechung (scale)“ oder deaktiviere die SVG-Lens zum Vergleich! Wichtig: Setze auf .glass niemals einen äußeren box-shadow — nur inset-Schatten erhalten die Linsen-Brechung in Chrome.',
+    tags: ['liquid glass', 'backdrop-filter', 'svg filter', 'feDisplacementMap', 'glassmorphism', 'gimmicks'],
+    css: `/* Liquid Glass: 3 inset-Lichtkanten + SVG-Linsen-Brechung (kein äußerer box-shadow!) */
+.glass {
+  position: relative;
+  z-index: 2;
+  inline-size: 264px;
+  block-size: 156px;
+  padding: 1.15rem 1.35rem;
+  border-radius: 28px;
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 22px rgb(255 255 255 / 0.18);
+  backdrop-filter: url(#lens) blur(2px) saturate(160%);
+  color: #ffffff;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.3rem;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  translate: var(--gx, -14px) var(--gy, 14px);
+}
+
+.glass:active {
+  cursor: grabbing;
+}
+
+/* Safari- & Firefox-Fallback (und manueller Vorher/Nachher-Vergleich) */
+.no-lens .glass,
+.stage:has(.lens-toggle:not(:checked)) .glass {
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+}
+
+.glass h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 10px rgb(15 10 42 / 0.35);
+}
+
+.glass p {
+  font-size: 0.78rem;
+  color: rgb(255 255 255 / 0.88);
+  margin: 0;
+}
+
+.cta {
+  margin-block-start: 0.45rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 0;
+  background: #ffffff;
+  color: #1e1646;
+  font: 600 0.76rem / 1 inherit;
+  cursor: pointer;
+}
+
+.cta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Mond- und Hügellandschaft dahinter macht die Kantenbrechung sofort sichtbar */
+.scene {
+  position: relative;
+  overflow: hidden;
+  inline-size: min(400px, 100%);
+  block-size: 248px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 73% 30%, rgb(254 243 199 / 0.45) 0%, rgb(139 92 246 / 0.22) 26%, transparent 56%),
+    linear-gradient(180deg, #1b1448 0%, #37287d 56%, #24195c 100%);
+}
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.drag-hint {
+  position: absolute;
+  inset-block-start: 0.65rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  background: rgb(15 12 36 / 0.55);
+  color: rgb(255 255 255 / 0.82);
+  pointer-events: none;
+}
+
+.stage {
+  min-block-size: 292px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem 1.2rem;
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+
+.ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.ctrl input[type="range"] {
+  inline-size: 86px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.ctrl output {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  min-inline-size: 4ch;
+}`,
+    html: `<div class="stage">
+  <div class="scene" id="lg-scene">
+    <svg class="landscape" viewBox="0 0 400 248" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="288" cy="76" r="34" fill="#fef3c7"/>
+      <path d="M0 156 Q85 112 185 142 T400 132 L400 248 L0 248 Z" fill="#463598" opacity="0.72"/>
+      <path d="M0 182 Q125 144 245 178 T400 166 L400 248 L0 248 Z" fill="#2d1f6f"/>
+      <path d="M0 210 Q140 180 278 208 T400 198 L400 248 L0 248 Z" fill="#1b124a"/>
+    </svg>
+
+    <span class="drag-hint">Karte ziehen ✥</span>
+
+    <div class="glass" id="lg-card">
+      <h3>Liquid Glass</h3>
+      <p>CSS + ein SVG-Filter</p>
+      <button type="button" class="cta">Los geht’s</button>
+    </div>
+  </div>
+
+  <!-- Unsichtbarer SVG-Linsenfilter: R = X-Versatz, B = Y-Versatz, #800080 = flache Mitte -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage href="./assets/lens.svg" result="map" width="264" height="156" preserveAspectRatio="none"/>
+      <feDisplacementMap id="lg-disp" in="SourceGraphic" in2="map" scale="-80" xChannelSelector="R" yChannelSelector="B"/>
+    </filter>
+  </svg>
+
+  <div class="controls">
+    <label class="ctrl">
+      <input type="checkbox" class="lens-toggle" checked>
+      <span>SVG-Lens aktiv (vs. .no-lens)</span>
+    </label>
+    <label class="ctrl">
+      <span>Brechung</span>
+      <input id="lg-scale" type="range" min="-150" max="0" value="-80">
+      <output id="lg-out">-80</output>
+    </label>
+  </div>
+</div>
+
+<script>
+  // Browser-Check (mit Fallback für sandboxed iframes ohne userAgentData)
+  const ua = navigator.userAgentData;
+  const isChromium = ua
+    ? ua.brands.some((b) => b.brand === 'Chromium')
+    : /\\b(Chrome|Chromium|Edg)\\//.test(navigator.userAgent);
+  if (!isChromium) {
+    document.documentElement.classList.add('no-lens');
+  }
+
+  // Interaktiver Brechungs-Regler & verschiebbare Linse
+  const disp = document.getElementById('lg-disp');
+  const range = document.getElementById('lg-scale');
+  const out = document.getElementById('lg-out');
+  range.addEventListener('input', () => {
+    disp.setAttribute('scale', range.value);
+    out.textContent = range.value;
+  });
+
+  const scene = document.getElementById('lg-scene');
+  const card = document.getElementById('lg-card');
+  let drag = null;
+  card.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    const cs = getComputedStyle(card);
+    drag = {
+      sx: e.clientX,
+      sy: e.clientY,
+      ox: parseFloat(cs.getPropertyValue('--gx')) || -14,
+      oy: parseFloat(cs.getPropertyValue('--gy')) || 14,
+    };
+    card.setPointerCapture(e.pointerId);
+  });
+  card.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const maxX = Math.max(20, (scene.clientWidth - card.clientWidth) / 2);
+    const maxY = Math.max(16, (scene.clientHeight - card.clientHeight) / 2);
+    const nx = Math.max(-maxX, Math.min(maxX, drag.ox + (e.clientX - drag.sx)));
+    const ny = Math.max(-maxY, Math.min(maxY, drag.oy + (e.clientY - drag.sy)));
+    card.style.setProperty('--gx', Math.round(nx) + 'px');
+    card.style.setProperty('--gy', Math.round(ny) + 'px');
+  });
+  const endDrag = () => { drag = null; };
+  card.addEventListener('pointerup', endDrag);
+  card.addEventListener('pointercancel', endDrag);
+</script>`
+  },
+  {
+    id: 'image-flip-scale',
+    title: 'Bild spiegeln in 1 Zeile (scaleX(-1) / scale)',
+    category: 'gimmicks',
+    source: 'developedbyed-oneliners',
+    sourceLink: {
+      label: 'developedbyed',
+      url: 'https://www.youtube.com/watch?v=Xc6G3oV24yE&t=123s'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'img { scale: -1 1; } /* transform: scaleX(-1) */',
+    summary: 'Ein negativer Skalierungsfaktor spiegelt jedes Bild oder Icon augenblicklich ohne zweites Asset in Photoshop: scale: -1 1 (bzw. transform: scaleX(-1)) dreht die Blickrichtung horizontal um, scale: 1 -1 kippt vertikal. Dank transition: scale gleitet sogar das Spiegeln geschmeidig mit.',
+    tip: 'Tipp: Klicke unten auf „Horizontal spiegeln“ — schon fährt der Sportwagen in die Gegenrichtung (EU ↔ UK)! Mit der modernen Property scale bleiben rotate und translate unabhängig animierbar.',
+    tags: ['scale', 'scaleX(-1)', 'flip', 'mirror', 'image', 'gimmicks', 'ohne js', 'developedbyed'],
+    css: `.stage {
+  min-block-size: 260px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.15rem;
+}
+
+.car {
+  inline-size: min(300px, 100%);
+  block-size: auto;
+  display: block;
+  scale: 1 1;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Einzeiler: negative Skalierung spiegelt das Bild horizontal / vertikal */
+.stage:has(.flip-x:checked) .car { scale: -1 1; }
+.stage:has(.flip-y:checked) .car { scale: 1 -1; }
+.stage:has(.flip-x:checked):has(.flip-y:checked) .car { scale: -1 -1; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.2rem;
+}
+
+.ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  cursor: pointer;
+}`,
+    html: `<div class="stage">
+  <img class="car" src="./assets/sports-car.webp" alt="Freigestellter roter Sportwagen zum Spiegeln per scale">
+
+  <div class="controls">
+    <label class="ctrl">
+      <input type="checkbox" class="flip-x">
+      <span>Horizontal spiegeln (<code>-1 1</code>)</span>
+    </label>
+    <label class="ctrl">
+      <input type="checkbox" class="flip-y">
+      <span>Vertikal kippen (<code>1 -1</code>)</span>
+    </label>
+  </div>
 </div>`
   }
 ];

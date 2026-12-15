@@ -1,6 +1,6 @@
 // German / English switch, same rules as krocon.de/angular-signals:
 // a stored choice wins, otherwise the browser language if it starts with "de", otherwise English.
-import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=21';
+import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=37';
 
 const STORAGE_KEY = 'css-hacks-lang';
 
@@ -125,7 +125,43 @@ const UI = {
   slideReset: ['Slide zurückgesetzt', 'Slide reset'],
   darkOn: ['Dark Mode aktiviert', 'Dark mode on'],
   lightOn: ['Light Mode aktiviert', 'Light mode on'],
-  sourceLabel: ['Quelle', 'Source']
+  sourceLabel: ['Quelle', 'Source'],
+  gradTocLabel: ['CSS-Variablen Gradient-Generator', 'CSS Variables Gradient Generator'],
+  gradTitle: ['Moderner CSS-Variablen Gradient-Generator', 'Modern CSS Variables Gradient Generator'],
+  gradLead: [
+    'Verläufe ohne Grauzone dank nativem in oklch / in oklab — komplett über CSS-Variablen steuerbar. Aktiviere Ease oder Fun für weiche Übergänge mit dynamischem color-mix().',
+    'Lush gradients with zero gray dead zones using native in oklch / in oklab — driven cleanly by CSS custom properties. Switch to Ease or Fun for variable-powered color-mix() easing curves.'
+  ],
+  gradCompareSrgb: ['vs. sRGB', 'vs. sRGB'],
+  gradCompareTitle: ['Direkter Split-Vergleich mit klassischem sRGB (Grauzone sichtbar machen)', 'Split-compare directly against classic sRGB (expose the gray dead zone)'],
+  gradPresetsAria: ['Vorgefertigte Verläufe', 'Curated gradient presets'],
+  gradWheelTitle: ['Nächstes Preset drehen', 'Roll to next preset'],
+  gradColors: ['Farben (CSS-Variablen --grad-c1…c5)', 'Colors (CSS variables --grad-c1…c5)'],
+  gradReverse: ['Tauschen', 'Reverse'],
+  gradReverseTitle: ['Farbreihenfolge umkehren', 'Reverse color order'],
+  gradRandom: ['Zufall', 'Random'],
+  gradRandomTitle: ['Harmonischen Zufallsverlauf erzeugen', 'Generate a harmonious random gradient'],
+  gradType: ['Verlaufstyp', 'Gradient type'],
+  gradColorSpace: ['Farbraum (Interpolation)', 'Color space (interpolation)'],
+  gradAngle: ['Winkel', 'Angle'],
+  gradQuickAngles: ['Schnellwahl Winkel', 'Quick angle presets'],
+  gradOrigin: ['Mittelpunkt (at X% Y%)', 'Origin (at X% Y%)'],
+  gradEasing: ['Easing-Kurve', 'Easing curve'],
+  gradHandle1: ['Kontrollpunkt 1 ziehen', 'Drag control point 1'],
+  gradHandle2: ['Kontrollpunkt 2 ziehen', 'Drag control point 2'],
+  gradPrecision: ['Zwischen-Stops', 'Steps'],
+  gradNativeOneLine: ['nativ · 0 Extra-Stops', 'native · 0 extra stops'],
+  gradCodeFormat: ['CSS-Ausgabeformat', 'CSS output format'],
+  gradCompact: ['Kompakt', 'Compact'],
+  gradFallbackTitle: ['Progressive Enhancement via @supports + --grad-space ergänzen', 'Include progressive enhancement via @supports + --grad-space'],
+  gradNote: ['Tipp: Ändere nur :root --grad-c1 oder --grad-angle — selbst alle color-mix()-Easing-Stops passen sich live im Browser an.', 'Tip: Change just :root --grad-c1 or --grad-angle — even every eased color-mix() stop recalculates live in the browser.'],
+  gradInspiredBy: ['Inspiriert von', 'Inspired by'],
+  gradStopColorAria: ['Farbe für Stop {n} wählen', 'Pick color for stop {n}'],
+  gradStopHexAria: ['Hex-Wert für Stop {n}', 'Hex value for stop {n}'],
+  gradStopPosAria: ['Position für Stop {n} in Prozent', 'Position for stop {n} in percent'],
+  gradRemoveStop: ['Farbstop entfernen', 'Remove color stop'],
+  gradAddStop: ['Farbstop hinzufügen', 'Add color stop'],
+  gradAddStopShort: ['Stop', 'Stop']
 };
 
 let current = 'de';

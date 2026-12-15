@@ -240,6 +240,120 @@ export const SELECTOR_HACKS = [
   <article class="feed-item"><strong>Item 4</strong> — Spart CPU &amp; Render-Zeit</article>
   <article class="feed-item"><strong>Item 5</strong> — Spart CPU &amp; Render-Zeit</article>
 </div>`
+  },
+  {
+    id: 'media-playback-pseudo-classes',
+    title: 'Media Pseudo-Classes (:playing, :paused, :seeking, :muted)',
+    category: 'selectors',
+    source: 'css2',
+    sourceLink: {
+      label: 'Web Dev Simplified',
+      url: 'https://www.youtube.com/watch?v=mUdAoSwJ8Uw&t=1971s'
+    },
+    support: 'experimental',
+    supportLabel: 'Safari / Firefox · Chrome Next',
+    oneliner: 'video:playing { border-color: #10b981; } .player:has(video:muted) .mute-pill { opacity: 1; }',
+    summary: 'Die Media-Pseudo-Klassen :playing, :paused, :seeking, :buffering und :muted spiegeln den Live-Wiedergabestatus von <video> und <audio> direkt als CSS-Selektoren wider. In Kombination mit :has() passt sich die gesamte Player-UI dynamisch an — komplett ohne JavaScript-Event-Listener.',
+    tip: 'Tipp: Starte, pausiere, spule oder schalte das Video stumm! In Safari & Firefox greifen :playing/:paused/:muted komplett nativ; für Chrome ohne Flag sorgt ein kleiner Feature-Detect-Fallback dafür, dass die Live-Demo trotzdem sofort funktioniert.',
+    tags: [':playing', ':paused', ':seeking', ':muted', 'video', ':has', 'ohne js', 'css2'],
+    css: `.player {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+video {
+  inline-size: min(320px, 100%);
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  border: 3px solid var(--border);
+  background: #0f172a;
+  display: block;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Reagiert direkt auf den Live-Wiedergabestatus (:is() bleibt fehlertolerant) */
+video:is(:playing, [data-playing]) {
+  border-color: #10b981;
+  box-shadow: 0 0 0 4px rgb(16 185 129 / 0.22);
+}
+
+video:is(:paused, [data-paused]) {
+  border-color: #94a3b8;
+}
+
+video:is(:seeking, [data-seeking]) {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px rgb(56 189 248 / 0.25);
+}
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.pill {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.74rem;
+  opacity: 0.45;
+  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Eltern-Styling via :has() + Media-Pseudo-Klassen */
+.player:has(video:is(:playing, [data-playing])) .is-playing {
+  opacity: 1;
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.player:has(video:is(:paused, [data-paused])) .is-paused {
+  opacity: 1;
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.player:has(video:is(:seeking, [data-seeking])) .is-seeking {
+  opacity: 1;
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.player:has(video:is(:muted, [data-muted])) .is-muted {
+  opacity: 1;
+  border-color: #f59e0b;
+  color: #f59e0b;
+}`,
+    html: `<div class="player">
+  <video id="demo-vid" src="./assets/demo-loop.mp4" controls loop playsinline></video>
+
+  <div class="status-row" aria-label="Live-CSS-Status">
+    <span class="pill is-playing">:playing</span>
+    <span class="pill is-paused">:paused</span>
+    <span class="pill is-seeking">:seeking</span>
+    <span class="pill is-muted">:muted</span>
+  </div>
+</div>
+
+<script>
+  if (!CSS.supports('selector(:playing)')) {
+    const v = document.getElementById('demo-vid');
+    const sync = () => {
+      v.toggleAttribute('data-playing', !v.paused && !v.ended);
+      v.toggleAttribute('data-paused', v.paused);
+      v.toggleAttribute('data-seeking', v.seeking);
+      v.toggleAttribute('data-muted', v.muted || v.volume === 0);
+    };
+    ['play', 'pause', 'seeking', 'seeked', 'volumechange', 'loadedmetadata'].forEach((e) => v.addEventListener(e, sync));
+    sync();
+  }
+</script>`
   }
 ];
 
@@ -444,5 +558,104 @@ export const NEXT_HACKS = [
   <div class="note" style="--fallback-r: 2.5deg">Notiz B</div>
   <div class="note" style="--fallback-r: -2deg">Notiz C</div>
 </div>`
+  },
+  {
+    id: 'css-progress-function',
+    title: 'progress() — Werte & Schwellenwerte auf 0–1 normieren',
+    category: 'next',
+    source: 'css2',
+    sourceLink: {
+      label: 'Web Dev Simplified',
+      url: 'https://www.youtube.com/watch?v=mUdAoSwJ8Uw&t=282s'
+    },
+    support: 'newly',
+    supportLabel: 'Chrome 133+ / Safari 26+',
+    oneliner: '--p: progress(var(--cart), 0, 75); width: calc(var(--p) * 100%); opacity: round(down, var(--p));',
+    summary: 'progress(wert, min, max) rechnet jeden beliebigen Zahlen- oder Längenwert automatisch in einen begrenzten Faktor zwischen 0 und 1 um. Kombiniert mit round(down, var(--p)) entsteht sogar eine reine CSS-Wenn-Abfrage (0 unter dem Zielwert, 1 ab dem Zielwert) — z. B. für eine Gratis-Versand-Leiste ganz ohne JS-Zustandslogik.',
+    tip: 'Tipp: Zieh den Warenkorb-Regler auf 75 € oder höher — Balkenbreite, OKLCH-Farbe (Indigo → Grün) und das Gratis-Versand-Badge reagieren rein über CSS-Mathematik!',
+    tags: ['progress()', 'round()', 'math', 'calc()', 'oklch', 'css2'],
+    css: `.cart-box {
+  --cart: 45;
+  /* Fallback per clamp() + natives CSS progress(wert, min, max) */
+  --p: clamp(0, var(--cart) / 75, 1);
+  --p: progress(var(--cart), 0, 75);
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.row output {
+  font-family: 'DM Mono', ui-monospace, monospace;
+}
+
+input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.track {
+  block-size: 12px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.fill {
+  block-size: 100%;
+  border-radius: inherit;
+  inline-size: calc(var(--p) * 100%);
+  /* Farbe wandert synchron zu --p von Violett nach Smaragdgrün */
+  background: oklch(64% 0.2 calc(270 - var(--p) * 120));
+  transition: inline-size 0.12s linear;
+}
+
+/* round(down, --p) ergibt 0 unter 75 € und exakt 1 ab 75 € = CSS "if" */
+.unlocked {
+  justify-self: start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgb(16 185 129 / 0.18);
+  color: light-dark(#047857, #34d399);
+  opacity: round(down, var(--p));
+  transition: opacity 0.2s ease;
+}`,
+    html: `<div class="cart-box" id="cart-demo">
+  <div class="row">
+    <label for="cart-range">Warenkorb (Gratis-Versand ab 75 €)</label>
+    <output id="cart-out" for="cart-range">45 €</output>
+  </div>
+
+  <input id="cart-range" type="range" min="0" max="100" value="45">
+
+  <div class="track" aria-hidden="true">
+    <div class="fill"></div>
+  </div>
+
+  <span class="unlocked">✓ Gratis-Versand freigeschaltet!</span>
+</div>
+
+<script>
+  const box = document.getElementById('cart-demo');
+  const range = document.getElementById('cart-range');
+  const out = document.getElementById('cart-out');
+  range.addEventListener('input', () => {
+    box.style.setProperty('--cart', range.value);
+    out.textContent = range.value + ' €';
+  });
+</script>`
   }
 ];

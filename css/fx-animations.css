@@ -1,0 +1,145 @@
+/* ==========================================================================
+   fx-animations.css — Tiny Zero-Dependency CSS Animation Micro-Library
+   7 classic UI/text animations inspired by https://www.youtube.com/shorts/UYZW5Upwrt0
+   Usage: <h1 class="fx fx-bounce">Bounce</h1>
+   Modifiers: .fx-infinite · .fx-fast · .fx-slow · .fx-paused
+   Custom properties: --fx-duration · --fx-delay · --fx-ease · --fx-repeat
+   ========================================================================== */
+
+:root {
+  --fx-duration: 1s;
+  --fx-delay: 0s;
+  --fx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fx-repeat: 1;
+}
+
+.fx {
+  display: inline-block;
+  animation-duration: var(--fx-duration);
+  animation-delay: var(--fx-delay);
+  animation-timing-function: var(--fx-ease);
+  animation-iteration-count: var(--fx-repeat);
+  animation-fill-mode: both;
+}
+
+/* Modifiers */
+.fx-infinite { --fx-repeat: infinite; }
+.fx-fast     { --fx-duration: 0.6s; }
+.fx-slow     { --fx-duration: 1.5s; }
+.fx-paused   { animation-play-state: paused; }
+
+/* 1. Bounce */
+.fx-bounce {
+  animation-name: fx-bounce;
+  transform-origin: center bottom;
+}
+
+@keyframes fx-bounce {
+  0%, 20%, 53%, 100% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  40%, 43% {
+    translate: 0 -22px;
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+  }
+  70% {
+    translate: 0 -11px;
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+  }
+  85% { translate: 0 -4px; }
+}
+
+/* 2. FadeIn */
+.fx-fade-in {
+  animation-name: fx-fade-in;
+}
+
+@keyframes fx-fade-in {
+  from { opacity: 0; translate: 0 8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* 3. Flip */
+.fx-flip {
+  animation-name: fx-flip;
+  backface-visibility: visible;
+}
+
+@keyframes fx-flip {
+  0% {
+    transform: perspective(420px) rotate3d(0, 1, 0, -360deg) scale(1);
+    animation-timing-function: ease-out;
+  }
+  40% {
+    transform: perspective(420px) translate3d(0, 0, 70px) rotate3d(0, 1, 0, -190deg) scale(1.06);
+    animation-timing-function: ease-out;
+  }
+  50% {
+    transform: perspective(420px) translate3d(0, 0, 70px) rotate3d(0, 1, 0, -170deg) scale(1.06);
+    animation-timing-function: ease-in;
+  }
+  80% {
+    transform: perspective(420px) rotate3d(0, 1, 0, 0deg) scale(0.95);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: perspective(420px) rotate3d(0, 1, 0, 0deg) scale(1);
+  }
+}
+
+/* 4. Tada */
+.fx-tada {
+  animation-name: fx-tada;
+}
+
+@keyframes fx-tada {
+  0%, 100% { scale: 1; rotate: 0deg; }
+  10%, 20% { scale: 0.92; rotate: -4deg; }
+  30%, 50%, 70%, 90% { scale: 1.09; rotate: 4deg; }
+  40%, 60%, 80% { scale: 1.09; rotate: -4deg; }
+}
+
+/* 5. HeartBeat */
+.fx-heartbeat {
+  animation-name: fx-heartbeat;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes fx-heartbeat {
+  0%, 28%, 70%, 100% { scale: 1; }
+  14%, 42%           { scale: 1.24; }
+}
+
+/* 6. HeadShake */
+.fx-headshake {
+  animation-name: fx-headshake;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes fx-headshake {
+  0%, 50%, 100% { translate: 0 0; rotate: 0deg; }
+  6.5%  { translate: -7px 0; rotate: -6deg; }
+  18.5% { translate: 6px 0;  rotate: 5deg; }
+  31.5% { translate: -4px 0; rotate: -3deg; }
+  43.5% { translate: 2px 0;  rotate: 2deg; }
+}
+
+/* 7. ZoomIn */
+.fx-zoom-in {
+  animation-name: fx-zoom-in;
+}
+
+@keyframes fx-zoom-in {
+  from { opacity: 0; scale: 0.35; }
+  55%  { opacity: 1; }
+  to   { opacity: 1; scale: 1; }
+}
+
+/* Accessibility: respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .fx {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

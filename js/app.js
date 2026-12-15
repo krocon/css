@@ -1,6 +1,7 @@
-import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=28';
-import { highlightCode } from './syntax.js?v=4';
-import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=21';
+import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=46';
+import { highlightCode } from './syntax.js?v=6';
+import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=37';
+import { createGradientStudio } from './gradient-generator.js?v=3';
 
 // ==========================================================================
 // LANGUAGE (German / English) — content is re-derived from the German source
@@ -9,6 +10,23 @@ setCurrentLang(detectLang());
 let HACKS = localizeHacks(BASE_HACKS);
 let CATEGORIES = localizeCategories(BASE_CATEGORIES);
 let categoryMap = new Map(CATEGORIES.map((c) => [c.id, c]));
+
+// Stable category-based codes (A1..A17, B1..B6, ..., H1..H25) independent of active filters
+const hackCodeMap = new Map();
+{
+  const catCodeById = new Map(BASE_CATEGORIES.map((c, idx) => [c.id, c.code || String.fromCharCode(65 + idx)]));
+  const catCounters = new Map();
+  for (const hack of BASE_HACKS) {
+    const prefix = catCodeById.get(hack.category) || '?';
+    const next = (catCounters.get(hack.category) || 0) + 1;
+    catCounters.set(hack.category, next);
+    hackCodeMap.set(hack.id, `${prefix}${next}`);
+  }
+}
+
+function getHackCodeStr(hack) {
+  return hackCodeMap.get(hack.id) || '';
+}
 
 // ==========================================================================
 // STATE
@@ -142,20 +160,57 @@ function getHackCode(hack) {
   return state.edits.get(hack.id) || { css: hack.css, html: hack.html };
 }
 
-const svgAssetCache = new Map();
-const SVG_ASSET_RE = /url\(\s*(['"]?)(?:\.\/)?assets\/([^'")\s]+\.svg)\1\s*\)/gi;
+const localAssetCache = new Map();
+const CSS_ASSET_RE = /url\(\s*(['"]?)(?:\.\/)?assets\/([^'")\s]+)\1\s*\)/gi;
+const HTML_ASSET_RE = /\b(src|href)=(['"])(?:\.\/)?assets\/([^'"]+)\2/gi;
+const ASSET_MIME = {
+  webp: 'image/webp',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  avif: 'image/avif',
+  gif: 'image/gif',
+  svg: 'image/svg+xml',
+  mp4: 'video/mp4',
+  webm: 'video/webm',
+};
 
-function ensureSvgAssetsLoaded(css) {
-  const files = [...new Set([...css.matchAll(SVG_ASSET_RE)].map((m) => m[2]))];
-  const missing = files.filter((f) => !svgAssetCache.has(f));
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
+function ensureLocalAssetsLoaded(css, html) {
+  const files = [
+    ...new Set([
+      ...[...css.matchAll(CSS_ASSET_RE)].map((m) => m[2]),
+      ...[...html.matchAll(HTML_ASSET_RE)].map((m) => m[3]),
+    ]),
+  ];
+  const missing = files.filter((f) => !localAssetCache.has(f));
   if (missing.length === 0) return null;
+  const pageIjt = new URLSearchParams(location.search).get('_ijt');
   return Promise.all(
     missing.map(async (file) => {
       try {
-        const res = await fetch(new URL(`./assets/${file}`, location.href));
+        const assetUrl = new URL(`./assets/${file}`, location.href);
+        if (pageIjt) assetUrl.searchParams.set('_ijt', pageIjt);
+        const res = await fetch(assetUrl, { credentials: 'same-origin' });
         if (!res.ok) return;
-        const text = await res.text();
-        svgAssetCache.set(file, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text)}`);
+        const ext = file.split('.').pop()?.toLowerCase() || '';
+        if (ext === 'svg') {
+          const text = await res.text();
+          localAssetCache.set(file, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text)}`);
+        } else {
+          const buf = await res.arrayBuffer();
+          const mime = ASSET_MIME[ext] || res.headers.get('content-type') || 'application/octet-stream';
+          const dataUrl = await blobToDataUrl(new Blob([buf], { type: mime }));
+          localAssetCache.set(file, dataUrl);
+        }
       } catch {}
     })
   );
@@ -166,10 +221,14 @@ function buildPreviewSrcdoc(css, html) {
   const assetsBase = new URL('./assets/', location.href).href;
   const safeCss = css
     .replace(/<\/style/gi, '<\\/style')
-    .replace(/url\(\s*(['"]?)(?:\.\/)?assets\/([^'")\s]+)\1\s*\)/gi, (_, _q, file) => {
-      const resolved = svgAssetCache.get(file) || `${assetsBase}${file}`;
+    .replace(CSS_ASSET_RE, (_, _q, file) => {
+      const resolved = localAssetCache.get(file) || `${assetsBase}${file}`;
       return `url("${resolved}")`;
     });
+  const safeHtml = html.replace(
+    HTML_ASSET_RE,
+    (_, attr, q, file) => `${attr}=${q}${localAssetCache.get(file) || `${assetsBase}${file}`}${q}`
+  );
   return `<!DOCTYPE html>
 <html lang="${getLang()}" style="color-scheme: ${theme};">
 <head>
@@ -214,14 +273,14 @@ ${safeCss}
 </style>
 </head>
 <body>
-${html}
+${safeHtml}
 </body>
 </html>`;
 }
 
 function hydrateIframe(iframe, hack) {
   const { css, html } = getHackCode(hack);
-  const pending = ensureSvgAssetsLoaded(css);
+  const pending = ensureLocalAssetsLoaded(css, html);
   if (pending) {
     iframe.dataset.hydrated = 'true';
     pending.then(() => {
@@ -554,6 +613,7 @@ function renderCategoryTabs() {
     </button>`,
     ...CATEGORIES.map(
       (cat) => `<button type="button" class="cat-tab ${state.category === cat.id ? 'is-active' : ''}" data-cat="${cat.id}" role="tab" aria-selected="${state.category === cat.id}">
+        <span class="tab-code">${escapeHtml(cat.code || '')}</span>
         <span>${escapeHtml(cat.label)}</span>
         <span class="tab-count">${counts.get(cat.id) || 0}</span>
       </button>`
@@ -575,13 +635,19 @@ function renderCategoryTabs() {
 
 function filterHacks() {
   const q = state.query.trim().toLowerCase();
+  const exactCode = q.match(/^#?([a-z]\d+)$/i)?.[1]?.toLowerCase() || null;
   return HACKS.filter((hack) => {
     if (state.category !== 'all' && hack.category !== state.category) return false;
     if (state.support !== 'all' && hack.support !== state.support) return false;
     if (!q) return true;
 
+    const codeStr = getHackCodeStr(hack).toLowerCase();
+    if (exactCode) return codeStr === exactCode;
+
     const cat = categoryMap.get(hack.category);
     const haystack = [
+      codeStr,
+      `#${codeStr}`,
       hack.title,
       hack.summary,
       hack.oneliner,
@@ -617,6 +683,20 @@ function setupLazyObserver() {
   );
 }
 
+function syncTocLinkTooltip(link) {
+  if (!link) return;
+  if (link.scrollWidth > link.clientWidth + 1) {
+    link.title = link.textContent;
+  } else {
+    link.removeAttribute('title');
+  }
+}
+
+function syncTocTooltips(root = el.tocList) {
+  if (!root) return;
+  root.querySelectorAll('.toc-link').forEach(syncTocLinkTooltip);
+}
+
 function renderTocSidebar() {
   const list = state.filteredHacks;
   const q = state.tocQuery.trim().toLowerCase();
@@ -637,32 +717,51 @@ function renderTocSidebar() {
   });
 
   const orderedItems = [];
-  let num = 0;
   for (const cat of CATEGORIES) {
     const items = grouped.get(cat.id);
     if (!items || items.length === 0) continue;
     for (const hack of items) {
-      num += 1;
-      orderedItems.push({ hack, cat, numStr: String(num).padStart(2, '0') });
+      orderedItems.push({ hack, cat, numStr: getHackCodeStr(hack) });
     }
   }
 
   // FLAT LIST MODE when sidebar filter input has text
   if (q.length > 0) {
+    const exactCode = q.match(/^#?([a-z]\d+)$/i)?.[1]?.toLowerCase() || null;
     const terms = q.split(/\s+/);
-    const matches = orderedItems.filter(({ hack, cat }) => {
-      const hay = [hack.title, hack.summary, hack.oneliner, ...(hack.tags || []), cat.label]
+    const hasGradientsCat = orderedItems.some((i) => i.cat.id === 'gradients');
+    const studioMatches =
+      hasGradientsCat &&
+      (exactCode
+        ? exactCode === 'j0'
+        : terms.every((term) =>
+            `j0 #j0 ${t('gradTocLabel')} gradient generator studio oklch oklab color-mix css variables`
+              .toLowerCase()
+              .includes(term)
+          ));
+    const matches = orderedItems.filter(({ hack, cat, numStr }) => {
+      if (exactCode) return numStr.toLowerCase() === exactCode;
+      const hay = [numStr, `#${numStr}`, hack.title, hack.summary, hack.oneliner, ...(hack.tags || []), cat.label]
         .join(' ')
         .toLowerCase();
       return terms.every((t) => hay.includes(t));
     });
 
-    if (matches.length === 0) {
+    if (!studioMatches && matches.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'toc-empty';
       empty.textContent = t('tocEmpty');
       el.tocList.appendChild(empty);
       return;
+    }
+
+    if (studioMatches) {
+      const link = document.createElement('a');
+      link.className = 'toc-link';
+      link.href = '#gradient-studio';
+      link.textContent = `J0. ${t('gradTocLabel')}`;
+      if (state.activeHackId === 'gradient-studio') link.classList.add('is-active');
+      el.tocList.appendChild(link);
     }
 
     for (const { hack, numStr } of matches) {
@@ -674,12 +773,15 @@ function renderTocSidebar() {
       if (state.activeHackId === `hack-${hack.id}`) link.classList.add('is-active');
       el.tocList.appendChild(link);
     }
+    requestAnimationFrame(() => syncTocTooltips(el.tocList));
     return;
   }
 
   // ACCORDION MODE when sidebar filter is empty (only 1 category open -> no scrollbar!)
   let activeCatId = null;
-  if (state.activeHackId) {
+  if (state.activeHackId === 'gradient-studio') {
+    activeCatId = 'gradients';
+  } else if (state.activeHackId) {
     const activeMatch = orderedItems.find((i) => `hack-${i.hack.id}` === state.activeHackId);
     if (activeMatch) activeCatId = activeMatch.cat.id;
   }
@@ -702,11 +804,19 @@ function renderTocSidebar() {
 
     const summary = document.createElement('summary');
     summary.className = 'toc-accordion-summary';
-    summary.innerHTML = `<span>${escapeHtml(cat.label)}</span><span class="toc-accordion-count">${catItems.length}</span>`;
+    summary.innerHTML = `<span class="toc-cat-code">${escapeHtml(cat.code || '')}</span><span>${escapeHtml(cat.label)}</span><span class="toc-accordion-count">${catItems.length}</span>`;
     details.appendChild(summary);
 
     const wrap = document.createElement('div');
     wrap.className = 'toc-accordion-items';
+    if (cat.id === 'gradients') {
+      const studioLink = document.createElement('a');
+      studioLink.className = 'toc-link';
+      studioLink.href = '#gradient-studio';
+      studioLink.textContent = `J0. ${t('gradTocLabel')}`;
+      if (state.activeHackId === 'gradient-studio') studioLink.classList.add('is-active');
+      wrap.appendChild(studioLink);
+    }
     for (const { hack, numStr } of catItems) {
       const link = document.createElement('a');
       link.className = 'toc-link';
@@ -718,8 +828,12 @@ function renderTocSidebar() {
     }
 
     details.appendChild(wrap);
+    details.addEventListener('toggle', () => {
+      if (details.open) syncTocTooltips(details);
+    });
     el.tocList.appendChild(details);
   }
+  requestAnimationFrame(() => syncTocTooltips(el.tocList));
 }
 
 function setupTocScrollSpy() {
@@ -748,7 +862,7 @@ function setupTocScrollSpy() {
     { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
   );
 
-  el.hacksContainer.querySelectorAll('.hack-card').forEach((card) => {
+  el.hacksContainer.querySelectorAll('.hack-card, #gradient-studio').forEach((card) => {
     tocSpyObserver.observe(card);
   });
 }
@@ -798,15 +912,20 @@ function applyFiltersAndRender() {
     section.innerHTML = `
       <div class="category-heading-bar">
         <h2 class="category-heading" id="heading-${cat.id}">
+          <span class="cat-code">${escapeHtml(cat.code || '')}</span>
           <span>${escapeHtml(cat.label)}</span>
         </h2>
         <p class="category-desc">${escapeHtml(cat.description)}</p>
       </div>
     `;
 
+    if (cat.id === 'gradients') {
+      section.appendChild(createGradientStudio({ copyText, showToast }));
+    }
+
     for (const hack of items) {
       globalIndex += 1;
-      const numStr = String(globalIndex).padStart(2, '0');
+      const codeStr = getHackCodeStr(hack);
       const filteredIdx = globalIndex - 1;
 
       const card = document.createElement('article');
@@ -817,7 +936,7 @@ function applyFiltersAndRender() {
         <header class="hack-header">
           <div class="hack-title-group">
             <div class="hack-badges">
-              <span class="hack-num">#${numStr}</span>
+              <span class="hack-num">${escapeHtml(codeStr)}</span>
               <span class="badge-support" data-level="${escapeHtml(hack.support)}">${escapeHtml(hack.supportLabel)}</span>
             </div>
             <h3 class="hack-title">${escapeHtml(hack.title)}</h3>
@@ -911,7 +1030,8 @@ function renderStudioSlide(direction = 0) {
   if (!hack) return;
 
   const cat = categoryMap.get(hack.category);
-  el.studioCounter.textContent = `${String(state.studioIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+  const codeStr = getHackCodeStr(hack);
+  el.studioCounter.textContent = `${codeStr} · ${String(state.studioIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
   el.studioCategory.textContent = cat ? cat.label : hack.category;
   el.studioTitle.textContent = hack.title;
   el.studioOneliner.textContent = hack.oneliner;
@@ -1024,6 +1144,13 @@ function bindEvents() {
   el.tocTopBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   });
+
+  const syncHoveredTocLink = (e) => {
+    const link = e.target.closest?.('.toc-link');
+    if (link) syncTocLinkTooltip(link);
+  };
+  el.tocList?.addEventListener('pointerover', syncHoveredTocLink);
+  el.tocList?.addEventListener('focusin', syncHoveredTocLink);
 
   if (el.tocFilterInput) {
     el.tocFilterInput.addEventListener('input', (e) => {
@@ -1156,8 +1283,8 @@ bindEvents();
 initScrollProgressFallback();
 applyFiltersAndRender();
 
-// Support deep-link to a specific hack on load (#hack-...)
-if (location.hash.startsWith('#hack-')) {
+// Support deep-link to a specific hack or gradient studio on load (#hack-... / #gradient-studio)
+if (location.hash.startsWith('#hack-') || location.hash === '#gradient-studio') {
   const target = document.querySelector(location.hash);
   if (target) {
     setTimeout(() => target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' }), 120);

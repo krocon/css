@@ -1,49 +1,71 @@
-import { LAYOUT_HACKS } from './hacks-layout.js?v=5';
-import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=4';
-import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=4';
-import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=4';
-import { GIMMICK_HACKS } from './hacks-gimmicks.js?v=23';
+import { LAYOUT_HACKS } from './hacks-layout.js?v=7';
+import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=9';
+import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=8';
+import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=6';
+import { GIMMICK_HACKS } from './hacks-gimmicks.js?v=37';
+import { NEUMORPHISM_HACKS } from './hacks-neumorphism.js?v=2';
+import { GRADIENT_HACKS } from './hacks-gradients.js?v=1';
 
 export const CATEGORIES = [
   {
     id: 'layout',
+    code: 'A',
     label: 'Layout & Grid',
     description: 'Alle 10 legendären 1-Line Layouts plus Subgrid, Container Queries & Multiple Columns.'
   },
   {
     id: 'motion',
+    code: 'B',
     label: 'Animationen & Motion',
     description: 'Scroll-Timelines, @starting-style, @property, sibling-index() & 60fps-Effekte.'
   },
   {
     id: 'colors',
+    code: 'C',
     label: 'Farben & Theming',
     description: 'CSS Variables (Custom Properties), light-dark(), currentColor, OKLCH, color-mix(), Relative Colors & Auto-Kontrast.'
   },
   {
     id: 'typography',
+    code: 'D',
     label: 'Typografie & Text',
     description: 'Ellipsis-Rezepte, Fluid Type, text-wrap: balance, margin-trim & Custom Markers.'
   },
   {
     id: 'ui',
+    code: 'E',
     label: 'UI ohne JavaScript',
     description: 'Akkordeons, Popovers, Dialoge, Auto-Grow-Textareas & smarte Form-Validierung.'
   },
   {
     id: 'selectors',
+    code: 'F',
     label: 'Selektoren & Architektur',
     description: ':has(), :where(), Natives Nesting, @layer, @scope & content-visibility.'
   },
   {
     id: 'next',
+    code: 'G',
     label: 'Modern & Experimental',
     description: 'Die neuesten CSS-Features aus dem CSS2-Video: corner-shape, shape(), random() & mehr.'
   },
   {
     id: 'gimmicks',
+    code: 'H',
     label: 'Gimmicks',
     description: 'Verspielte CSS-Effekte, Showstopper & visuelle Spielereien ganz ohne JavaScript.'
+  },
+  {
+    id: 'neumorphism',
+    code: 'I',
+    label: 'Neumorphism',
+    description: 'Taktile Soft-UI-Oberflächen, Controls, Uhren, Loader & eigenständige Mini-CSS-Lib (css/neumorphism.css).'
+  },
+  {
+    id: 'gradients',
+    code: 'J',
+    label: 'Gradient-Generator',
+    description: 'Moderner CSS-Variablen-Gradient-Generator mit in oklch/oklab, Easing-Kurve via color-mix() & modernen Verlaufs-Rezepten.'
   }
 ];
 
@@ -104,6 +126,10 @@ export const SOURCES = {
     label: 'Ania Kubów · Scroll Text Highlight',
     url: 'https://www.youtube.com/shorts/vvIk0RMghco'
   },
+  'crackinterviewai-neon-border': {
+    label: 'CrackInterviewAI · Animated Neon Glow Border',
+    url: 'https://www.youtube.com/shorts/J6R9XAAgiUc'
+  },
   'ania-kubow-border-area': {
     label: 'Ania Kubów · background-clip: border-area',
     url: 'https://www.youtube.com/shorts/KKcBxqhimM4'
@@ -151,6 +177,58 @@ export const SOURCES = {
   'ania-kubow-sheen-sweep': {
     label: 'Ania Kubów · Hover Light Sheen Sweep',
     url: 'https://www.youtube.com/shorts/RojcPDSd63k'
+  },
+  'ania-kubow-glass-slider': {
+    label: 'Ania Kubów · Dynamic Glass Slider (--g)',
+    url: 'https://www.youtube.com/shorts/0XnsUTG2IT4'
+  },
+  'ania-kubow-self-ticking-checkbox': {
+    label: 'Ania Kubów · Self-Ticking SVG Checkbox',
+    url: 'https://www.youtube.com/shorts/f9dwY5G9a6g'
+  },
+  'ania-kubow-modern-sliders': {
+    label: 'Ania Kubów · Material 3 Split-Track Slider',
+    url: 'https://www.youtube.com/shorts/rtaqbWsttLI'
+  },
+  'ania-kubow-tv-intro': {
+    label: 'Ania Kubów · TV Show Intro Reveal',
+    url: 'https://www.youtube.com/shorts/0fafjfUmgIY'
+  },
+  'ania-kubow-gliding-pill-nav': {
+    label: 'Ania Kubów · Gliding Pill Nav (Anchor Positioning)',
+    url: 'https://www.youtube.com/shorts/n3hKcTz9Hb4'
+  },
+  'ania-kubow-metaball-goo': {
+    label: 'Ania Kubów · Liquid Metaballs (blur + contrast)',
+    url: 'https://www.youtube.com/shorts/ti5cE4-BcTc'
+  },
+  'talha-fx-animations-lib': {
+    label: 'Coding with Talha Sajjad · 7 CSS Animations',
+    url: 'https://www.youtube.com/shorts/UYZW5Upwrt0'
+  },
+  'coding-coney-box-reflect': {
+    label: 'Coding Coney · CSS Image Reflection',
+    url: 'https://www.youtube.com/shorts/eNqjoy4aKo0'
+  },
+  'buglaugh-glass-card': {
+    label: 'BugLaugh Code · Glassmorphism Card in 5 Lines',
+    url: 'https://www.youtube.com/shorts/zDVS0EpA3AI'
+  },
+  'nt-coding-liquid-glass': {
+    label: 'NT Coding · Liquid Glass with CSS & SVG Filter',
+    url: 'https://www.youtube.com/watch?v=fnPXuKTr_2w'
+  },
+  'developedbyed-oneliners': {
+    label: 'developedbyed · Top 10 CSS One Liners',
+    url: 'https://www.youtube.com/watch?v=Xc6G3oV24yE'
+  },
+  'cssnippets-8-pro-tips': {
+    label: 'CSSnippets · 8 CSS PRO Tips & Tricks',
+    url: 'https://www.youtube.com/watch?v=gDCDhJTx0iI'
+  },
+  'josh-gradient-generator': {
+    label: 'Josh W. Comeau · Gradient Generator',
+    url: 'https://www.joshwcomeau.com/gradient-generator/'
   }
 };
 
@@ -162,5 +240,7 @@ export const HACKS = [
   ...UI_HACKS,
   ...SELECTOR_HACKS,
   ...NEXT_HACKS,
-  ...GIMMICK_HACKS
+  ...GIMMICK_HACKS,
+  ...NEUMORPHISM_HACKS,
+  ...GRADIENT_HACKS
 ];

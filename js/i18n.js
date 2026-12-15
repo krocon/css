@@ -1,6 +1,6 @@
 // German / English switch, same rules as krocon.de/angular-signals:
 // a stored choice wins, otherwise the browser language if it starts with "de", otherwise English.
-import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=4';
+import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=21';
 
 const STORAGE_KEY = 'css-hacks-lang';
 
@@ -124,7 +124,8 @@ const UI = {
   codeReset: ['Code zurückgesetzt', 'Code reset'],
   slideReset: ['Slide zurückgesetzt', 'Slide reset'],
   darkOn: ['Dark Mode aktiviert', 'Dark mode on'],
-  lightOn: ['Light Mode aktiviert', 'Light mode on']
+  lightOn: ['Light Mode aktiviert', 'Light mode on'],
+  sourceLabel: ['Quelle', 'Source']
 };
 
 let current = 'de';
@@ -179,7 +180,7 @@ function localizeCode(code, map) {
   if (!map) return code;
   let out = code;
   for (const [de, en] of Object.entries(map)) {
-    if (de.startsWith('/*')) {
+    if (de.startsWith('/*') || de.startsWith('<!--')) {
       out = out.split(de).join(en);
       continue;
     }

@@ -1937,9 +1937,42 @@
     color: var(--text-secondary);
   }
 
+  .hack-footer-copy {
+    display: grid;
+    gap: 0.35rem;
+    flex: 1 1 28rem;
+  }
+
   .hack-tip strong {
     color: var(--text-primary);
     font-weight: 600;
+  }
+
+  .hack-source {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .hack-source strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .hack-source a {
+    color: var(--violet);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-all;
+  }
+
+  .hack-source a:hover {
+    color: var(--text-primary);
+  }
+
+  .hack-source a:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+    border-radius: 3px;
   }
 
   .hack-tags {

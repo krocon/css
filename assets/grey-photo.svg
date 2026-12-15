@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="400" viewBox="0 0 320 400">
+  <defs>
+    <!-- Neutral greyscale studio cyclorama backdrop -->
+    <radialGradient id="studioBg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#f1f2f5"/>
+      <stop offset="65%" stop-color="#dfe2e8"/>
+      <stop offset="100%" stop-color="#c6cad3"/>
+    </radialGradient>
+
+    <!-- Soft floor shadow -->
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22252d" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#22252d" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#22252d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Brushed steel telescoping arms (unmasked hardware) -->
+    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c808a"/>
+      <stop offset="32%" stop-color="#eef0f4"/>
+      <stop offset="58%" stop-color="#a8acb6"/>
+      <stop offset="85%" stop-color="#dcdfe6"/>
+      <stop offset="100%" stop-color="#696d76"/>
+    </linearGradient>
+
+    <!-- Anodized headband cushion shading -->
+    <linearGradient id="bandShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e3e5eb"/>
+      <stop offset="28%" stop-color="#aeb2bc"/>
+      <stop offset="68%" stop-color="#7b7f8a"/>
+      <stop offset="100%" stop-color="#4e525c"/>
+    </linearGradient>
+
+    <!-- Left anodized aluminum ear-cup shell (rich 3D specular band) -->
+    <linearGradient id="shellL" x1="0%" y1="15%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#6d717c"/>
+      <stop offset="24%" stop-color="#dcdfe7"/>
+      <stop offset="46%" stop-color="#b4b8c2"/>
+      <stop offset="76%" stop-color="#6e727d"/>
+      <stop offset="100%" stop-color="#4a4e58"/>
+    </linearGradient>
+
+    <!-- Right anodized aluminum ear-cup shell -->
+    <linearGradient id="shellR" x1="100%" y1="15%" x2="0%" y2="85%">
+      <stop offset="0%" stop-color="#626670"/>
+      <stop offset="26%" stop-color="#cfd3dc"/>
+      <stop offset="48%" stop-color="#e4e7ee"/>
+      <stop offset="75%" stop-color="#7b7f8a"/>
+      <stop offset="100%" stop-color="#4c505a"/>
+    </linearGradient>
+
+    <!-- Plush memory-foam ear cushions -->
+    <linearGradient id="cushionL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#525660"/>
+      <stop offset="38%" stop-color="#9b9fa9"/>
+      <stop offset="72%" stop-color="#c2c5ce"/>
+      <stop offset="100%" stop-color="#636772"/>
+    </linearGradient>
+    <linearGradient id="cushionR" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#525660"/>
+      <stop offset="38%" stop-color="#9b9fa9"/>
+      <stop offset="72%" stop-color="#c2c5ce"/>
+      <stop offset="100%" stop-color="#636772"/>
+    </linearGradient>
+
+    <!-- Inner ear-cup acoustic recess -->
+    <linearGradient id="innerMesh" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c2f37"/>
+      <stop offset="50%" stop-color="#434752"/>
+      <stop offset="100%" stop-color="#23262d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Studio backdrop & cast shadow -->
+  <rect width="320" height="400" fill="url(#studioBg)"/>
+  <ellipse cx="160" cy="348" rx="96" ry="16" fill="url(#floorShadow)"/>
+
+  <!-- Inner steel headband frame (visible below canopy) -->
+  <path d="M 78 164 C 78 96, 114 68, 160 68 C 206 68, 242 96, 242 164" fill="none" stroke="url(#steel)" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Telescoping stainless steel arms & hinge stems (NOT masked -> stay silver!) -->
+  <rect x="74" y="156" width="9" height="66" rx="4.5" fill="url(#steel)"/>
+  <rect x="237" y="156" width="9" height="66" rx="4.5" fill="url(#steel)"/>
+  <!-- Metallic hinge caps -->
+  <rect x="71" y="152" width="15" height="14" rx="5" fill="url(#steel)"/>
+  <rect x="234" y="152" width="15" height="14" rx="5" fill="url(#steel)"/>
+  <!-- Yoke pivot attachments -->
+  <rect x="73" y="210" width="12" height="22" rx="4" fill="url(#steel)"/>
+  <rect x="235" y="210" width="12" height="22" rx="4" fill="url(#steel)"/>
+  <!-- Digital crown & acoustic button (stay chrome!) -->
+  <rect x="255" y="214" width="10" height="16" rx="4" fill="url(#steel)"/>
+  <rect x="57" y="220" width="7" height="12" rx="3" fill="url(#steel)"/>
+
+  <!-- RECOLORABLE: Sculpted headband cushion arch -->
+  <path d="M 67 154 C 68 78, 110 46, 160 46 C 210 46, 252 78, 253 154 C 244 156, 236 154, 233 149 C 228 96, 198 71, 160 71 C 122 71, 92 96, 87 149 C 84 154, 76 156, 67 154 Z" fill="url(#bandShade)"/>
+  <!-- Subtle specular rim along headband crown -->
+  <path d="M 88 112 C 102 74, 130 55, 160 55 C 190 55, 218 74, 232 112" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Dark acoustic inner driver cavity (unmasked) -->
+  <ellipse cx="128" cy="260" rx="10" ry="48" fill="url(#innerMesh)"/>
+  <ellipse cx="192" cy="260" rx="10" ry="48" fill="url(#innerMesh)"/>
+
+  <!-- RECOLORABLE: Left & Right plush memory-foam cushions -->
+  <rect x="97" y="196" width="33" height="128" rx="16.5" fill="url(#cushionL)"/>
+  <rect x="190" y="196" width="33" height="128" rx="16.5" fill="url(#cushionR)"/>
+  <!-- Subtle fabric seam creases -->
+  <path d="M 103 216 Q 113 260 103 304" fill="none" stroke="#30333b" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M 217 216 Q 207 260 217 304" fill="none" stroke="#30333b" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- RECOLORABLE: Left & Right sculpted anodized ear-cup shells -->
+  <path d="M 99 200 C 76 202, 62 222, 62 260 C 62 298, 76 318, 99 320 C 106 320, 109 312, 109 302 L 109 218 C 109 208, 106 200, 99 200 Z" fill="url(#shellL)"/>
+  <path d="M 221 200 C 244 202, 258 222, 258 260 C 258 298, 244 318, 221 320 C 214 320, 211 312, 211 302 L 211 218 C 211 208, 214 200, 221 200 Z" fill="url(#shellR)"/>
+
+  <!-- Crisp metallic specular highlights on outer shells -->
+  <path d="M 79 216 C 72 232, 72 288, 79 304" fill="none" stroke="#ffffff" stroke-opacity="0.46" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 241 216 C 248 232, 248 288, 241 304" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Subtle dark acoustic vent slots (unmasked chrome/dark detail) -->
+  <rect x="66" y="252" width="4" height="16" rx="2" fill="#3a3e47"/>
+  <rect x="250" y="252" width="4" height="16" rx="2" fill="#3a3e47"/>
+</svg>

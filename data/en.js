@@ -31,6 +31,10 @@ export const CATEGORIES_EN = {
   next: {
     label: 'Modern & Experimental',
     description: 'The newest CSS features from the CSS2 video: corner-shape, shape(), random() & more.'
+  },
+  gimmicks: {
+    label: 'Gimmicks',
+    description: 'Playful CSS effects, showstoppers & visual tricks with zero JavaScript.'
   }
 };
 
@@ -628,6 +632,219 @@ export const HACKS_EN = {
       'Notiz B': 'Note B',
       'Notiz C': 'Note C',
       '/* Fallback + natives CSS random() für organische Drehung */': '/* Fallback + native CSS random() for organic rotation */'
+    }
+  },
+  'holographic-effect': {
+    title: 'Holographic Effect',
+    summary: 'Creates a shimmering holographic ticket in pure CSS: a 3D tilt, a diagonal rainbow gradient and mix-blend-mode: color-dodge move in sync — 0 lines of JavaScript.',
+    tip: 'Tip: isolation: isolate keeps color-dodge cleanly contained inside the ticket. Try other angles (e.g. 135deg) or blend modes like overlay & plus-lighter!',
+    text: {
+      '/* Lichtreflex beim Kippen */': '/* Specular glare while tilting */',
+      '/* Holografische Regenbogen-Folie */': '/* Holographic rainbow foil */',
+      'Reines CSS-Foil · 0% JavaScript': 'Pure CSS foil · 0% JavaScript',
+      'REIHE A · PLATZ 07': 'ROW A · SEAT 07',
+      'Animation pausieren': 'Pause animation'
+    }
+  },
+  'scroll-text-zoom-mask': {
+    title: 'Scroll Zoom Through Text',
+    summary: 'Fly right through the letter “I” into the scene behind as you scroll: white text on a black wall turns into a cutout via mix-blend-mode: multiply and scales up seamlessly with animation-timeline: scroll().',
+    tip: 'Tip: Scroll down inside the preview on the left! Works 1:1 with a <video src="film.mp4" autoplay muted loop playsinline> instead of .scene — the key is having a letter (like the “I” in AIR) right at the center.',
+    text: {
+      '/* Schwarze Wand, weißes Wort — multiply macht Weiß zu Löchern */': '/* Black wall, white word — multiply turns white into holes */',
+      '/* Scroll-Strecke */': '/* Scroll distance */',
+      '/* Wächst aus der Mitte — genau durch das I */': '/* Grows from the center — right through the I */',
+      '/* Atmosphärische Wolken-Szene (ersetzbar durch <video>) */': '/* Atmospheric sky scene (swap with <video>) */',
+      '<!-- Funktioniert 1:1 auch mit <video src="film.mp4" autoplay muted loop playsinline> -->': '<!-- Works 1:1 with <video src="film.mp4" autoplay muted loop playsinline> too -->',
+      '↓ Scrollen': '↓ Scroll'
+    }
+  },
+  'confetti-like-random': {
+    title: 'Confetti Like Button (CSS random())',
+    summary: 'The trick combines three pure-CSS building blocks: :has(:checked) fires the burst on click with zero JavaScript, and random() gives every <i> particle its own random destination and spin. Because @keyframes pop only declares from, the browser automatically animates each particle from the center toward its own target values while fading to opacity: 0.',
+    tip: 'Tip: Click “Like” repeatedly (check/uncheck) to replay the burst! The :nth-of-type() coordinates at the bottom only act as a fallback — in browsers supporting CSS random(), the random() declarations override them automatically.',
+    text: {
+      '/* 12 Konfetti-Partikel starten unsichtbar im Zentrum */': '/* 12 confetti particles start hidden at the center */',
+      '/* Fallback für Browser ohne CSS random() */': '/* Fallback for browsers without CSS random() */',
+      '/* Natives CSS random(): individuelle Werte pro <i> */': '/* Native CSS random(): individual values per <i> */',
+      '/* Ohne to-Keyframe animiert CSS zum jeweiligen Zielwert jedes <i> */': '/* Without a to keyframe, CSS animates to each <i>’s own target values */',
+      '/* Fallback-Ziele + Konfetti-Farben */': '/* Fallback targets + confetti colors */',
+      'Klicke auf „Like“ für den CSS-Konfetti-Burst': 'Click “Like” for the CSS confetti burst'
+    }
+  },
+  'scroll-product-spin': {
+    title: '360° Product Spin on Scroll',
+    summary: 'A single sprite sheet holding 36 side-by-side product angles is enough for a smooth 360° scroll-driven spin — no 3D engine or JavaScript required. animation-timeline: scroll() ties progress directly to the scroll position, while steps(35) snaps crisply from frame to frame instead of sliding the image across.',
+    tip: 'Tip: Scroll down inside the preview on the left! Why steps(35) for 36 frames? Frame 1 sits at 0% and frame 36 sits at 100% — with exactly 35 discrete jumps between them.',
+    text: {
+      '/* Scroll-Strecke für 360° */': '/* Scroll distance for 360° */',
+      '/* 36 Frames nebeneinander: 0% = Frame 1, 100% = Frame 36 */': '/* 36 frames side by side: 0% = frame 1, 100% = frame 36 */',
+      '360°-Produktansicht einer Kamera': '360° product view of a camera',
+      '↓ Scrollen zum Drehen': '↓ Scroll to spin'
+    }
+  },
+  'scroll-text-highlight': {
+    title: 'Scroll Text Highlight',
+    summary: 'An inline <span> spreads its background as one continuous strip across every wrapped line of text — combining color: transparent and background-clip: text turns that into a line-by-line glow fill. view-timeline binds background-size (0% → 100%) straight to the element’s scroll progress through the viewport with zero JavaScript.',
+    tip: 'Tip: Scroll slowly down inside the preview on the left! The trick only works on an inline element (<span>) because its background continues line by line — a block element would just sweep a single rectangle from left to right.',
+    text: {
+      '/* Inline-<span> lässt den Verlauf zeilenweise über den Text wandern */': '/* Inline <span> lets the gradient sweep line by line across wrapped text */',
+      '↓ Scrolle nach unten': '↓ Scroll down'
+    }
+  },
+  'border-area-spin-button': {
+    title: 'Animated Gradient Border (border-area)',
+    summary: '@property --angle registers the custom property as an animatable <angle>, letting the conic-gradient spin smoothly through 360deg. The key is background-clip: border-area: it clips the gradient strictly to the transparent border so the button’s interior stays genuinely transparent without a second cover-up background.',
+    tip: 'Tip: Watch the dot grid behind the button — in browsers supporting background-clip: border-area it shines straight through the inside! Older browsers automatically get the padding-box fallback.',
+    text: {
+      '/* Fallback für Browser ohne background-clip: border-area */': '/* Fallback for browsers without background-clip: border-area */',
+      '/* Punktraster macht das echte transparente Innere sichtbar */': '/* Dot grid makes the genuinely transparent interior visible */',
+      'Jetzt starten': 'Get started',
+      'Animation pausieren': 'Pause animation'
+    }
+  },
+  'product-color-recolor': {
+    title: 'Product Colors Without Extra Photos',
+    summary: 'Instead of shooting and loading a separate photo per color variant, one greyscale photo plus one mask is enough: ::after overlays a flat --tint sheet with mix-blend-mode: color, preserving the photo’s lighting, shadows and highlights while swapping only the hue. mask restricts the tint strictly to the product body and :has(:checked) switches variants with zero JavaScript.',
+    tip: 'Tip: Watch the stainless-steel arms and hinges while switching — because body-mask.svg leaves them out, they stay silver while the cushions and shells pick up the new anodized hue with all highlights intact!',
+    text: {
+      '/* Flache Farbfläche: Helligkeit vom Foto, Farbton von --tint */': '/* Flat color sheet: photo’s light, --tint’s hue */',
+      '/* Nur den Produktkörper einfärben, Metall & Hintergrund aussparen */': '/* Only tint the product body, keeping metal & backdrop untouched */',
+      'Studio-Kopfhörer in wählbarer Farbe': 'Studio headphones in selectable color',
+      'Farbe wählen': 'Choose color',
+      'Silber': 'Silver',
+      'Rosé': 'Rose',
+      'Blau': 'Blue',
+      'Salbei': 'Sage'
+    }
+  },
+  'focus-carousel-view-inline': {
+    title: 'Focus Carousel with view(inline)',
+    summary: 'scroll-snap-align: center snaps each card neatly to the middle while animation-timeline: view(inline) tracks its progress along the horizontal scroll axis. That way, whichever card sits at the 50% midpoint automatically scales to full size and opacity while neighboring cards recede at the edges — 0 lines of JavaScript.',
+    tip: 'Tip: Scroll or swipe horizontally inside the preview (or Tab to the carousel and use ← / →)! The padding-inline ensures even the first and last cards snap dead-center at 50%.',
+    text: {
+      '/* Nur bei aktivierter Bewegung & vollem Scroll-Timeline-Support animieren */': '/* Animate only when motion is allowed and full scroll-timeline support exists */',
+      '/* 50% = Karte liegt exakt in der Mitte des Scrollers */': '/* 50% = card sits dead-center inside the scroller */',
+      'Fokus-Karussell': 'Focus carousel',
+      '← Horizontal scrollen →': '← Scroll horizontally →'
+    }
+  },
+  'floating-label-material': {
+    title: 'Material Floating Label Without JS',
+    summary: ':focus-within lifts the <label> on focus, and :has(input:not(:placeholder-shown)) paired with an invisible placeholder=" " keeps it floated once text is entered — allowing <label> to stay in proper semantic DOM order before <input>. Meanwhile ::after expands the Material focus underline from the center (scale: 0 1 → scale: 1) with zero JavaScript.',
+    tip: 'Tip: Click into the top “Name” field or navigate with Tab! The single space inside placeholder=" " is the trick — it lets :not(:placeholder-shown) detect when the user has typed something.',
+    text: {
+      '/* Hochfahren bei Fokus ODER sobald Text im Input steht */': '/* Float up on focus OR whenever the input holds text */',
+      '/* Material-Fokuslinie fährt aus der Mitte nach außen auf */': '/* Material focus underline expands outward from the center */',
+      'E-Mail-Adresse': 'Email address'
+    }
+  },
+  'collapsing-appbar-scroll': {
+    title: 'Collapsing App Bar on Scroll',
+    summary: 'scroll-timeline-name: --page turns the scroll container itself into a named timeline for the sticky .appbar so it smoothly shrinks from large to compact as you scroll. The key is animation-range: 0 100px: height, font size and surface tint transition strictly across the first 100px of scroll and stay locked in the compact bar afterward via both — zero JavaScript scroll listeners.',
+    tip: 'Tip: Scroll down inside the app preview on the left! Across the first 100px the header collapses from 152px to 64px and picks up its surface tint — then remains pinned as a compact bar.',
+    text: {
+      '/* Schrumpft exakt innerhalb der ersten 100px Scrollweg */': '/* Collapses strictly across the first 100px of scroll */',
+      'Posteingang-Vorschau': 'Inbox preview',
+      'Posteingang': 'Inbox',
+      'Neue Entwürfe für Q3 sind bereit.': 'Fresh drafts for Q3 are ready.',
+      'Scroll-Timelines landen ohne JS-Overhead.': 'Scroll timelines ship with zero JS overhead.',
+      'Morgen um 09:30 Uhr im Studio-Raum.': 'Tomorrow at 09:30 in the studio room.',
+      'CSS-Notizen': 'CSS notes',
+      'animation-range: 0 100px begrenzt den Übergang.': 'animation-range: 0 100px bounds the transition.',
+      'Barrierefreiheit': 'Accessibility',
+      'Kontrast &amp; Fokus-Reihenfolge sind geprüft.': 'Contrast &amp; focus order verified.',
+      '0 Scroll-Listener, 60fps nativ im Browser.': '0 scroll listeners, native 60fps in the browser.',
+      'Archiv': 'Archive',
+      'Alle abgeschlossenen Sprints im Überblick.': 'All completed sprints at a glance.'
+    }
+  },
+  'variable-icon-fill-morph': {
+    title: 'Icon Morph via Variable Font (FILL)',
+    summary: "Variable icon fonts such as Material Symbols expose continuous FILL and wght axes that CSS interpolates directly via transition: font-variation-settings. Toggling [aria-pressed=\"true\"] morphs a single icon seamlessly from outline ('FILL' 0) to filled ('FILL' 1) — without swapping a second SVG.",
+    tip: 'Tip: Click the four icons on the left! The Google Fonts URL must request the continuous range FILL@0..1 (not discrete 0;1) so the browser can smoothly interpolate intermediate states.',
+    text: {
+      'Gefällt mir': 'Like',
+      'Merken': 'Bookmark',
+      'Favorit': 'Star',
+      'Benachrichtigungen': 'Notifications',
+      'Klicke auf die Icons für den FILL-Morph': 'Click the icons for the FILL morph'
+    }
+  },
+  'wavy-progress-bar-mask': {
+    title: 'Wavy Progress Bar (SVG Mask)',
+    summary: 'A tiny tiled SVG sine wave (one period = 20px) masks a plain colored bar via mask: ... repeat-x. Because @keyframes travel shifts mask-position by exactly one period (20px), the wave flows endlessly and seamlessly across the progress bar — zero Canvas or JavaScript.',
+    tip: 'Tip: Edit --v: 60% in the CSS editor (e.g. 30% or 85%) — the wave scales seamlessly because it repeats as a tile while .rest fills the remaining track via flex: 1!',
+    text: {
+      '/* Eine Sinus-Periode (20px breit) als wiederholte Alpha-Maske */': '/* One sine period (20px wide) as a repeating alpha mask */',
+      '/* Verschiebung um exakt eine Periode (20px) = nahtlose Endlosschleife */': '/* Shifting by exactly one period (20px) = seamless infinite loop */',
+      '/* Endpunkt-Punkt rechts außen */': '/* Endpoint dot on the far right */',
+      'Wiedergabefortschritt': 'Playback progress',
+      'Welle pausieren': 'Pause wave'
+    }
+  },
+  'tactile-material-switch': {
+    title: 'Tactile Material 3 Switch (:has + :active)',
+    summary: 'What separates a tactile switch from a flat slider is dynamic thumb sizing: :has(:checked) grows the thumb from 16px (off) to 24px (on), and holding :active expands it to 28px. Because the left offsets (8px, 2px, 24px, 22px) stay anchored to each semicircle’s center, the thumb blooms symmetrically right under your finger — zero JavaScript.',
+    tip: 'Tip: Press and hold a switch briefly to see the 28px press state (:active)! The spring curve cubic-bezier(0.3, 1.35, 0.5, 1) gives toggling that signature Material 3 bounce.',
+    text: {
+      '/* Aus-Zustand: kleiner 16px-Knopf in der linken Mitte (x = 16px) */': '/* Off state: compact 16px thumb centered on the left (x = 16px) */',
+      '/* An-Zustand: 24px-Knopf in der rechten Mitte (x = 36px) */': '/* On state: 24px thumb centered on the right (x = 36px) */',
+      '/* Gedrückt (:active): Knopf bläht sich symmetrisch auf 28px auf */': '/* Pressed (:active): thumb blooms symmetrically to 28px */',
+      'WLAN': 'Wi-Fi',
+      'Nicht stören': 'Do Not Disturb',
+      'Klicke &amp; halte kurz gedrückt für den 28px-Press-Effekt': 'Click &amp; hold briefly for the 28px press effect'
+    }
+  },
+  'spring-phone-screen-press': {
+    title: 'Spring-Press Phone Screen (cubic-bezier)',
+    summary: 'The secret behind this iOS-style depth effect is animating scale: 0.94 and border-radius: 40px in lockstep inside a black .phone frame (48px), keeping the inner corners optically concentric as you press. The spring curve cubic-bezier(0.34, 1.56, 0.64, 1) intentionally overshoots past 1.0 so the screen rebounds organically on release — zero JavaScript.',
+    tip: 'Tip: Press and hold directly on the phone — or toggle the checkbox below to inspect the pressed state (scale: 0.94 + concentric 40px radius) at your leisure! For multi-bounce springs, you can also use CSS linear().',
+    text: {
+      '/* Überschwingende Federkurve (y = 1.56 > 1) */': '/* Overshooting spring curve (y = 1.56 > 1) */',
+      '/* Zieht den Screen nach innen & passt den Eckenradius konzentrisch an */': '/* Pulls the screen inward & tightens corners concentrically */',
+      'Smartphone-Screen drücken und halten': 'Press and hold phone screen',
+      'Dienstag, 15. Dez.': 'Tuesday, Dec 15',
+      'Drücken &amp; halten': 'Press &amp; hold',
+      'Gedrückt halten': 'Hold pressed'
+    }
+  },
+  'fab-menu-starting-style': {
+    title: 'FAB Speed-Dial with @starting-style',
+    summary: 'Historically, CSS transitions could not animate elements coming out of display: none because the browser had no previous style to transition from. @starting-style provides those initial pre-render values (opacity: 0; translate: 0 16px; scale: 0.8), while transition-behavior: allow-discrete enables smooth exit transitions back to display: none.',
+    tip: 'Tip: Click the rounded + button at the bottom (or press Esc) to test both entry and exit directly from display: none! Staggered transition-delay values fan the items upward from bottom to top.',
+    text: {
+      '/* Separat nach transition, damit display: none sanft ausblendet */': '/* Separate after transition so display: none exits smoothly */',
+      '/* Gestaffeltes Aufpoppen von unten nach oben */': '/* Staggered pop-up from bottom to top */',
+      '/* Startwerte beim ersten Render aus display: none */': '/* Initial values on first paint from display: none */',
+      'Neue Notiz': 'New note',
+      'Foto hochladen': 'Upload photo',
+      'Termin planen': 'Schedule event',
+      'Schnellaktionen umschalten': 'Toggle quick actions'
+    }
+  },
+  'ambient-cover-glow': {
+    title: 'Ambient Cover Glow (background: inherit)',
+    summary: 'background: inherit automatically mirrors the exact same cover artwork onto the ::before pseudo-element behind it (z-index: -1) — with zero JavaScript color extraction or duplicate URLs. Adding filter: blur(40px) saturate(1.8) and scale: 1.1 turns that copy into a multi-color ambient glow that adapts instantly to any artwork.',
+    tip: 'Tip: Switch between the three covers below! Important: place isolation: isolate on the parent container (.stage), not on .cover itself — otherwise z-index: -1 paints above instead of behind the cover.',
+    text: {
+      '/* Kopiert das Bild automatisch und weicht es als Farb-Glow auf */': '/* Copies the image automatically and softens it into a color glow */',
+      '/* Zwei weitere Cover: ::before erbt automatisch jede neue Farbe */': '/* Two more covers: ::before inherits every new palette automatically */',
+      '/* isolation auf dem Parent hält z-index: -1 sauber über dem Hintergrund */': '/* isolation on the parent keeps z-index: -1 safely above the backdrop */',
+      'Album-Cover mit farblich passendem Ambient-Glow': 'Album cover with color-matched ambient glow',
+      'Cover wählen': 'Choose cover'
+    }
+  },
+  'card-sheen-hover-sweep': {
+    title: 'Hover Light-Sheen Sweep (::after)',
+    summary: '::after parks a diagonal translucent light band (linear-gradient(115deg, #0000 38%, #fff5 50%, #0000 62%)) just off the left edge (translate: -100% 0), clipped invisibly by overflow: hidden. On hover, translate: 100% 0 sweeps the sheen smoothly across the card on the compositor — no extra markup or JavaScript.',
+    tip: 'Tip: Hover over either card (or Tab to focus it)! Four-digit hex colors #0000 (0% alpha) and #fff5 (~33% white) keep the gradient ultra-compact.',
+    text: {
+      '/* Schräger Lichtstreifen wartet links außerhalb (-100% 0) */': '/* Diagonal light strip waits off the left edge (-100% 0) */',
+      '/* Gleitet bei Hover oder Tastatur-Fokus quer über die Karte */': '/* Sweeps across the card on hover or keyboard focus */',
+      'Gebürstetes Finish': 'Brushed finish',
+      'Diagonaler Glanz-Sweep': 'Diagonal sheen sweep',
+      'Über eine Karte fahren (oder per Tab fokussieren)': 'Hover a card (or Tab to focus it)'
     }
   }
 };

@@ -1,6 +1,6 @@
-import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=5';
-import { highlightCode } from './syntax.js';
-import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=4';
+import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=28';
+import { highlightCode } from './syntax.js?v=4';
+import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=21';
 
 // ==========================================================================
 // LANGUAGE (German / English) — content is re-derived from the German source
@@ -142,9 +142,34 @@ function getHackCode(hack) {
   return state.edits.get(hack.id) || { css: hack.css, html: hack.html };
 }
 
+const svgAssetCache = new Map();
+const SVG_ASSET_RE = /url\(\s*(['"]?)(?:\.\/)?assets\/([^'")\s]+\.svg)\1\s*\)/gi;
+
+function ensureSvgAssetsLoaded(css) {
+  const files = [...new Set([...css.matchAll(SVG_ASSET_RE)].map((m) => m[2]))];
+  const missing = files.filter((f) => !svgAssetCache.has(f));
+  if (missing.length === 0) return null;
+  return Promise.all(
+    missing.map(async (file) => {
+      try {
+        const res = await fetch(new URL(`./assets/${file}`, location.href));
+        if (!res.ok) return;
+        const text = await res.text();
+        svgAssetCache.set(file, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text)}`);
+      } catch {}
+    })
+  );
+}
+
 function buildPreviewSrcdoc(css, html) {
   const theme = getEffectiveTheme();
-  const safeCss = css.replace(/<\/style/gi, '<\\/style');
+  const assetsBase = new URL('./assets/', location.href).href;
+  const safeCss = css
+    .replace(/<\/style/gi, '<\\/style')
+    .replace(/url\(\s*(['"]?)(?:\.\/)?assets\/([^'")\s]+)\1\s*\)/gi, (_, _q, file) => {
+      const resolved = svgAssetCache.get(file) || `${assetsBase}${file}`;
+      return `url("${resolved}")`;
+    });
   return `<!DOCTYPE html>
 <html lang="${getLang()}" style="color-scheme: ${theme};">
 <head>
@@ -196,6 +221,15 @@ ${html}
 
 function hydrateIframe(iframe, hack) {
   const { css, html } = getHackCode(hack);
+  const pending = ensureSvgAssetsLoaded(css);
+  if (pending) {
+    iframe.dataset.hydrated = 'true';
+    pending.then(() => {
+      const latest = getHackCode(hack);
+      iframe.srcdoc = buildPreviewSrcdoc(latest.css, latest.html);
+    });
+    return;
+  }
   iframe.srcdoc = buildPreviewSrcdoc(css, html);
   iframe.dataset.hydrated = 'true';
 }
@@ -811,8 +845,14 @@ function applyFiltersAndRender() {
 
       const footer = document.createElement('footer');
       footer.className = 'hack-footer';
+      const sourceHtml = hack.sourceLink
+        ? `<div class="hack-source">${escapeHtml(t('sourceLabel'))}: <strong>${escapeHtml(hack.sourceLink.label)}</strong> — <a href="${escapeHtml(hack.sourceLink.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(hack.sourceLink.url)} <span aria-hidden="true">↗</span></a></div>`
+        : '';
       footer.innerHTML = `
-        <div class="hack-tip">${escapeHtml(hack.tip)}</div>
+        <div class="hack-footer-copy">
+          <div class="hack-tip">${escapeHtml(hack.tip)}</div>
+          ${sourceHtml}
+        </div>
         <div class="hack-tags">
           ${(hack.tags || [])
             .slice(0, 5)

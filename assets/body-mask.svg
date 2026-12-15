@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="400" viewBox="0 0 320 400">
+  <!-- Alpha mask covering ONLY the recolorable headband cushion, ear cushions, and anodized shells -->
+  <!-- Steel arms, hinge caps, digital crown, inner acoustic cavities, and studio backdrop stay untouched -->
+  <path d="M 67 154 C 68 78, 110 46, 160 46 C 210 46, 252 78, 253 154 C 244 156, 236 154, 233 149 C 228 96, 198 71, 160 71 C 122 71, 92 96, 87 149 C 84 154, 76 156, 67 154 Z" fill="#000"/>
+  <rect x="97" y="196" width="33" height="128" rx="16.5" fill="#000"/>
+  <rect x="190" y="196" width="33" height="128" rx="16.5" fill="#000"/>
+  <path d="M 99 200 C 76 202, 62 222, 62 260 C 62 298, 76 318, 99 320 C 106 320, 109 312, 109 302 L 109 218 C 109 208, 106 200, 99 200 Z" fill="#000"/>
+  <path d="M 221 200 C 244 202, 258 222, 258 260 C 258 298, 244 318, 221 320 C 214 320, 211 312, 211 302 L 211 218 C 211 208, 214 200, 221 200 Z" fill="#000"/>
+</svg>

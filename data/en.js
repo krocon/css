@@ -18,11 +18,11 @@ export const CATEGORIES_EN = {
   },
   typography: {
     label: 'Typography & Text',
-    description: 'Ellipsis recipes, fluid type, text-wrap: balance, margin-trim & custom markers.'
+    description: 'Ellipsis recipes, fluid type, text-fit, text-wrap: balance, margin-trim & custom markers.'
   },
   ui: {
     label: 'UI without JavaScript',
-    description: 'Accordions, popovers, dialogs, auto-grow textareas & smart form validation.'
+    description: 'Accordions, popovers, dialogs, focusgroup toolbars, auto-grow textareas & smart validation.'
   },
   selectors: {
     label: 'Selectors & Architecture',
@@ -599,6 +599,19 @@ export const HACKS_EN = {
       'Farbverlauf wählen': 'Choose gradient'
     }
   },
+  'text-fit-grow': {
+    title: 'text-fit: grow — Full-Width Poster Headlines',
+    summary: 'Scales every line of a heading during layout to span its container width — with zero JavaScript, no media queries, and no manual clamp() guesswork. With per-line-all, even forced line blocks grow independently edge-to-edge.',
+    tip: 'Tip: Drag the width slider above! For multi-line poster lockups, always use per-line-all with a percentage cap guardrail plus text-box: trim-both cap alphabetic for even gaps.',
+    text: {
+      '/* Feste Container-Breite nötig — text-fit ändert nie intrinsic sizes */': '/* Definite container width required — text-fit never changes intrinsic sizes */',
+      '/* Jede Zeile wächst nativ exakt auf volle Container-Breite (max. 700% Guardrail) */': '/* Each line grows natively to fill the container width (max 700% guardrail) */',
+      '/* Feature-Detect-Fallback für Browser ohne text-fit (Firefox / Safari) */': '/* Feature-detected fallback for browsers without text-fit (Firefox / Safari) */',
+      'Container-Breite': 'Container width',
+      'Nativ aktiv: text-fit: grow': 'Native active: text-fit: grow',
+      'Fallback aktiv (ResizeObserver für Browser ohne text-fit)': 'Fallback active (ResizeObserver for browsers without text-fit)'
+    }
+  },
   'exclusive-accordion': {
     title: 'Exclusive Accordion — 0 Lines of JS!',
     summary: 'Several <details> elements with the same name attribute close each other automatically — like radio buttons, fully native in the browser.',
@@ -684,6 +697,26 @@ export const HACKS_EN = {
       'Ziehbare CSS-Box': 'Resizable CSS box',
       'Unten rechts anfassen &amp; ziehen — komplett nativ mit': 'Drag the bottom-right corner — 100% native with',
       'Ziehen ↘': 'Drag ↘'
+    }
+  },
+  'html-focusgroup-toolbar': {
+    title: 'focusgroup — Arrow-Key Navigation with 1 HTML Attribute',
+    summary: 'Replaces hand-rolled roving-tabindex scripts for toolbars, tabs, and menus with a single HTML attribute: Tab enters the toolbar once, ←/→, Home, and End move across all buttons, and the next Tab moves cleanly out.',
+    tip: 'Tip: Click a button (or Tab into the toolbar) and test ← / →, Home, End, and Tab! The browser manages the single roving tab stop and remembers the last focused control automatically.',
+    text: {
+      '/* Ein einziger Tab-Stopp dank focusgroup="toolbar wrap" im HTML */': '/* Single tab stop via focusgroup="toolbar wrap" in HTML */',
+      '/* Zustand direkt über aria-pressed stylen — keine zweite Status-Klasse */': '/* Style toggle state directly from aria-pressed — no duplicate state class */',
+      '/* Live-Vorschau reagiert rein per :has() auf aria-pressed */': '/* Live preview reacts purely via :has() on aria-pressed */',
+      'Textformatierung': 'Text formatting',
+      'Schriftstil': 'Text style',
+      'Fett': 'Bold',
+      'Kursiv': 'Italic',
+      'Zitat': 'Quote',
+      'Per Tab in die Toolbar, mit ← / → wechseln, per Enter umschalten und mit Tab direkt weiter.': 'Tab into the toolbar once, move with ← / →, toggle with Enter, and Tab right out.',
+      'Nächster Tab-Stopp': 'Next tab stop',
+      'Nativ aktiv: focusgroup': 'Native active: focusgroup',
+      'Fallback aktiv (Roving Tabindex)': 'Fallback active (roving tabindex)',
+      'Formatierung zurückgesetzt': 'Formatting cleared'
     }
   },
   'has-parent-selector': {

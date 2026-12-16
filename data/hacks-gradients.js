@@ -189,13 +189,20 @@ export const GRADIENT_HACKS = [
     source: 'josh-gradient-generator',
     support: 'newly',
     supportLabel: 'Baseline Newly',
-    oneliner: 'color-mix(in oklab, var(--scrim) 47%, transparent) 44%',
+    oneliner: 'color-mix(in oklab, var(--scrim) 44%, transparent) 64%',
     summary:
       'Ein linearer Overlay-Verlauf von transparent nach Schwarz erzeugt am Startpunkt fast immer eine sichtbare harte Kante. Statt statischer rgba()-Werte steuert eine einzelne --scrim-Variable über gestaffelte color-mix(in oklab, …)-Stops eine weiche Ease-Kurve ohne Übergangsnaht.',
     tip: 'Tipp: Nutze für Alpha-Fades und Neutraltöne immer in oklab statt in oklch — oklab interpoliert kartesisch ohne Farbton-Drift zu Rot/Magenta. Probiere --scrim: #1d103a; aus!',
     tags: ['gradient', 'scrim', 'easing', 'color-mix', 'oklab', 'css variables', 'overlay'],
     css: `:root {
   --scrim: #0b1024;
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, #000, #fff)) {
+  :root {
+    --in-oklab: in oklab;
+  }
 }
 
 .cards {
@@ -209,7 +216,7 @@ export const GRADIENT_HACKS = [
 
 .poster {
   position: relative;
-  min-block-size: 210px;
+  min-block-size: 240px;
   border-radius: 16px;
   overflow: hidden;
   display: flex;
@@ -218,8 +225,8 @@ export const GRADIENT_HACKS = [
   padding: 1rem;
   color: #ffffff;
   background:
-    radial-gradient(circle at 75% 22%, #fde047 0%, #fb7185 38%, transparent 72%),
-    linear-gradient(155deg in oklch, #38bdf8, #818cf8 55%, #f472b6);
+    radial-gradient(circle at 76% 22%, #fef08a 0%, #fda4af 36%, transparent 68%),
+    linear-gradient(170deg var(--in-oklab), #bae6fd 0%, #f0f9ff 52%, #fde68a 100%);
 }
 
 .poster::after {
@@ -232,21 +239,24 @@ export const GRADIENT_HACKS = [
 /* Klassisch linear: sichtbare Kante in der Mitte */
 .poster.linear::after {
   background: linear-gradient(
-    to bottom,
-    transparent 22%,
-    color-mix(in oklab, var(--scrim) 92%, transparent) 100%
+    to bottom var(--in-oklab),
+    transparent 50%,
+    color-mix(in oklab, var(--scrim) 94%, transparent) 100%
   );
 }
 
 /* Eased Scrim via CSS-Variable + color-mix(in oklab) */
 .poster.eased::after {
   background: linear-gradient(
-    to bottom,
-    transparent 12%,
-    color-mix(in oklab, var(--scrim) 11%, transparent) 32%,
-    color-mix(in oklab, var(--scrim) 34%, transparent) 52%,
-    color-mix(in oklab, var(--scrim) 66%, transparent) 74%,
-    color-mix(in oklab, var(--scrim) 92%, transparent) 100%
+    to bottom var(--in-oklab),
+    transparent 16%,
+    color-mix(in oklab, var(--scrim) 3%, transparent) 28%,
+    color-mix(in oklab, var(--scrim) 11%, transparent) 40%,
+    color-mix(in oklab, var(--scrim) 25%, transparent) 52%,
+    color-mix(in oklab, var(--scrim) 44%, transparent) 64%,
+    color-mix(in oklab, var(--scrim) 64%, transparent) 76%,
+    color-mix(in oklab, var(--scrim) 82%, transparent) 88%,
+    color-mix(in oklab, var(--scrim) 94%, transparent) 100%
   );
 }
 

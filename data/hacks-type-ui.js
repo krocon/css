@@ -161,7 +161,7 @@ export const TYPOGRAPHY_HACKS = [
     category: 'typography',
     source: 'css2',
     support: 'experimental',
-    supportLabel: 'Safari / Chrome Beta',
+    supportLabel: 'Safari / Chrome 155+',
     oneliner: 'margin-trim: block;',
     summary: 'Aus dem CSS2-Video: Entfernt automatisch überschüssige Außenabstände (margin) beim ersten und letzten Kind — ohne :first-child/:last-child Overrides.',
     tip: 'Tipp: In modernen Layouts ist gap oft die Alternative; bei klassischem Block-Flow mit Absätzen ist margin-trim: block genial.',
@@ -590,6 +590,154 @@ export const TYPOGRAPHY_HACKS = [
     <label><input type="radio" name="gt" id="gt-gold"><span>Solar Gold</span></label>
   </div>
 </div>`
+  },
+  {
+    id: 'text-fit-grow',
+    title: 'text-fit: grow — Poster-Headlines auf volle Breite',
+    category: 'typography',
+    source: 'nt-coding-css-wrapped-2026',
+    sourceLink: {
+      label: 'NT Coding',
+      url: 'https://www.youtube.com/shorts/Ep0CWDVoCxU'
+    },
+    support: 'experimental',
+    supportLabel: 'Chrome / Edge 150+',
+    oneliner: 'text-fit: grow per-line-all 700%;',
+    summary: 'Skaliert jede Zeile einer Überschrift während des Layouts exakt auf die Breite ihres Containers — ganz ohne JavaScript, Media Queries oder manuelles clamp()-Raten. Mit per-line-all wächst selbst jede manuell getrennte Zeile unabhängig bis zum Rand.',
+    tip: 'Tipp: Ziehe den Breiten-Regler oben! Nutze bei mehrzeiligen Poster-Lockups immer per-line-all plus Prozent-Obergrenze (Guardrail) sowie text-box: trim-both cap alphabetic für gleichmäßige Zeilenabstände.',
+    tags: ['text-fit', 'grow', 'shrink', 'per-line-all', 'text-box', 'poster', 'typography', 'css-wrapped-2026', 'ohne js'],
+    css: `.fit-lab {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+}
+
+.controls {
+  inline-size: min(400px, 100%);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.controls-row output {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  color: var(--accent);
+}
+
+input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Feste Container-Breite nötig — text-fit ändert nie intrinsic sizes */
+.poster-box {
+  inline-size: min(var(--w, 340px), 100%);
+  padding: 1.05rem 1.1rem;
+  border-radius: 16px;
+  border: 2px dashed var(--accent);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+/* Jede Zeile wächst nativ exakt auf volle Container-Breite (max. 700% Guardrail) */
+.lockup {
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-fit: grow per-line-all 700%;
+}
+
+.lockup > span {
+  display: block;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+
+.lockup > .accent-line {
+  color: var(--accent);
+}
+
+/* Feature-Detect-Fallback für Browser ohne text-fit (Firefox / Safari) */
+@supports not (text-fit: grow) {
+  .lockup > span {
+    inline-size: fit-content;
+    font-size: min(var(--text-fit-scale, 1) * 1em, 700%);
+  }
+}
+
+.engine-pill {
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+}`,
+    html: `<div class="fit-lab" id="fit-lab">
+  <div class="controls">
+    <div class="controls-row">
+      <label for="fit-width">Container-Breite</label>
+      <output id="fit-out" for="fit-width">340px</output>
+    </div>
+    <input id="fit-width" type="range" min="220" max="410" value="340">
+  </div>
+
+  <div class="poster-box">
+    <h2 class="lockup">
+      <span>CSS WRAPPED 2026</span>
+      <span class="accent-line">FIT WIDTH</span>
+      <span>NO JS · ANY CONTAINER</span>
+    </h2>
+  </div>
+
+  <span class="engine-pill" id="fit-status"
+    data-native="Nativ aktiv: text-fit: grow"
+    data-fallback="Fallback aktiv (ResizeObserver für Browser ohne text-fit)"></span>
+</div>
+
+<script>
+  const lab = document.getElementById('fit-lab');
+  const slider = document.getElementById('fit-width');
+  const out = document.getElementById('fit-out');
+  const status = document.getElementById('fit-status');
+  const lockup = lab.querySelector('.lockup');
+  const nativeFit = CSS.supports('text-fit', 'grow per-line-all');
+
+  status.textContent = nativeFit ? status.dataset.native : status.dataset.fallback;
+
+  const updateWidth = () => {
+    lab.style.setProperty('--w', slider.value + 'px');
+    out.textContent = slider.value + 'px';
+  };
+  slider.addEventListener('input', updateWidth);
+  updateWidth();
+
+  if (!nativeFit) {
+    const fit = () => {
+      const lines = [...lockup.querySelectorAll(':scope > span')];
+      for (const line of lines) line.style.removeProperty('--text-fit-scale');
+      const scales = lines.map((line) => lockup.clientWidth / Math.max(1, line.offsetWidth));
+      lines.forEach((line, i) => line.style.setProperty('--text-fit-scale', scales[i]));
+    };
+    new ResizeObserver(fit).observe(lockup);
+    document.fonts?.ready.then(fit);
+  }
+</script>`
   }
 ];
 
@@ -1091,5 +1239,226 @@ input[type="range"], progress {
     <span class="corner-hint">Ziehen ↘</span>
   </div>
 </div>`
+  },
+  {
+    id: 'html-focusgroup-toolbar',
+    title: 'focusgroup — Pfeiltasten-Navigation mit 1 HTML-Attribut',
+    category: 'ui',
+    source: 'nt-coding-css-wrapped-2026',
+    sourceLink: {
+      label: 'NT Coding',
+      url: 'https://www.youtube.com/shorts/Ep0CWDVoCxU'
+    },
+    support: 'experimental',
+    supportLabel: 'Chrome / Edge 150+',
+    oneliner: '<div role="toolbar" focusgroup="toolbar wrap">…</div>',
+    summary: 'Ersetzt handgeschriebene Roving-Tabindex-Skripte für Toolbars, Tabs und Menüs durch ein einziges HTML-Attribut: Per Tab springst du einmal in die Toolbar, mit ←/→, Home und End navigierst du zwischen allen Buttons — und mit dem nächsten Tab direkt weiter.',
+    tip: 'Tipp: Klicke einen Button an (oder springe per Tab hinein) und teste ← / →, Home, End sowie Tab! Der Browser verwaltet Roving Tabindex und merkt sich automatisch den zuletzt fokussierten Button.',
+    tags: ['focusgroup', 'toolbar', 'roving tabindex', 'keyboard', 'accessibility', 'a11y', 'ohne js', 'css-wrapped-2026'],
+    css: `.fg-demo {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+/* Ein einziger Tab-Stopp dank focusgroup="toolbar wrap" im HTML */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.tool-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.toolbar [role="separator"] {
+  align-self: stretch;
+  inline-size: 0;
+  margin-inline: 0.2rem;
+  border-inline-start: 1px solid var(--border);
+}
+
+.tool-btn {
+  min-inline-size: 2.5rem;
+  min-block-size: 2.5rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font: 600 0.82rem / 1 inherit;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .tool-btn {
+    min-inline-size: 3rem;
+    min-block-size: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tool-btn {
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+}
+
+@media (hover: hover) {
+  .tool-btn:hover {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+}
+
+.tool-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Zustand direkt über aria-pressed stylen — keine zweite Status-Klasse */
+.tool-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: light-dark(#ffffff, #151417);
+}
+
+@media (forced-colors: active) {
+  .tool-btn {
+    border-color: ButtonText;
+  }
+  .tool-btn[aria-pressed="true"] {
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+.sample {
+  inline-size: 100%;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Live-Vorschau reagiert rein per :has() auf aria-pressed */
+.fg-demo:has(#fg-bold[aria-pressed="true"]) .sample { font-weight: 800; }
+.fg-demo:has(#fg-italic[aria-pressed="true"]) .sample { font-style: italic; }
+.fg-demo:has(#fg-code[aria-pressed="true"]) .sample {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+}
+.fg-demo:has(#fg-quote[aria-pressed="true"]) .sample {
+  border-inline-start: 4px solid var(--accent);
+  padding-inline-start: 0.9rem;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.next-stop {
+  padding: 0.32rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.75rem / 1 inherit;
+  cursor: pointer;
+}
+
+.next-stop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.status-msg {
+  margin: 0;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}`,
+    html: `<div class="fg-demo" id="fg-demo">
+  <div class="toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Textformatierung" aria-controls="fg-preview">
+    <div class="tool-group" role="group" aria-label="Schriftstil">
+      <button type="button" class="tool-btn" id="fg-bold" aria-pressed="true">Fett</button>
+      <button type="button" class="tool-btn" id="fg-italic" aria-pressed="false">Kursiv</button>
+      <button type="button" class="tool-btn" id="fg-code" aria-pressed="false">Code</button>
+      <button type="button" class="tool-btn" id="fg-quote" aria-pressed="false">Zitat</button>
+    </div>
+    <span role="separator" aria-orientation="vertical"></span>
+    <button type="button" class="tool-btn" id="fg-reset">Reset</button>
+  </div>
+
+  <p class="sample" id="fg-preview">
+    Per Tab in die Toolbar, mit ← / → wechseln, per Enter umschalten und mit Tab direkt weiter.
+  </p>
+
+  <div class="footer-row">
+    <button type="button" class="next-stop">Nächster Tab-Stopp</button>
+    <p class="status-msg" role="status" id="fg-status"
+      data-native="Nativ aktiv: focusgroup"
+      data-fallback="Fallback aktiv (Roving Tabindex)"
+      data-reset="Formatierung zurückgesetzt"></p>
+  </div>
+</div>
+
+<script>
+  const bar = document.querySelector('#fg-demo [role="toolbar"]');
+  const status = document.getElementById('fg-status');
+  const items = [...bar.querySelectorAll('button')];
+  const toggles = items.filter((b) => b.hasAttribute('aria-pressed'));
+  const nativeFg = 'focusGroup' in HTMLElement.prototype;
+
+  status.textContent = nativeFg ? status.dataset.native : status.dataset.fallback;
+
+  bar.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.id === 'fg-reset') {
+      toggles.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      status.textContent = status.dataset.reset;
+    } else if (btn.hasAttribute('aria-pressed')) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true'));
+    }
+  });
+
+  if (!nativeFg) {
+    items.forEach((b, i) => (b.tabIndex = i ? -1 : 0));
+    bar.addEventListener('focusin', ({ target }) => {
+      if (items.includes(target)) items.forEach((b) => (b.tabIndex = b === target ? 0 : -1));
+    });
+    bar.addEventListener('keydown', (e) => {
+      const idx = items.indexOf(document.activeElement);
+      if (idx === -1) return;
+      const rtl = getComputedStyle(bar).direction === 'rtl';
+      const steps = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 };
+      let next = null;
+      if (e.key in steps) next = (idx + steps[e.key] + items.length) % items.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = items.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        items[next].focus();
+      }
+    });
+  }
+</script>`
   }
 ];

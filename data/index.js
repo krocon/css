@@ -1,10 +1,10 @@
 import { LAYOUT_HACKS } from './hacks-layout.js?v=7';
 import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=9';
-import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=8';
+import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=9';
 import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=6';
 import { GIMMICK_HACKS } from './hacks-gimmicks.js?v=37';
 import { NEUMORPHISM_HACKS } from './hacks-neumorphism.js?v=2';
-import { GRADIENT_HACKS } from './hacks-gradients.js?v=1';
+import { GRADIENT_HACKS } from './hacks-gradients.js?v=2';
 
 export const CATEGORIES = [
   {
@@ -29,13 +29,13 @@ export const CATEGORIES = [
     id: 'typography',
     code: 'D',
     label: 'Typografie & Text',
-    description: 'Ellipsis-Rezepte, Fluid Type, text-wrap: balance, margin-trim & Custom Markers.'
+    description: 'Ellipsis-Rezepte, Fluid Type, text-fit, text-wrap: balance, margin-trim & Custom Markers.'
   },
   {
     id: 'ui',
     code: 'E',
     label: 'UI ohne JavaScript',
-    description: 'Akkordeons, Popovers, Dialoge, Auto-Grow-Textareas & smarte Form-Validierung.'
+    description: 'Akkordeons, Popovers, Dialoge, focusgroup-Toolbars, Auto-Grow-Textareas & smarte Validierung.'
   },
   {
     id: 'selectors',
@@ -217,6 +217,10 @@ export const SOURCES = {
   'nt-coding-liquid-glass': {
     label: 'NT Coding · Liquid Glass with CSS & SVG Filter',
     url: 'https://www.youtube.com/watch?v=fnPXuKTr_2w'
+  },
+  'nt-coding-css-wrapped-2026': {
+    label: 'NT Coding · 3 CSS Wrapped 2026 Features',
+    url: 'https://www.youtube.com/shorts/Ep0CWDVoCxU'
   },
   'developedbyed-oneliners': {
     label: 'developedbyed · Top 10 CSS One Liners',

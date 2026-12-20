@@ -904,5 +904,172 @@ footer { grid-column: 1 / 4; background: #fa2c05; color: #fff; }`,
     </div>
   </div>
 </div>`
+  },
+  {
+    id: 'css-grid-lanes',
+    title: 'Grid Lanes — Natives CSS-Masonry (display: grid-lanes)',
+    category: 'layout',
+    source: 'csstricks-grid-lanes',
+    sourceLink: {
+      label: 'CSS-Tricks · Masonry Layout is Now grid-lanes',
+      url: 'https://css-tricks.com/masonry-layout-is-now-grid-lanes/'
+    },
+    support: 'experimental',
+    supportLabel: 'Experimental · Nur Safari / Flags',
+    warning: {
+      title: 'Warnung — Experimentell & sehr geringer Browser-Support!',
+      text: 'display: grid-lanes ist noch kein Baseline-Feature: Aktuell unterstützt nur neues Safari die Syntax nativ — Chrome, Edge und Firefox bieten im Standard-Release noch keinen Support (nur hinter Experimental-Flags, sehr geringe weltweite Verbreitung). Nicht ohne @supports-Fallback produktiv einsetzen!',
+      linkLabel: 'Browser-Support auf Can I use (css-grid-lanes) prüfen',
+      url: 'https://caniuse.com/css-grid-lanes'
+    },
+    oneliner: 'display: grid-lanes; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 0.75rem;',
+    summary: 'Die offizielle CSSWG-Syntax für echtes Pinterest-/Waterfall-Masonry ohne JavaScript: Mit display: grid-lanes fließen unterschiedlich hohe Karten von links nach rechts in die jeweils kürzeste Bahn — anders als bei Multi-Column (A17) bleibt die natürliche Lesereihenfolge erhalten, und Highlight-Karten können per grid-column: span 2 mehrere Bahnen überspannen.',
+    tip: 'Tipp: Ziehe am rechten Vorschau-Handle! Mit flow-tolerance / fit-tolerance (Standard: 1em) lässt sich feinjustieren, ab welcher Höhendifferenz Karten die Bahn wechseln, damit die Tab- und Lesereihenfolge nachvollziehbar bleibt. Für produktiven Einsatz heute nutze A17 (Multi-Column) oder das CSS-Grid-Fallback per @supports.',
+    tags: ['grid-lanes', 'masonry', 'waterfall', 'grid', 'experimental', 'caniuse', 'css-tricks'],
+    css: `.demo {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */
+.support-bar {
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.support-native {
+  display: none;
+  background: light-dark(#ecfdf5, #052e16);
+  border: 1px solid light-dark(#6ee7b7, #15803d);
+  color: light-dark(#065f46, #86efac);
+}
+
+.support-fallback {
+  background: light-dark(#fff7ed, #331907);
+  border: 1px solid light-dark(#fdba74, #c2410c);
+  color: light-dark(#9a3412, #fdba74);
+}
+
+@supports (display: grid-lanes) {
+  .support-native   { display: block; }
+  .support-fallback { display: none; }
+}
+
+/* 1. Progressives Fallback: normales CSS Grid (behält Lesereihenfolge) */
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(118px, 100%), 1fr));
+  align-items: start;
+  gap: 0.75rem;
+}
+
+/* 2. Natives CSS Grid Lanes — packt Karten dicht in die kürzeste Bahn */
+@supports (display: grid-lanes) {
+  .lanes {
+    display: grid-lanes;
+    align-items: stretch;
+  }
+}
+
+.card {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.card strong {
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.num {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  padding: 0.08rem 0.36rem;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.visual {
+  border-radius: 8px;
+  background: linear-gradient(145deg, #0546ff, #8514f5);
+}
+
+.v-tall   { block-size: 92px; background: linear-gradient(145deg, #8514f5, #e90364); }
+.v-medium { block-size: 56px; background: linear-gradient(145deg, #0546ff, #3d8bff); }
+.v-warm   { block-size: 68px; background: linear-gradient(145deg, #fa2c05, #e90364); }
+
+/* Karten können auch über mehrere Bahnen spannen — unmöglich bei columns! */
+@media (width >= 300px) {
+  .card.wide {
+    grid-column: span 2;
+    border-color: var(--accent);
+  }
+}`,
+    html: `<div class="demo">
+  <div class="support-bar support-native">
+    ✓ Nativ aktiv: Dein Browser unterstützt <code>display: grid-lanes</code> — Karten packen ohne Zeilenlücken.
+  </div>
+  <div class="support-bar support-fallback">
+    ⚠ Kein <code>display: grid-lanes</code> in diesem Browser — aktiv ist der CSS-Grid-Fallback (Zeilenlücken unter kurzen Karten sichtbar).
+  </div>
+
+  <div class="lanes">
+    <article class="card">
+      <strong><span>Kurz</span><span class="num">01</span></strong>
+      <p>Kompakte Notiz direkt am Start.</p>
+    </article>
+
+    <article class="card">
+      <div class="visual v-tall" aria-hidden="true"></div>
+      <strong><span>Hochformat</span><span class="num">02</span></strong>
+      <p>Deutlich höhere Karte — in normalem Grid entsteht daneben eine große Lücke.</p>
+    </article>
+
+    <article class="card">
+      <strong><span>Mittel</span><span class="num">03</span></strong>
+      <p>Fließt von links nach rechts statt wie bei Multi-Column von oben nach unten.</p>
+    </article>
+
+    <article class="card">
+      <div class="visual v-medium" aria-hidden="true"></div>
+      <strong><span>Nachrücker</span><span class="num">04</span></strong>
+      <p>Rückt mit <code>grid-lanes</code> direkt unter Karte 01 auf.</p>
+    </article>
+
+    <article class="card wide">
+      <strong><span>Span 2 Bahnen</span><span class="num">05</span></strong>
+      <p><code>grid-column: span 2</code> funktioniert nahtlos mitten im Masonry-Fluss — ein riesiger Vorteil gegenüber <code>columns</code>.</p>
+    </article>
+
+    <article class="card">
+      <div class="visual v-warm" aria-hidden="true"></div>
+      <strong><span>Karte 6</span><span class="num">06</span></strong>
+      <p>Sucht sich automatisch die aktuell kürzeste Bahn.</p>
+    </article>
+
+    <article class="card">
+      <strong><span>Abschluss</span><span class="num">07</span></strong>
+      <p>Sauberes Progressive Enhancement per <code>@supports</code>.</p>
+    </article>
+  </div>
+</div>`
   }
 ];

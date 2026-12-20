@@ -1,4 +1,4 @@
-import { LAYOUT_HACKS } from './hacks-layout.js?v=7';
+import { LAYOUT_HACKS } from './hacks-layout.js?v=8';
 import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=9';
 import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=9';
 import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=6';
@@ -11,7 +11,7 @@ export const CATEGORIES = [
     id: 'layout',
     code: 'A',
     label: 'Layout & Grid',
-    description: 'Alle 10 legendären 1-Line Layouts plus Subgrid, Container Queries & Multiple Columns.'
+    description: 'Alle 10 legendären 1-Line Layouts plus Subgrid, Container Queries, Multiple Columns & Grid Lanes.'
   },
   {
     id: 'motion',
@@ -105,6 +105,10 @@ export const SOURCES = {
   'csstricks-light-dark': {
     label: 'CSS-Tricks · light-dark()',
     url: 'https://css-tricks.com/almanac/functions/l/light-dark/'
+  },
+  'csstricks-grid-lanes': {
+    label: 'CSS-Tricks · Masonry Layout is Now grid-lanes',
+    url: 'https://css-tricks.com/masonry-layout-is-now-grid-lanes/'
   },
   'youtube-holo-ticket': {
     label: 'Ania Kubów · Holographic Ticket',

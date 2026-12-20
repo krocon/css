@@ -1,7 +1,7 @@
-import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=48';
+import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=49';
 import { highlightCode } from './syntax.js?v=6';
-import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=38';
-import { createGradientStudio } from './gradient-generator.js?v=4';
+import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=39';
+import { createGradientStudio } from './gradient-generator.js?v=5';
 
 // ==========================================================================
 // LANGUAGE (German / English) — content is re-derived from the German source
@@ -652,6 +652,8 @@ function filterHacks() {
       hack.summary,
       hack.oneliner,
       hack.tip,
+      hack.warning?.title || '',
+      hack.warning?.text || '',
       hack.css,
       hack.searchExtra || '',
       ...(hack.tags || []),
@@ -867,6 +869,32 @@ function setupTocScrollSpy() {
   });
 }
 
+function createWarningBanner(hack, { compact = false } = {}) {
+  if (!hack.warning) return null;
+  const aside = document.createElement('aside');
+  aside.className = `hack-warning${compact ? ' is-compact' : ''}`;
+  aside.setAttribute('role', 'note');
+  aside.setAttribute('aria-label', t('warningLabel'));
+  const linkHtml = hack.warning.url
+    ? `<a class="hack-warning-link" href="${escapeHtml(hack.warning.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(hack.warning.linkLabel || hack.warning.url)} <span aria-hidden="true">↗</span></a>`
+    : '';
+  aside.innerHTML = `
+    <span class="hack-warning-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+        <path d="M12 9v4"/>
+        <path d="M12 17h.01"/>
+      </svg>
+    </span>
+    <div class="hack-warning-body">
+      <strong class="hack-warning-title">${escapeHtml(hack.warning.title)}</strong>
+      <p class="hack-warning-text">${escapeHtml(hack.warning.text)}</p>
+      ${linkHtml}
+    </div>
+  `;
+  return aside;
+}
+
 function attachCardSpotlight(headerEl) {
   if (prefersReducedMotion() || !window.matchMedia('(pointer: fine)').matches) return;
   headerEl.addEventListener('pointermove', (e) => {
@@ -959,6 +987,9 @@ function applyFiltersAndRender() {
 
       attachCardSpotlight(card.querySelector('.hack-header'));
 
+      const warningBanner = createWarningBanner(hack);
+      if (warningBanner) card.appendChild(warningBanner);
+
       const { split } = createSplitPlayground(hack);
       card.appendChild(split);
 
@@ -1039,6 +1070,8 @@ function renderStudioSlide(direction = 0) {
 
   el.studioBody.classList.remove('anim-next', 'anim-prev');
   el.studioBody.innerHTML = '';
+  const studioWarning = createWarningBanner(hack, { compact: true });
+  if (studioWarning) el.studioBody.appendChild(studioWarning);
   currentStudioPlayground = createSplitPlayground(hack, { isStudio: true });
   el.studioBody.appendChild(currentStudioPlayground.split);
 

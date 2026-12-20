@@ -1549,6 +1549,104 @@
     border-color: color-mix(in srgb, var(--ok) 40%, transparent);
   }
 
+  /* Prominent Browser-Support Warning Banner (e.g. Experimental / Non-Baseline) */
+  .hack-warning {
+    --warn-fg: light-dark(oklch(46% 0.19 30), oklch(82% 0.14 45));
+    --warn-border: color-mix(in srgb, var(--orange) 42%, transparent);
+    --warn-bg: color-mix(in srgb, var(--orange) 10%, var(--page-bg));
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--warn-border);
+    border-inline-start: 4px solid var(--orange);
+    background: var(--warn-bg);
+    color: var(--text-primary);
+  }
+
+  .hack-warning-icon {
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    margin-block-start: 0.05rem;
+    border-radius: var(--radius-xs);
+    background: color-mix(in srgb, var(--orange) 16%, transparent);
+    color: var(--warn-fg);
+  }
+
+  .hack-warning-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-inline-size: 0;
+  }
+
+  .hack-warning-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--warn-fg);
+  }
+
+  .hack-warning-text {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    max-inline-size: 88ch;
+  }
+
+  .hack-warning-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-block-start: 0.1rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--warn-border);
+    background: color-mix(in srgb, var(--orange) 10%, var(--page-bg));
+    color: var(--warn-fg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .hack-warning-link:hover {
+    background: color-mix(in srgb, var(--orange) 18%, var(--page-bg));
+    border-color: var(--orange);
+    color: var(--warn-fg);
+  }
+
+  .hack-warning-link:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  .hack-warning.is-compact {
+    padding: 0.55rem 0.85rem;
+    align-items: center;
+  }
+
+  .hack-warning.is-compact .hack-warning-body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.75rem;
+  }
+
+  .hack-warning.is-compact .hack-warning-text {
+    font-size: 0.82rem;
+  }
+
+  .hack-warning.is-compact .hack-warning-link {
+    margin-block-start: 0;
+  }
+
   /* THE SINGLE BORDERLESS TONAL STAGE — Fills full section height, avoids scrollbars */
   .hack-split {
     flex: 1;
@@ -3279,6 +3377,8 @@
     padding: 0.85rem 1.75rem 1.15rem;
     overflow: hidden;
     display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
   }
 
   .studio-body .hack-split {
@@ -3372,6 +3472,8 @@
 
   @media (forced-colors: active) {
     .hack-split,
+    .hack-warning,
+    .hack-warning-link,
     .grad-studio,
     .grad-geom-card,
     .grad-code-panel,

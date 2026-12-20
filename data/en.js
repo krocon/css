@@ -6,7 +6,7 @@
 export const CATEGORIES_EN = {
   layout: {
     label: 'Layout & Grid',
-    description: 'All 10 legendary one-line layouts plus subgrid, container queries & multiple columns.'
+    description: 'All 10 legendary one-line layouts plus subgrid, container queries, multiple columns & Grid Lanes.'
   },
   motion: {
     label: 'Animation & Motion',
@@ -206,6 +206,43 @@ export const HACKS_EN = {
       'Abgeschnitten!': 'Clipped!',
       'Passt sich an': 'Adapts live',
       'Immer stabil': 'Always stable'
+    }
+  },
+  'css-grid-lanes': {
+    title: 'Grid Lanes — Native CSS Masonry (display: grid-lanes)',
+    supportLabel: 'Experimental · Safari only / Flags',
+    warning: {
+      title: 'Warning — Experimental & Very Limited Browser Support!',
+      text: 'display: grid-lanes is not Baseline yet: currently only recent Safari ships native support — Chrome, Edge, and Firefox do not support it in stable releases yet (behind experimental flags only, very low global coverage). Never ship without an @supports fallback!',
+      linkLabel: 'Check browser support on Can I use (css-grid-lanes)',
+      url: 'https://caniuse.com/css-grid-lanes'
+    },
+    summary: 'The official CSSWG syntax for true Pinterest / waterfall masonry without JavaScript: display: grid-lanes flows variable-height cards left-to-right into the shortest lane — keeping natural reading order (unlike multi-column A17) and allowing featured items to span multiple tracks with grid-column: span 2.',
+    tip: 'Tip: Drag the preview handle on the right! flow-tolerance / fit-tolerance (default: 1em) lets you tune how strictly items jump lanes to keep tab and reading order predictable. For production today, use A17 (multi-column) or progressive enhancement with a CSS Grid fallback via @supports.',
+    text: {
+      '/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */': '/* Live feature check purely via CSS @supports (0 lines of JS) */',
+      '/* 1. Progressives Fallback: normales CSS Grid (behält Lesereihenfolge) */': '/* 1. Progressive fallback: standard CSS Grid (preserves reading order) */',
+      '/* 2. Natives CSS Grid Lanes — packt Karten dicht in die kürzeste Bahn */': '/* 2. Native CSS Grid Lanes — packs cards tightly into the shortest lane */',
+      '/* Karten können auch über mehrere Bahnen spannen — unmöglich bei columns! */': '/* Items can span across multiple lanes — impossible with multi-column! */',
+      '✓ Nativ aktiv: Dein Browser unterstützt': '✓ Native active: your browser supports',
+      '— Karten packen ohne Zeilenlücken.': '— cards pack tightly without row gaps.',
+      '⚠ Kein': '⚠ No',
+      'in diesem Browser — aktiv ist der CSS-Grid-Fallback (Zeilenlücken unter kurzen Karten sichtbar).': 'in this browser — using the CSS Grid fallback (row gaps under shorter cards are visible).',
+      'Kurz': 'Short',
+      'Kompakte Notiz direkt am Start.': 'Compact note right at the start.',
+      'Hochformat': 'Tall card',
+      'Deutlich höhere Karte — in normalem Grid entsteht daneben eine große Lücke.': 'Much taller card — standard Grid leaves a noticeable gap beside it.',
+      'Mittel': 'Medium',
+      'Fließt von links nach rechts statt wie bei Multi-Column von oben nach unten.': 'Flows left-to-right instead of top-to-bottom like multi-column.',
+      'Nachrücker': 'Follow-up',
+      'Rückt mit': 'Tucks right under card 01 with',
+      'direkt unter Karte 01 auf.': 'enabled.',
+      'Span 2 Bahnen': 'Span 2 lanes',
+      'funktioniert nahtlos mitten im Masonry-Fluss — ein riesiger Vorteil gegenüber': 'works seamlessly mid-masonry — a major advantage over',
+      'Karte 6': 'Card 6',
+      'Sucht sich automatisch die aktuell kürzeste Bahn.': 'Automatically picks whichever lane is currently shortest.',
+      'Abschluss': 'Wrap-up',
+      'Sauberes Progressive Enhancement per': 'Clean progressive enhancement with'
     }
   },
   'starting-style': {

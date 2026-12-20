@@ -5,7 +5,7 @@
 // and variable-driven `color-mix()` easing curves.
 // ==========================================================================
 import { highlightCss } from './syntax.js?v=6';
-import { t, getLang } from './i18n.js?v=38';
+import { t, getLang } from './i18n.js?v=39';
 
 const PRESETS = [
   {

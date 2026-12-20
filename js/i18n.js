@@ -1,6 +1,6 @@
 // German / English switch, same rules as krocon.de/angular-signals:
 // a stored choice wins, otherwise the browser language if it starts with "de", otherwise English.
-import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=38';
+import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=39';
 
 const STORAGE_KEY = 'css-hacks-lang';
 
@@ -126,6 +126,7 @@ const UI = {
   darkOn: ['Dark Mode aktiviert', 'Dark mode on'],
   lightOn: ['Light Mode aktiviert', 'Light mode on'],
   sourceLabel: ['Quelle', 'Source'],
+  warningLabel: ['Browser-Support-Warnung', 'Browser support warning'],
   gradTocLabel: ['CSS-Variablen Gradient-Generator', 'CSS Variables Gradient Generator'],
   gradTitle: ['Moderner CSS-Variablen Gradient-Generator', 'Modern CSS Variables Gradient Generator'],
   gradLead: [
@@ -241,12 +242,14 @@ export function localizeHacks(hacks) {
     return {
       ...h,
       title: en.title || h.title,
+      supportLabel: en.supportLabel || h.supportLabel,
       summary: en.summary || h.summary,
       tip: en.tip || h.tip,
+      warning: en.warning ? { ...(h.warning || {}), ...en.warning } : h.warning,
       css: localizeCode(h.css, en.text),
       html: localizeCode(h.html, en.text),
       // keep the German words searchable too
-      searchExtra: [h.title, h.summary, h.tip].join(' ')
+      searchExtra: [h.title, h.summary, h.tip, h.warning?.title || '', h.warning?.text || ''].join(' ')
     };
   });
 }

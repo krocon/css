@@ -1071,5 +1071,739 @@ footer { grid-column: 1 / 4; background: #fa2c05; color: #fff; }`,
     </article>
   </div>
 </div>`
+  },
+  {
+    id: 'css-gap',
+    title: 'CSS Gap Decorations — Trennlinien im Grid-Gap (row-rule & column-rule)',
+    category: 'layout',
+    source: 'edge-css-gap-decorations',
+    sourceLink: {
+      label: 'Microsoft Edge · CSS Gap Decorations Playground',
+      url: 'https://microsoftedge.github.io/Demos/css-gap-decorations/playground.html'
+    },
+    support: 'experimental',
+    supportLabel: 'Chrome / Edge 149+ · Experimental',
+    warning: {
+      title: 'Warnung — Experimentell & eingeschränkter Browser-Support!',
+      text: 'CSS Gap Decorations (row-rule, column-rule im Grid/Flex, rule-break, rule-inset, rule-overlap) sind noch kein Baseline-Feature: Aktuell unterstützen nur Chrome 149+ und Edge 149+ die Eigenschaften nativ — Firefox und Safari bieten noch keinen Support. Produktiv immer per @supports absichern!',
+      linkLabel: 'Browser-Support auf Can I use (gap-decorations) prüfen',
+      url: 'https://caniuse.com/gap-decorations'
+    },
+    oneliner: 'row-rule: 3px solid #8514f5; column-rule: 3px solid #0546ff; rule-break: intersection; rule-inset: 4px;',
+    summary: 'Zeichnet Trennlinien direkt in die Lücken (gap) von CSS Grid, Flexbox und Multi-Column — ganz ohne Extra-DIVs, Pseudo-Elemente oder Border-Hacks. Mit row-rule, column-rule, rule-break, rule-inset und rule-overlap lassen sich Kreuzungen, Spanning-Items und Linien-Überlappungen exakt steuern.',
+    tip: 'Tipp: Teste rule-break (normal, intersection, none), rule-overlap, Linien-Stil, gap und rule-inset direkt links — und probiere noch mehr Kombinationen im offiziellen Microsoft Edge Playground (https://microsoftedge.github.io/Demos/css-gap-decorations/playground.html)!',
+    tags: ['css-gap', 'gap decorations', 'gap', 'row-rule', 'column-rule', 'rule-break', 'rule-inset', 'rule-overlap', 'grid', 'trennlinien', 'experimental'],
+    css: `body {
+  padding: 0.8rem;
+}
+
+.demo {
+  --gap-size: 18px;
+  --rule-inset: 0px;
+  --rule-style: solid;
+  --rule-width: 3px;
+  --rule-break: normal;
+  --rule-overlap: row-over-column;
+  display: grid;
+  gap: 0.55rem;
+}
+
+/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */
+.support-bar {
+  padding: 0.36rem 0.62rem;
+  border-radius: 9px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.support-native {
+  display: none;
+  background: light-dark(#ecfdf5, #052e16);
+  border: 1px solid light-dark(#6ee7b7, #15803d);
+  color: light-dark(#065f46, #86efac);
+}
+
+.support-fallback {
+  background: light-dark(#fff7ed, #331907);
+  border: 1px solid light-dark(#fdba74, #c2410c);
+  color: light-dark(#9a3412, #fdba74);
+}
+
+@supports (row-rule: 2px solid black) {
+  .support-native   { display: block; }
+  .support-fallback { display: none; }
+}
+
+/* 1. Grid-Container mit nativen CSS Gap Decorations */
+.gap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-size);
+  padding: 0.7rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+
+  row-rule: var(--rule-width) var(--rule-style) #8514f5;
+  column-rule: var(--rule-width) var(--rule-style) #0546ff;
+  rule-break: var(--rule-break);
+  rule-inset: var(--rule-inset);
+  rule-overlap: var(--rule-overlap);
+}
+
+.cell {
+  display: grid;
+  gap: 0.08rem;
+  padding: 0.44rem 0.62rem;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  font-size: 0.76rem;
+}
+
+.cell strong {
+  font-size: 0.79rem;
+}
+
+.cell span {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+.cell.span-2 {
+  grid-column: span 2;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+/* 2. Fallback für Browser ohne CSS Gap Decorations */
+@supports not (row-rule: 2px solid black) {
+  .cell {
+    border: 1px solid var(--border);
+  }
+}
+
+/* Optionen rein per CSS :has() umschalten */
+.demo:has(input[name="brk"][value="intersection"]:checked) { --rule-break: intersection; }
+.demo:has(input[name="brk"][value="none"]:checked)         { --rule-break: none; }
+
+.demo:has(input[name="stl"][value="dashed"]:checked) { --rule-style: dashed; }
+.demo:has(input[name="stl"][value="dotted"]:checked) { --rule-style: dotted; --rule-width: 4px; }
+.demo:has(input[name="stl"][value="double"]:checked) { --rule-style: double; --rule-width: 6px; }
+
+.demo:has(input[name="ovl"][value="column-over-row"]:checked) { --rule-overlap: column-over-row; }
+
+.controls {
+  display: grid;
+  gap: 0.42rem;
+  padding: 0.64rem 0.76rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem 0.48rem;
+}
+
+.ctrl-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-inline-size: 74px;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.26rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.16rem 0.46rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.69rem;
+  cursor: pointer;
+}
+
+.pill input {
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.pill:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  font-weight: 600;
+}
+
+.pill:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.5rem 0.9rem;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.slider-row input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.slider-row input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.slider-row output {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  min-inline-size: 4ch;
+  text-align: end;
+}
+
+.readout {
+  display: block;
+  padding: 0.45rem 0.65rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.71rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.playground-link {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.playground-link a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}`,
+    html: `<div class="demo" id="gap-demo">
+  <div class="support-bar support-native">
+    ✓ Nativ aktiv: Dein Browser unterstützt <code>row-rule</code>, <code>column-rule</code>, <code>rule-break</code> &amp; <code>rule-inset</code> im Grid.
+  </div>
+  <div class="support-bar support-fallback">
+    ⚠ Keine nativen CSS Gap Decorations in diesem Browser — aktiv ist der Grid-Fallback mit Zellrahmen.
+  </div>
+
+  <div class="gap-grid">
+    <div class="cell"><strong>01 · Intro</strong><span>1 Spalte</span></div>
+    <div class="cell span-2"><strong>02 · Feature-Banner</strong><span>grid-column: span 2</span></div>
+    <div class="cell"><strong>03 · Spalte A</strong><span>Kreuzung</span></div>
+    <div class="cell"><strong>04 · Spalte B</strong><span>Mitte</span></div>
+    <div class="cell"><strong>05 · Spalte C</strong><span>Rechts</span></div>
+    <div class="cell span-2"><strong>06 · Zusammenfassung</strong><span>grid-column: span 2</span></div>
+    <div class="cell"><strong>07 · Fazit</strong><span>1 Spalte</span></div>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-row">
+      <span class="ctrl-label"><code>rule-break</code></span>
+      <div class="radio-group" role="radiogroup" aria-label="rule-break wählen">
+        <label class="pill"><input type="radio" name="brk" value="normal" checked>normal</label>
+        <label class="pill"><input type="radio" name="brk" value="intersection">intersection</label>
+        <label class="pill"><input type="radio" name="brk" value="none">none</label>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <span class="ctrl-label">Stil</span>
+      <div class="radio-group" role="radiogroup" aria-label="Linienstil wählen">
+        <label class="pill"><input type="radio" name="stl" value="solid" checked>solid</label>
+        <label class="pill"><input type="radio" name="stl" value="dashed">dashed</label>
+        <label class="pill"><input type="radio" name="stl" value="dotted">dotted</label>
+        <label class="pill"><input type="radio" name="stl" value="double">double</label>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <span class="ctrl-label"><code>rule-overlap</code></span>
+      <div class="radio-group" role="radiogroup" aria-label="rule-overlap wählen">
+        <label class="pill"><input type="radio" name="ovl" value="row-over-column" checked>row-over-column</label>
+        <label class="pill"><input type="radio" name="ovl" value="column-over-row">column-over-row</label>
+      </div>
+    </div>
+
+    <div class="sliders">
+      <div class="slider-row">
+        <label class="ctrl-label" for="gap-range" style="min-inline-size:auto"><code>gap</code></label>
+        <input id="gap-range" type="range" min="12" max="34" value="18" aria-valuetext="18px">
+        <output id="gap-out" for="gap-range">18px</output>
+      </div>
+      <div class="slider-row">
+        <label class="ctrl-label" for="inset-range" style="min-inline-size:auto"><code>rule-inset</code></label>
+        <input id="inset-range" type="range" min="-8" max="12" value="0" aria-valuetext="0px">
+        <output id="inset-out" for="inset-range">0px</output>
+      </div>
+    </div>
+
+    <code class="readout" id="gap-readout">gap: 18px; row-rule: 3px solid #8514f5; column-rule: 3px solid #0546ff; rule-break: normal; rule-inset: 0px;</code>
+
+    <div class="playground-link">
+      Interaktiver Playground: <a href="https://microsoftedge.github.io/Demos/css-gap-decorations/playground.html" target="_blank" rel="noopener noreferrer">microsoftedge.github.io/Demos/css-gap-decorations/playground.html ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const demo = document.getElementById('gap-demo');
+  const gapRange = document.getElementById('gap-range');
+  const insetRange = document.getElementById('inset-range');
+  const gapOut = document.getElementById('gap-out');
+  const insetOut = document.getElementById('inset-out');
+  const readout = document.getElementById('gap-readout');
+  const widths = { solid: '3px', dashed: '3px', dotted: '4px', double: '6px' };
+  const sync = () => {
+    const gap = gapRange.value + 'px';
+    const inset = insetRange.value + 'px';
+    const brk = demo.querySelector('input[name="brk"]:checked')?.value || 'normal';
+    const stl = demo.querySelector('input[name="stl"]:checked')?.value || 'solid';
+    const ovl = demo.querySelector('input[name="ovl"]:checked')?.value || 'row-over-column';
+    const w = widths[stl] || '3px';
+    demo.style.setProperty('--gap-size', gap);
+    demo.style.setProperty('--rule-inset', inset);
+    gapRange.setAttribute('aria-valuetext', gap);
+    insetRange.setAttribute('aria-valuetext', inset);
+    gapOut.textContent = gap;
+    insetOut.textContent = inset;
+    readout.textContent =
+      'gap: ' + gap + '; row-rule: ' + w + ' ' + stl + ' #8514f5; column-rule: ' + w + ' ' + stl + ' #0546ff; rule-break: ' + brk + '; rule-inset: ' + inset + '; rule-overlap: ' + ovl + ';';
+  };
+  gapRange.addEventListener('input', sync);
+  insetRange.addEventListener('input', sync);
+  demo.querySelectorAll('input[type="radio"]').forEach((r) => r.addEventListener('change', sync));
+</script>`
+  },
+  {
+    id: 'flex-wrap-balance',
+    title: 'flex-wrap: balance — Ausbalancierte Flex-Zeilen ohne Waisen',
+    category: 'layout',
+    source: 'mdn-flex-wrap-balance',
+    sourceLink: {
+      label: 'MDN · flex-wrap (CSS Flexbox Level 2)',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap'
+    },
+    support: 'experimental',
+    supportLabel: 'Chrome / Edge 150+ · Experimental',
+    warning: {
+      title: 'Warnung — Experimentell & eingeschränkter Browser-Support!',
+      text: 'flex-wrap: balance (CSS Flexbox Level 2) ist noch kein Baseline-Feature: Aktuell unterstützen nur Chrome 150+ und Edge 150+ das Ausbalancieren nativ — Safari und Firefox bieten noch keinen Support. Als sicheres Progressive Enhancement sofort nutzbar: einfach flex-wrap: wrap; direkt davor schreiben!',
+      linkLabel: 'Browser-Support auf Can I use (flex-wrap-balance) prüfen',
+      url: 'https://caniuse.com/flex-wrap-balance'
+    },
+    oneliner: 'display: flex; flex-wrap: wrap; flex-wrap: balance; gap: 0.45rem;',
+    summary: 'Schluss mit einsamen „Waisen“-Items in der letzten Zeile: Während klassisches flex-wrap: wrap jede Zeile gierig vollpackt, verteilt flex-wrap: balance (CSS Flexbox Level 2) die Elemente gleichmäßig auf alle Umbruch-Zeilen — ideal für Tag-Clouds, Filter-Pills, Feature-Badges und Button-Gruppen.',
+    tip: 'Tipp: Zieh am Breiten-Regler und wechsle zwischen Tag-Pills und Feature-Badges — bei flex-wrap: wrap entstehen immer wieder einzelne Waisen (z. B. 4 + 1), während flex-wrap: balance sauber ausgleicht (3 + 2). Mit flex-wrap: wrap; direkt davor hast du sicheres Progressive Enhancement für Safari & Firefox.',
+    tags: ['flex-wrap', 'balance', 'flexbox', 'wrap-reverse', 'waisen', 'orphan', 'pills', 'badges', 'css flexbox level 2', 'experimental'],
+    css: `body {
+  padding: 0.8rem;
+}
+
+.demo {
+  --box-w: 390px;
+  --align: flex-start;
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */
+.support-bar {
+  padding: 0.38rem 0.65rem;
+  border-radius: 9px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.support-native {
+  display: none;
+  background: light-dark(#ecfdf5, #052e16);
+  border: 1px solid light-dark(#6ee7b7, #15803d);
+  color: light-dark(#065f46, #86efac);
+}
+
+.support-fallback {
+  background: light-dark(#fff7ed, #331907);
+  border: 1px solid light-dark(#fdba74, #c2410c);
+  color: light-dark(#9a3412, #fdba74);
+}
+
+@supports (flex-wrap: balance) {
+  .support-native   { display: block; }
+  .support-fallback { display: none; }
+}
+
+/* Vergleichsbühne — skaliert sauber über den Breiten-Slider */
+.compare {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+}
+
+.lane {
+  inline-size: min(100%, var(--box-w));
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.lane-balanced {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.lane-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+}
+
+.lane-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.lane-balanced .lane-tag {
+  color: var(--accent);
+}
+
+/* 1. Oben: Klassisches gieriges Wrapping */
+.flex-row {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: var(--align);
+}
+
+.greedy {
+  flex-wrap: wrap;
+}
+
+/* 2. Unten: Progressive Enhancement mit flex-wrap: balance */
+.balanced {
+  flex-wrap: wrap;
+  flex-wrap: balance;
+}
+
+/* flex-wrap-Varianten rein per CSS :has() umschalten */
+.demo:has(input[name="wrap"][value="wrap-balance"]:checked) .balanced {
+  flex-wrap: wrap;
+  flex-wrap: wrap balance;
+}
+
+.demo:has(input[name="wrap"][value="wrap-reverse-balance"]:checked) .balanced {
+  flex-wrap: wrap-reverse;
+  flex-wrap: wrap-reverse balance;
+}
+
+/* justify-content rein per CSS :has() umschalten */
+.demo:has(input[name="align"][value="center"]:checked) {
+  --align: center;
+}
+
+/* Preset-Umschaltung: Tag-Pills vs. Feature-Badges */
+.preset-badges {
+  display: none;
+}
+
+.demo:has(input[name="preset"][value="badges"]:checked) .preset-pills {
+  display: none;
+}
+
+.demo:has(input[name="preset"][value="badges"]:checked) .preset-badges {
+  display: flex;
+}
+
+.chip {
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.73rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lane-balanced .chip {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.badge-card {
+  flex: 0 0 80px;
+  display: grid;
+  justify-items: center;
+  gap: 0.08rem;
+  padding: 0.36rem 0.4rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.badge-card small {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.64rem;
+  color: var(--muted);
+}
+
+.lane-balanced .badge-card {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+/* Interaktive Controls */
+.controls {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.65rem 0.76rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.slider-row input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.slider-row input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.slider-row output {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  min-inline-size: 4.5ch;
+  text-align: end;
+}
+
+.ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem 0.48rem;
+}
+
+.ctrl-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-inline-size: 78px;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.26rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.69rem;
+  cursor: pointer;
+}
+
+.pill input {
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.pill:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  font-weight: 600;
+}
+
+.pill:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.readout {
+  display: block;
+  padding: 0.44rem 0.65rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  overflow-x: auto;
+  white-space: nowrap;
+}`,
+    html: `<div class="demo" id="fwb-demo">
+  <div class="support-bar support-native">
+    ✓ Nativ aktiv: Dein Browser unterstützt <code>flex-wrap: balance</code> — die untere Box verteilt Zeilen gleichmäßig ohne Waisen.
+  </div>
+  <div class="support-bar support-fallback">
+    ⚠ Kein <code>flex-wrap: balance</code> in diesem Browser — aktiv ist der sichere <code>flex-wrap: wrap</code>-Fallback (beide Boxen umbrechen identisch).
+  </div>
+
+  <div class="compare">
+    <section class="lane" aria-label="Vorher: klassisches flex-wrap: wrap">
+      <div class="lane-head">
+        <code>flex-wrap: wrap</code>
+        <span class="lane-tag">Vorher · gierig (oft Waisen)</span>
+      </div>
+      <div class="flex-row greedy preset-pills">
+        <span class="chip">CSS Grid</span>
+        <span class="chip">Subgrid</span>
+        <span class="chip">Container Queries</span>
+        <span class="chip">Anchor Positioning</span>
+        <span class="chip">OKLCH</span>
+        <span class="chip">View Transitions</span>
+        <span class="chip">Popover</span>
+      </div>
+      <div class="flex-row greedy preset-badges">
+        <span class="badge-card"><small>01</small>Grid</span>
+        <span class="badge-card"><small>02</small>Flex</span>
+        <span class="badge-card"><small>03</small>OKLCH</span>
+        <span class="badge-card"><small>04</small>Clamp</span>
+        <span class="badge-card"><small>05</small>Scope</span>
+      </div>
+    </section>
+
+    <section class="lane lane-balanced" aria-label="Nachher: ausbalanciertes flex-wrap: balance">
+      <div class="lane-head">
+        <code id="fwb-lane-code">flex-wrap: balance</code>
+        <span class="lane-tag">Nachher · ausbalanciert</span>
+      </div>
+      <div class="flex-row balanced preset-pills">
+        <span class="chip">CSS Grid</span>
+        <span class="chip">Subgrid</span>
+        <span class="chip">Container Queries</span>
+        <span class="chip">Anchor Positioning</span>
+        <span class="chip">OKLCH</span>
+        <span class="chip">View Transitions</span>
+        <span class="chip">Popover</span>
+      </div>
+      <div class="flex-row balanced preset-badges">
+        <span class="badge-card"><small>01</small>Grid</span>
+        <span class="badge-card"><small>02</small>Flex</span>
+        <span class="badge-card"><small>03</small>OKLCH</span>
+        <span class="badge-card"><small>04</small>Clamp</span>
+        <span class="badge-card"><small>05</small>Scope</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <div class="slider-row">
+      <label class="ctrl-label" for="fwb-width">Breite</label>
+      <input id="fwb-width" type="range" min="220" max="480" value="390" aria-valuetext="390px">
+      <output id="fwb-width-out" for="fwb-width">390px</output>
+    </div>
+
+    <div class="ctrl-row">
+      <span class="ctrl-label">Preset</span>
+      <div class="radio-group" role="radiogroup" aria-label="Demo-Preset wählen">
+        <label class="pill"><input type="radio" name="preset" value="pills" checked>Tag-Pills</label>
+        <label class="pill"><input type="radio" name="preset" value="badges">Feature-Badges</label>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <span class="ctrl-label"><code>flex-wrap</code></span>
+      <div class="radio-group" role="radiogroup" aria-label="flex-wrap-Variante wählen">
+        <label class="pill"><input type="radio" name="wrap" value="balance" checked>balance</label>
+        <label class="pill"><input type="radio" name="wrap" value="wrap-balance">wrap balance</label>
+        <label class="pill"><input type="radio" name="wrap" value="wrap-reverse-balance">wrap-reverse balance</label>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <span class="ctrl-label">Ausrichtung</span>
+      <div class="radio-group" role="radiogroup" aria-label="justify-content wählen">
+        <label class="pill"><input type="radio" name="align" value="flex-start" checked>flex-start</label>
+        <label class="pill"><input type="radio" name="align" value="center">center</label>
+      </div>
+    </div>
+
+    <code class="readout" id="fwb-readout">display: flex; flex-wrap: wrap; flex-wrap: balance; justify-content: flex-start;</code>
+  </div>
+</div>
+
+<script>
+  const demo = document.getElementById('fwb-demo');
+  const widthRange = document.getElementById('fwb-width');
+  const widthOut = document.getElementById('fwb-width-out');
+  const laneCode = document.getElementById('fwb-lane-code');
+  const readout = document.getElementById('fwb-readout');
+  const wrapMap = {
+    balance: ['wrap', 'balance'],
+    'wrap-balance': ['wrap', 'wrap balance'],
+    'wrap-reverse-balance': ['wrap-reverse', 'wrap-reverse balance']
+  };
+  const sync = () => {
+    const w = widthRange.value + 'px';
+    const wrapKey = demo.querySelector('input[name="wrap"]:checked')?.value || 'balance';
+    const align = demo.querySelector('input[name="align"]:checked')?.value || 'flex-start';
+    const [fallbackWrap, activeWrap] = wrapMap[wrapKey] || wrapMap.balance;
+    demo.style.setProperty('--box-w', w);
+    widthRange.setAttribute('aria-valuetext', w);
+    widthOut.textContent = w;
+    laneCode.textContent = 'flex-wrap: ' + activeWrap;
+    readout.textContent =
+      'display: flex; flex-wrap: ' + fallbackWrap + '; flex-wrap: ' + activeWrap + '; justify-content: ' + align + ';';
+  };
+  widthRange.addEventListener('input', sync);
+  demo.querySelectorAll('input[type="radio"]').forEach((r) => r.addEventListener('change', sync));
+</script>`
   }
 ];

@@ -1,8 +1,8 @@
-import { LAYOUT_HACKS } from './hacks-layout.js?v=8';
+import { LAYOUT_HACKS } from './hacks-layout.js?v=10';
 import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=9';
 import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=9';
-import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=6';
-import { GIMMICK_HACKS } from './hacks-gimmicks.js?v=37';
+import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=7';
+import { GIMMICK_HACKS } from './hacks-gimmicks.js?v=39';
 import { NEUMORPHISM_HACKS } from './hacks-neumorphism.js?v=2';
 import { GRADIENT_HACKS } from './hacks-gradients.js?v=2';
 
@@ -11,7 +11,7 @@ export const CATEGORIES = [
     id: 'layout',
     code: 'A',
     label: 'Layout & Grid',
-    description: 'Alle 10 legendären 1-Line Layouts plus Subgrid, Container Queries, Multiple Columns & Grid Lanes.'
+    description: 'Alle 10 legendären 1-Line Layouts plus Subgrid, Container Queries, Multiple Columns, Grid Lanes, Gap Decorations & flex-wrap: balance.'
   },
   {
     id: 'motion',
@@ -47,7 +47,7 @@ export const CATEGORIES = [
     id: 'next',
     code: 'G',
     label: 'Modern & Experimental',
-    description: 'Die neuesten CSS-Features aus dem CSS2-Video: corner-shape, shape(), random() & mehr.'
+    description: 'Die neuesten CSS-Features: corner-shape, shape(), border-shape, progress(), random() & mehr.'
   },
   {
     id: 'gimmicks',
@@ -237,6 +237,22 @@ export const SOURCES = {
   'josh-gradient-generator': {
     label: 'Josh W. Comeau · Gradient Generator',
     url: 'https://www.joshwcomeau.com/gradient-generator/'
+  },
+  'kevin-powell-css-2026': {
+    label: 'Kevin Powell · The best new CSS of 2026',
+    url: 'https://www.youtube.com/watch?v=4tChe14slMs'
+  },
+  'edge-css-gap-decorations': {
+    label: 'Microsoft Edge · CSS Gap Decorations Playground',
+    url: 'https://microsoftedge.github.io/Demos/css-gap-decorations/playground.html'
+  },
+  'mdn-flex-wrap-balance': {
+    label: 'MDN · flex-wrap (CSS Flexbox Level 2)',
+    url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap'
+  },
+  'hemant-dutta-animated-gradients': {
+    label: 'Hemant Dutta · Animated Gradient Background (YouTube & GitHub)',
+    url: 'https://www.youtube.com/watch?v=DuQwzF6NPp8'
   }
 };
 

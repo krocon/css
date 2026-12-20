@@ -657,5 +657,367 @@ input[type="range"] {
     out.textContent = range.value + ' €';
   });
 </script>`
+  },
+  {
+    id: 'border-shape-two-shapes',
+    title: 'border-shape — Zwei Formen & Cutouts',
+    category: 'next',
+    source: 'kevin-powell-css-2026',
+    sourceLink: {
+      label: 'Kevin Powell · The best new CSS of 2026',
+      url: 'https://www.youtube.com/watch?v=4tChe14slMs'
+    },
+    support: 'experimental',
+    supportLabel: 'Chrome / Edge 147+ · Experimental',
+    warning: {
+      title: 'Warnung — Experimentell & eingeschränkter Browser-Support!',
+      text: 'border-shape ist noch kein Baseline-Feature: Aktuell unterstützen nur Chrome 147+ und Edge 147+ die Eigenschaft nativ — Firefox und Safari bieten noch keinen Support. Für produktive Seiten per @supports absichern (z. B. mit clip-path-Fallback)!',
+      linkLabel: 'Browser-Support auf Can I use (border-shape) prüfen',
+      url: 'https://caniuse.com/border-shape'
+    },
+    oneliner: 'border: 12px solid #ef4444; border-shape: circle() shape(from 50% 90%, ...);',
+    summary: 'Übergibt man border-shape zwei Formen, füllt der Rahmen den kompletten Bereich zwischen Außenform (border-box) und innerem Cutout (padding-box) — der Hintergrund schimmert echt transparent hindurch. Mit einer einzelnen Form (z. B. X-Polygon) wird der Rahmen exakt entlang der Kontur gezeichnet, inklusive passendem Schatten und ohne clip-path-Abschnitt.',
+    tip: 'Tipp: Wechsle die Außenform (circle(), inset(), polygon() oder 1 Shape X) und ziehe am border-width-Regler — da die zweite Form an der padding-box ausgerichtet ist, skaliert der innere Ausschnitt automatisch mit der Rahmenbreite!',
+    tags: ['border-shape', 'shape()', 'polygon()', 'cutout', 'two shapes', 'border-box', 'padding-box', 'css wrapped 2026', 'kevin powell', 'experimental'],
+    css: `.demo {
+  --cutout-border: 12px;
+  --outer-shape: circle();
+  --x-shape: polygon(
+    20% 0%, 0% 20%, 30% 50%, 0% 80%, 20% 100%, 50% 70%,
+    80% 100%, 100% 80%, 70% 50%, 100% 20%, 80% 0%, 50% 30%
+  );
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */
+.support-bar {
+  padding: 0.48rem 0.72rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.support-native {
+  display: none;
+  background: light-dark(#ecfdf5, #052e16);
+  border: 1px solid light-dark(#6ee7b7, #15803d);
+  color: light-dark(#065f46, #86efac);
+}
+
+.support-fallback {
+  background: light-dark(#fff7ed, #331907);
+  border: 1px solid light-dark(#fdba74, #c2410c);
+  color: light-dark(#9a3412, #fdba74);
+}
+
+@supports (border-shape: circle(50%) inset(0)) {
+  .support-native   { display: block; }
+  .support-fallback { display: none; }
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 0.85rem;
+  padding: 1.1rem 0.95rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid light-dark(#d4d8e2, #2c3140);
+  background: repeating-linear-gradient(
+    -45deg,
+    light-dark(#f2f4f8, #171a22) 0 10px,
+    light-dark(#e6eaf2, #1e222d) 10px 20px
+  );
+}
+
+.shape-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.shape-card strong {
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.shape-card small {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.67rem;
+  color: var(--muted);
+}
+
+/* 1. Zwei Formen: Außenform (border-box) + Innen-Cutout (padding-box) */
+.cutout {
+  inline-size: 100%;
+  max-inline-size: 92px;
+  aspect-ratio: 1;
+  border: var(--cutout-border) solid var(--shape-color);
+  border-shape: var(--outer-shape) var(--inner-shape);
+  filter: drop-shadow(0 5px 8px rgb(0 0 0 / 0.32));
+}
+
+/* Einzelform-Modus (wie im Video-Editor): Rahmen direkt entlang des X-Pfads */
+.demo:has(input[value="single-x"]:checked) .cutout {
+  border-shape: var(--x-shape);
+}
+
+/* 2. Progressives Fallback für Browser ohne border-shape via clip-path */
+@supports not (border-shape: circle(50%) inset(0)) {
+  .cutout {
+    position: relative;
+    border-color: transparent;
+    background: var(--shape-color);
+    clip-path: var(--outer-shape);
+  }
+
+  .cutout::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: light-dark(#eceff6, #1b1f29);
+    clip-path: var(--inner-shape);
+  }
+
+  .demo:has(input[value="single-x"]:checked) .cutout {
+    clip-path: var(--x-shape);
+  }
+
+  .demo:has(input[value="single-x"]:checked) .cutout::after {
+    clip-path: var(--x-shape);
+  }
+}
+
+/* Die 4 Innenformen (shape() & polygon()) */
+.heart {
+  --shape-color: #ef4444;
+  --inner-shape: shape(
+    from 50% 90%,
+    curve to 8% 36% with 22% 65% / 8% 52%,
+    curve to 31% 13% with 8% 22% / 18% 13%,
+    curve to 50% 24% with 39% 13% / 46% 17%,
+    curve to 69% 13% with 54% 17% / 61% 13%,
+    curve to 92% 36% with 82% 13% / 92% 22%,
+    curve to 50% 90% with 92% 52% / 78% 65%,
+    close
+  );
+}
+
+.starburst {
+  --shape-color: #f59e0b;
+  --inner-shape: polygon(
+    50% 2%, 61% 24%, 84% 16%, 76% 39%, 98% 50%, 76% 61%, 84% 84%, 61% 76%,
+    50% 98%, 39% 76%, 16% 84%, 24% 61%, 2% 50%, 24% 39%, 16% 16%, 39% 24%
+  );
+}
+
+.blossom {
+  --shape-color: #22c55e;
+  --inner-shape: shape(
+    from 50% 18%,
+    arc to 77.7% 34% of 16% cw,
+    arc to 77.7% 66% of 16% cw,
+    arc to 50% 82% of 16% cw,
+    arc to 22.3% 66% of 16% cw,
+    arc to 22.3% 34% of 16% cw,
+    arc to 50% 18% of 16% cw,
+    close
+  );
+}
+
+.sparkle {
+  --shape-color: #3b82f6;
+  --inner-shape: shape(
+    from 50% 4%,
+    curve to 96% 50% with 50% 50%,
+    curve to 50% 96% with 50% 50%,
+    curve to 4% 50% with 50% 50%,
+    curve to 50% 4% with 50% 50%,
+    close
+  );
+}
+
+/* Außenform rein per CSS :has() umschalten */
+.demo:has(input[value="inset"]:checked)   { --outer-shape: inset(0); }
+.demo:has(input[value="round"]:checked)   { --outer-shape: inset(0 round 22%); }
+.demo:has(input[value="polygon"]:checked) {
+  --outer-shape: polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%);
+}
+
+.controls {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+}
+
+.ctrl-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.24rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.71rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pill input {
+  margin: 0;
+  accent-color: #f59e0b;
+  cursor: pointer;
+}
+
+.pill:has(input:checked) {
+  border-color: #f59e0b;
+  background: light-dark(#fef3c7, #3b2a08);
+  color: light-dark(#92400e, #fde68a);
+  font-weight: 600;
+}
+
+.pill:has(input:focus-visible) {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.slider-row input[type="range"] {
+  inline-size: 100%;
+  accent-color: #f59e0b;
+  cursor: pointer;
+}
+
+.slider-row input[type="range"]:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.slider-row output {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-inline-size: 3.2ch;
+  text-align: end;
+}
+
+.readout {
+  display: block;
+  padding: 0.46rem 0.68rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.72rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}`,
+    html: `<div class="demo" id="bs-demo">
+  <div class="support-bar support-native">
+    ✓ Nativ aktiv: Dein Browser unterstützt <code>border-shape</code> — echte transparente Cutouts auf <code>border-box</code> &amp; <code>padding-box</code>.
+  </div>
+  <div class="support-bar support-fallback">
+    ⚠ Kein <code>border-shape</code> in diesem Browser — aktiv ist der <code>clip-path</code>-Fallback (Cutout-Fläche deckend statt transparent).
+  </div>
+
+  <div class="stage">
+    <div class="shape-card">
+      <div class="cutout heart" aria-hidden="true"></div>
+      <strong>Heart</strong>
+      <small>shape()</small>
+    </div>
+    <div class="shape-card">
+      <div class="cutout starburst" aria-hidden="true"></div>
+      <strong>Starburst</strong>
+      <small>polygon()</small>
+    </div>
+    <div class="shape-card">
+      <div class="cutout blossom" aria-hidden="true"></div>
+      <strong>Blossom</strong>
+      <small>shape()</small>
+    </div>
+    <div class="shape-card">
+      <div class="cutout sparkle" aria-hidden="true"></div>
+      <strong>Sparkle</strong>
+      <small>shape()</small>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-row">
+      <span class="ctrl-label">Außenform</span>
+      <div class="radio-group" role="radiogroup" aria-label="Außenform wählen">
+        <label class="pill"><input type="radio" name="outer" value="circle" checked>circle()</label>
+        <label class="pill"><input type="radio" name="outer" value="inset">inset(0)</label>
+        <label class="pill"><input type="radio" name="outer" value="round">inset(0 round 22%)</label>
+        <label class="pill"><input type="radio" name="outer" value="polygon">polygon(…)</label>
+        <label class="pill"><input type="radio" name="outer" value="single-x">1 Shape (X)</label>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <label class="ctrl-label" for="bw-range"><code>border-width</code></label>
+      <input id="bw-range" type="range" min="4" max="24" value="12" aria-valuetext="12px">
+      <output id="bw-out" for="bw-range">12px</output>
+    </div>
+
+    <code class="readout" id="bs-readout">border-shape: circle() &lt;inner-shape&gt;; border-width: 12px;</code>
+  </div>
+</div>
+
+<script>
+  const demo = document.getElementById('bs-demo');
+  const range = document.getElementById('bw-range');
+  const out = document.getElementById('bw-out');
+  const readout = document.getElementById('bs-readout');
+  const labels = {
+    circle: 'circle() <inner-shape>',
+    inset: 'inset(0) <inner-shape>',
+    round: 'inset(0 round 22%) <inner-shape>',
+    polygon: 'polygon(28% 0%, …) <inner-shape>',
+    'single-x': 'polygon(20% 0%, 0% 20%, …)'
+  };
+  const sync = () => {
+    const bw = range.value + 'px';
+    const mode = demo.querySelector('input[name="outer"]:checked')?.value || 'circle';
+    demo.style.setProperty('--cutout-border', bw);
+    range.setAttribute('aria-valuetext', bw);
+    out.textContent = bw;
+    readout.textContent = 'border-shape: ' + labels[mode] + '; border-width: ' + bw + ';';
+  };
+  range.addEventListener('input', sync);
+  demo.querySelectorAll('input[name="outer"]').forEach((r) => r.addEventListener('change', sync));
+</script>`
   }
 ];

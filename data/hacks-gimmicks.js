@@ -3771,5 +3771,290 @@ body { margin: 0; padding: 0 1.4rem; }
     </label>
   </div>
 </div>`
+  },
+  {
+    id: 'animated-gradients',
+    title: 'Animated Gradients — Glowing Rotating Blob (conic-gradient + blur)',
+    category: 'gimmicks',
+    source: 'hemant-dutta-animated-gradients',
+    sourceLink: {
+      label: 'Hemant Dutta · Animated Gradient Background (YouTube & GitHub)',
+      url: 'https://www.youtube.com/watch?v=DuQwzF6NPp8'
+    },
+    support: 'widely',
+    supportLabel: 'Baseline Widely',
+    oneliner: 'background: conic-gradient(from 0deg, #08f, #f60, #bbffa1, #4c00ff, #ab2666, #09f); animation: spinBlob 8s linear infinite;',
+    summary: 'Ein fließender, leuchtender Aurora-Hintergrund komplett ohne WebGL, Canvas oder JavaScript: Ein rotierender conic-gradient (.blob) wird im inneren Container rund ausgeschnitten (.blob-inner) und vom äußeren Wrapper mit starkem filter: blur() weichgezeichnet (.blob-outer). So verschmelzen die Farben GPU-beschleunigt zu einem organischen Licht-Blob.',
+    tip: 'Tipp: Deaktiviere unten „Blur aktiv“, um den Trick sofort zu entlarven — dahinter dreht sich eine simple runde conic-gradient-Scheibe! Original-Vorlage auf GitHub: https://github.com/HemantDutta/Components/tree/main/Vanilla%20JS/Glowing%20Rotating%20Blob',
+    tags: ['animated gradients', 'conic-gradient', 'glowing rotating blob', 'blob', 'aurora', 'blur', 'background', 'gimmicks', 'ohne js', 'hemant dutta'],
+    css: `:root {
+  --in-oklab: ;
+}
+
+@supports (background: conic-gradient(from 0deg in oklab, red, blue)) {
+  :root { --in-oklab: in oklab; }
+}
+
+body {
+  min-block-size: 100dvh;
+  padding: 0.85rem;
+  display: grid;
+}
+
+.demo {
+  --blob-blur: clamp(44px, 11vmin, 88px);
+  --blob-speed: 8s;
+  --blob-gradient: conic-gradient(
+    from 0deg var(--in-oklab),
+    #08f, #f60, #bbffa1, #4c00ff, #ab2666, #09f
+  );
+  display: grid;
+  grid-template-rows: minmax(235px, 1fr) auto;
+  gap: 0.65rem;
+}
+
+/* Bühne mit isoliertem Stacking-Context für den glühenden Hintergrund */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: #07080d;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 1. Äußerer Wrapper zeichnet den gesamten Blob extrem weich */
+.blob-outer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  filter: blur(var(--blob-blur));
+  transition: filter 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 2. Runder Clipping-Container schneidet den Verlauf als leuchtenden Orb zu */
+.blob-inner {
+  inline-size: min(84%, clamp(210px, 72vmin, 520px));
+  aspect-ratio: 1;
+  border-radius: calc(infinity * 1px);
+  overflow: hidden;
+  background: #fff;
+  transform: scale(0.84);
+}
+
+/* 3. Rotierender conic-gradient füllt die Scheibe über scale(2) ohne Ecken */
+.blob {
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--blob-gradient);
+  animation: spinBlob var(--blob-speed) linear infinite;
+}
+
+@keyframes spinBlob {
+  from { transform: rotate(0deg) scale(2); }
+  to   { transform: rotate(1turn) scale(2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation-play-state: paused; }
+}
+
+/* Kontraststarke Vordergrund-Karte über dem animierten Verlauf */
+.hero-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.9rem 1.35rem;
+  border-radius: 12px;
+  background: rgb(10 12 18 / 0.76);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #67e8f9;
+}
+
+.hero-card strong {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.hero-card small {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* Pure-CSS-Steuerung über :has() — 0 Zeilen JavaScript */
+.demo:not(:has(.toggle-blur:checked)) { --blob-blur: 0px; }
+.demo:has(.toggle-pause:checked) .blob { animation-play-state: paused; }
+
+.demo:has(input[name="pal"][value="aurora"]:checked) {
+  --blob-gradient: conic-gradient(
+    from 0deg var(--in-oklab),
+    #00f5d4, #00bbf9, #9b5de5, #f15bb5, #00f5d4
+  );
+}
+
+.demo:has(input[name="pal"][value="sunset"]:checked) {
+  --blob-gradient: conic-gradient(
+    from 0deg var(--in-oklab),
+    #ff006e, #fb5607, #ffbe0b, #8338ec, #ff006e
+  );
+}
+
+.demo:has(input[name="spd"][value="fast"]:checked) { --blob-speed: 3s; }
+.demo:has(input[name="spd"][value="slow"]:checked) { --blob-speed: 16s; }
+
+.controls {
+  display: grid;
+  gap: 0.48rem;
+  padding: 0.68rem 0.78rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+}
+
+.ctrl-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-inline-size: 56px;
+}
+
+.check-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-ctrl input,
+.pill input {
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.69rem;
+  cursor: pointer;
+}
+
+.pill:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  font-weight: 600;
+}
+
+.pill:has(input:focus-visible),
+.check-ctrl:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.ref-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.ref-links a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}`,
+    html: `<div class="demo">
+  <div class="stage">
+    <div class="blob-outer" aria-hidden="true">
+      <div class="blob-inner">
+        <div class="blob"></div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <span class="eyebrow">CSS Only · 0% JS</span>
+      <strong>Animated Gradients</strong>
+      <small>conic-gradient · rotate(1turn) · blur()</small>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="ctrl-row">
+      <label class="check-ctrl">
+        <input type="checkbox" class="toggle-blur" checked>
+        <span>Blur aktiv (Trick aufdecken)</span>
+      </label>
+      <label class="check-ctrl">
+        <input type="checkbox" class="toggle-pause">
+        <span>Animation pausieren</span>
+      </label>
+    </div>
+
+    <div class="ctrl-row">
+      <span class="ctrl-label">Palette</span>
+      <div class="radio-group" role="radiogroup" aria-label="Farbpalette wählen">
+        <label class="pill"><input type="radio" name="pal" value="original" checked>Original</label>
+        <label class="pill"><input type="radio" name="pal" value="aurora">Aurora</label>
+        <label class="pill"><input type="radio" name="pal" value="sunset">Sunset</label>
+      </div>
+    </div>
+
+    <div class="ctrl-row">
+      <span class="ctrl-label">Tempo</span>
+      <div class="radio-group" role="radiogroup" aria-label="Drehgeschwindigkeit wählen">
+        <label class="pill"><input type="radio" name="spd" value="normal" checked>8s</label>
+        <label class="pill"><input type="radio" name="spd" value="fast">3s</label>
+        <label class="pill"><input type="radio" name="spd" value="slow">16s</label>
+      </div>
+    </div>
+
+    <div class="ref-links">
+      <a href="https://github.com/HemantDutta/Components/tree/main/Vanilla%20JS/Glowing%20Rotating%20Blob" target="_blank" rel="noopener noreferrer">GitHub: Glowing Rotating Blob ↗</a>
+      <a href="https://www.youtube.com/watch?v=DuQwzF6NPp8" target="_blank" rel="noopener noreferrer">YouTube: Animated Gradient Background ↗</a>
+    </div>
+  </div>
+</div>`
   }
 ];

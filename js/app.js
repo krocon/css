@@ -1,7 +1,7 @@
-import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=49';
+import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=54';
 import { highlightCode } from './syntax.js?v=6';
-import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=39';
-import { createGradientStudio } from './gradient-generator.js?v=5';
+import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=43';
+import { createGradientStudio } from './gradient-generator.js?v=9';
 
 // ==========================================================================
 // LANGUAGE (German / English) — content is re-derived from the German source

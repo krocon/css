@@ -6,7 +6,7 @@
 export const CATEGORIES_EN = {
   layout: {
     label: 'Layout & Grid',
-    description: 'All 10 legendary one-line layouts plus subgrid, container queries, multiple columns & Grid Lanes.'
+    description: 'All 10 legendary one-line layouts plus subgrid, container queries, multiple columns, Grid Lanes, Gap Decorations & flex-wrap: balance.'
   },
   motion: {
     label: 'Animation & Motion',
@@ -30,7 +30,7 @@ export const CATEGORIES_EN = {
   },
   next: {
     label: 'Modern & Experimental',
-    description: 'The newest CSS features from the CSS2 video: corner-shape, shape(), random() & more.'
+    description: 'The newest CSS features: corner-shape, shape(), border-shape, progress(), random() & more.'
   },
   gimmicks: {
     label: 'Gimmicks',
@@ -243,6 +243,80 @@ export const HACKS_EN = {
       'Sucht sich automatisch die aktuell kürzeste Bahn.': 'Automatically picks whichever lane is currently shortest.',
       'Abschluss': 'Wrap-up',
       'Sauberes Progressive Enhancement per': 'Clean progressive enhancement with'
+    }
+  },
+  'css-gap': {
+    title: 'CSS Gap Decorations — Grid Gap Dividers (row-rule & column-rule)',
+    supportLabel: 'Chrome / Edge 149+ · Experimental',
+    warning: {
+      title: 'Warning — Experimental & Limited Browser Support!',
+      text: 'CSS Gap Decorations (row-rule, column-rule in Grid/Flex, rule-break, rule-inset, rule-overlap) are not Baseline yet: currently only Chrome 149+ and Edge 149+ ship native support — Firefox and Safari do not support them yet. Always guard production styles with @supports!',
+      linkLabel: 'Check browser support on Can I use (gap-decorations)',
+      url: 'https://caniuse.com/gap-decorations'
+    },
+    summary: 'Draws native divider lines directly inside the gaps of CSS Grid, Flexbox, and Multi-Column containers — with zero extra wrapper divs, pseudo-elements, or border hacks. Use row-rule, column-rule, rule-break, rule-inset, and rule-overlap to fine-tune intersections, spanning items, and paint order.',
+    tip: 'Tip: Test rule-break (normal, intersection, none), rule-overlap, line styles, gap, and rule-inset right on the left — and explore even more Grid, Flex, and Multi-Column combinations in the official Microsoft Edge Playground (https://microsoftedge.github.io/Demos/css-gap-decorations/playground.html)!',
+    text: {
+      '/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */': '/* Live feature check purely via CSS @supports (0 lines of JS) */',
+      '/* 1. Grid-Container mit nativen CSS Gap Decorations */': '/* 1. Grid container with native CSS Gap Decorations */',
+      '/* 2. Fallback für Browser ohne CSS Gap Decorations */': '/* 2. Fallback for browsers without CSS Gap Decorations */',
+      '/* Optionen rein per CSS :has() umschalten */': '/* Switch options purely with CSS :has() */',
+      '✓ Nativ aktiv: Dein Browser unterstützt': '✓ Native active: your browser supports',
+      'im Grid.': 'in Grid.',
+      '⚠ Keine nativen CSS Gap Decorations in diesem Browser — aktiv ist der Grid-Fallback mit Zellrahmen.': '⚠ No native CSS Gap Decorations in this browser — using the grid cell-border fallback.',
+      '1 Spalte': '1 col',
+      '02 · Feature-Banner': '02 · Feature Banner',
+      '03 · Spalte A': '03 · Col A',
+      'Kreuzung': 'Intersection',
+      '04 · Spalte B': '04 · Col B',
+      'Mitte': 'Center',
+      '05 · Spalte C': '05 · Col C',
+      'Rechts': 'Right',
+      '06 · Zusammenfassung': '06 · Summary',
+      '07 · Fazit': '07 · Wrap-up',
+      'rule-break wählen': 'Choose rule-break',
+      'Stil': 'Style',
+      'Linienstil wählen': 'Choose rule style',
+      'rule-overlap wählen': 'Choose rule-overlap',
+      'Interaktiver Playground:': 'Interactive playground:'
+    }
+  },
+  'flex-wrap-balance': {
+    title: 'flex-wrap: balance — Balanced Flex Lines Without Orphans',
+    supportLabel: 'Chrome / Edge 150+ · Experimental',
+    warning: {
+      title: 'Warning — Experimental & Limited Browser Support!',
+      text: 'flex-wrap: balance (CSS Flexbox Level 2) is not Baseline yet: currently only Chrome 150+ and Edge 150+ support balanced line wrapping natively — Safari and Firefox do not support it yet. Safe to adopt today as progressive enhancement by layering flex-wrap: wrap; right before it!',
+      linkLabel: 'Check browser support on Can I use (flex-wrap-balance)',
+      url: 'https://caniuse.com/flex-wrap-balance'
+    },
+    summary: 'End lonely orphan items on the last row: while classic flex-wrap: wrap packs each line greedily, flex-wrap: balance (CSS Flexbox Level 2) distributes items evenly across wrapped flex lines — ideal for tag clouds, filter pills, feature badges, and button groups.',
+    tip: 'Tip: Drag the width slider and toggle between tag pills and feature badges — flex-wrap: wrap repeatedly leaves single orphans (e.g. 4 + 1), while flex-wrap: balance evens rows out (3 + 2). Placing flex-wrap: wrap; directly above gives you zero-cost progressive enhancement in Safari & Firefox.',
+    text: {
+      '/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */': '/* Live feature check purely via CSS @supports (0 lines of JS) */',
+      '/* Vergleichsbühne — skaliert sauber über den Breiten-Slider */': '/* Comparison stage — scales cleanly via the width slider */',
+      '/* 1. Oben: Klassisches gieriges Wrapping */': '/* 1. Top: classic greedy wrapping */',
+      '/* 2. Unten: Progressive Enhancement mit flex-wrap: balance */': '/* 2. Bottom: progressive enhancement with flex-wrap: balance */',
+      '/* flex-wrap-Varianten rein per CSS :has() umschalten */': '/* Switch flex-wrap variants purely with CSS :has() */',
+      '/* justify-content rein per CSS :has() umschalten */': '/* Switch justify-content purely with CSS :has() */',
+      '/* Preset-Umschaltung: Tag-Pills vs. Feature-Badges */': '/* Preset toggle: tag pills vs. feature badges */',
+      '/* Interaktive Controls */': '/* Interactive controls */',
+      '✓ Nativ aktiv: Dein Browser unterstützt': '✓ Native active: your browser supports',
+      '— die untere Box verteilt Zeilen gleichmäßig ohne Waisen.': '— the lower box distributes lines evenly without orphans.',
+      '⚠ Kein': '⚠ No',
+      'in diesem Browser — aktiv ist der sichere': 'in this browser — using the safe',
+      '-Fallback (beide Boxen umbrechen identisch).': ' fallback (both boxes wrap identically).',
+      'Vorher: klassisches flex-wrap: wrap': 'Before: classic flex-wrap: wrap',
+      'Vorher · gierig (oft Waisen)': 'Before · greedy (often orphans)',
+      'Nachher: ausbalanciertes flex-wrap: balance': 'After: balanced flex-wrap: balance',
+      'Nachher · ausbalanciert': 'After · balanced',
+      'Breite': 'Width',
+      'Demo-Preset wählen': 'Choose demo preset',
+      'Tag-Pills': 'Tag pills',
+      'Feature-Badges': 'Feature badges',
+      'flex-wrap-Variante wählen': 'Choose flex-wrap variant',
+      'Ausrichtung': 'Alignment',
+      'justify-content wählen': 'Choose justify-content'
     }
   },
   'starting-style': {
@@ -877,6 +951,33 @@ export const HACKS_EN = {
       '✓ Gratis-Versand freigeschaltet!': '✓ Free shipping unlocked!'
     }
   },
+  'border-shape-two-shapes': {
+    title: 'border-shape — Two Shapes & Cutouts',
+    supportLabel: 'Chrome / Edge 147+ · Experimental',
+    warning: {
+      title: 'Warning — Experimental & Limited Browser Support!',
+      text: 'border-shape is not Baseline yet: currently only Chrome 147+ and Edge 147+ ship native support — Firefox and Safari do not support it yet. Guard production usage with @supports (e.g. a clip-path fallback)!',
+      linkLabel: 'Check browser support on Can I use (border-shape)',
+      url: 'https://caniuse.com/border-shape'
+    },
+    summary: 'Pass two shapes to border-shape and the border fills the entire region between the outer boundary (border-box) and the inner cutout (padding-box) — leaving the center genuinely transparent. With a single shape (such as the X polygon), the border strokes cleanly along the path without clip-path cutting off borders or shadows.',
+    tip: 'Tip: Switch the outer shape (circle(), inset(), polygon(), or 1 Shape X) and drag the border-width slider — because the second shape resolves against the padding-box, the inner cutout automatically scales with the border width!',
+    text: {
+      '/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */': '/* Live feature check purely via CSS @supports (0 lines of JS) */',
+      '/* 1. Zwei Formen: Außenform (border-box) + Innen-Cutout (padding-box) */': '/* 1. Two shapes: outer boundary (border-box) + inner cutout (padding-box) */',
+      '/* Einzelform-Modus (wie im Video-Editor): Rahmen direkt entlang des X-Pfads */': '/* Single-shape mode (as in the video editor): stroke directly along the X path */',
+      '/* 2. Progressives Fallback für Browser ohne border-shape via clip-path */': '/* 2. Progressive fallback for browsers without border-shape via clip-path */',
+      '/* Die 4 Innenformen (shape() & polygon()) */': '/* The 4 inner shapes (shape() & polygon()) */',
+      '/* Außenform rein per CSS :has() umschalten */': '/* Switch outer shape purely with CSS :has() */',
+      '✓ Nativ aktiv: Dein Browser unterstützt': '✓ Native active: your browser supports',
+      '— echte transparente Cutouts auf': '— true transparent cutouts on',
+      '⚠ Kein': '⚠ No',
+      'in diesem Browser — aktiv ist der': 'in this browser — using the',
+      '-Fallback (Cutout-Fläche deckend statt transparent).': ' fallback (cutout fill is solid instead of transparent).',
+      'Außenform': 'Outer shape',
+      'Außenform wählen': 'Choose outer shape'
+    }
+  },
   'holographic-effect': {
     title: 'Holographic Effect',
     summary: 'Creates a shimmering holographic ticket in pure CSS: a 3D tilt, a diagonal rainbow gradient and mix-blend-mode: color-dodge move in sync — 0 lines of JavaScript.',
@@ -1234,6 +1335,24 @@ export const HACKS_EN = {
       'Freigestellter roter Sportwagen zum Spiegeln per scale': 'Cutout crimson sports car ready to mirror via scale',
       'Horizontal spiegeln (': 'Flip horizontally (',
       'Vertikal kippen (': 'Flip vertically ('
+    }
+  },
+  'animated-gradients': {
+    title: 'Animated Gradients — Glowing Rotating Blob (conic-gradient + blur)',
+    summary: 'A flowing, glowing aurora background with zero WebGL, Canvas, or JavaScript: a spinning conic-gradient (.blob) is clipped into a circle by an inner wrapper (.blob-inner) and heavily blurred by an outer wrapper (.blob-outer). The colors melt together GPU-accelerated into an organic luminous blob.',
+    tip: 'Tip: Uncheck “Blur active” below to expose the secret instantly — behind the glow it is just a spinning circular conic-gradient! Original GitHub reference: https://github.com/HemantDutta/Components/tree/main/Vanilla%20JS/Glowing%20Rotating%20Blob',
+    text: {
+      '/* Bühne mit isoliertem Stacking-Context für den glühenden Hintergrund */': '/* Stage with isolated stacking context for the glowing backdrop */',
+      '/* 1. Äußerer Wrapper zeichnet den gesamten Blob extrem weich */': '/* 1. Outer wrapper heavily blurs the whole blob */',
+      '/* 2. Runder Clipping-Container schneidet den Verlauf als leuchtenden Orb zu */': '/* 2. Circular clipping container masks the gradient into a glowing orb */',
+      '/* 3. Rotierender conic-gradient füllt die Scheibe über scale(2) ohne Ecken */': '/* 3. Spinning conic-gradient fills the disc via scale(2) with no corners */',
+      '/* Kontraststarke Vordergrund-Karte über dem animierten Verlauf */': '/* High-contrast foreground card over the animated gradient */',
+      '/* Pure-CSS-Steuerung über :has() — 0 Zeilen JavaScript */': '/* Pure-CSS controls via :has() — 0 lines of JavaScript */',
+      'Blur aktiv (Trick aufdecken)': 'Blur active (reveal the trick)',
+      'Animation pausieren': 'Pause animation',
+      'Farbpalette wählen': 'Choose color palette',
+      'Tempo': 'Speed',
+      'Drehgeschwindigkeit wählen': 'Choose rotation speed'
     }
   },
   'neu-surfaces-flat-convex-concave': {

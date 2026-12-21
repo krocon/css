@@ -1,8 +1,8 @@
 import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=56';
 import { highlightCode } from './syntax.js?v=7';
-import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=47';
-import { createGradientStudio } from './gradient-generator.js?v=13';
-import { createLayoutOverview } from './layout-overview.js?v=2';
+import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=48';
+import { createGradientStudio } from './gradient-generator.js?v=14';
+import { CATEGORY_OVERVIEWS, OVERVIEW_BY_ID, createCategoryOverview } from './category-overview.js?v=1';
 
 // ==========================================================================
 // LANGUAGE (German / English) — content is re-derived from the German source
@@ -738,17 +738,17 @@ function renderTocSidebar() {
   if (q.length > 0) {
     const exactCode = q.match(/^#?([a-z]\d+)$/i)?.[1]?.toLowerCase() || null;
     const terms = q.split(/\s+/);
-    const hasLayoutCat = orderedItems.some((i) => i.cat.id === 'layout');
-    const layoutOverviewMatches =
-      hasLayoutCat &&
-      (exactCode
-        ? exactCode === 'a0'
-        : terms.every((term) =>
-            `a0 #a0 ${t('layoutOverviewToc')} layout grid übersicht overview thumbs vorschau`
-              .toLowerCase()
-              .includes(term)
-          ));
-    const hasGradientsCat = orderedItems.some((i) => i.cat.id === 'gradients');
+    const presentCats = new Set(orderedItems.map((i) => i.cat.id));
+    const overviewMatches = [];
+    for (const cat of CATEGORIES) {
+      const cfg = CATEGORY_OVERVIEWS[cat.id];
+      if (!cfg || !presentCats.has(cat.id)) continue;
+      const codeLower = cfg.code.toLowerCase();
+      const hay = `${codeLower} #${codeLower} ${t(cfg.tocKey)} ${cfg.searchKeywords}`.toLowerCase();
+      const hit = exactCode ? exactCode === codeLower : terms.every((term) => hay.includes(term));
+      if (hit) overviewMatches.push(cfg);
+    }
+    const hasGradientsCat = presentCats.has('gradients');
     const studioMatches =
       hasGradientsCat &&
       (exactCode
@@ -766,7 +766,7 @@ function renderTocSidebar() {
       return terms.every((t) => hay.includes(t));
     });
 
-    if (!layoutOverviewMatches && !studioMatches && matches.length === 0) {
+    if (overviewMatches.length === 0 && !studioMatches && matches.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'toc-empty';
       empty.textContent = t('tocEmpty');
@@ -774,12 +774,12 @@ function renderTocSidebar() {
       return;
     }
 
-    if (layoutOverviewMatches) {
+    for (const cfg of overviewMatches) {
       const link = document.createElement('a');
       link.className = 'toc-link';
-      link.href = '#layout-overview';
-      link.textContent = `A0. ${t('layoutOverviewToc')}`;
-      if (state.activeHackId === 'layout-overview') link.classList.add('is-active');
+      link.href = `#${cfg.id}`;
+      link.textContent = `${cfg.code}. ${t(cfg.tocKey)}`;
+      if (state.activeHackId === cfg.id) link.classList.add('is-active');
       el.tocList.appendChild(link);
     }
 
@@ -807,8 +807,8 @@ function renderTocSidebar() {
 
   // ACCORDION MODE when sidebar filter is empty (only 1 category open -> no scrollbar!)
   let activeCatId = null;
-  if (state.activeHackId === 'layout-overview') {
-    activeCatId = 'layout';
+  if (OVERVIEW_BY_ID.has(state.activeHackId)) {
+    activeCatId = OVERVIEW_BY_ID.get(state.activeHackId).categoryId;
   } else if (state.activeHackId === 'gradient-studio') {
     activeCatId = 'gradients';
   } else if (state.activeHackId) {
@@ -839,12 +839,13 @@ function renderTocSidebar() {
 
     const wrap = document.createElement('div');
     wrap.className = 'toc-accordion-items';
-    if (cat.id === 'layout') {
+    const overviewCfg = CATEGORY_OVERVIEWS[cat.id];
+    if (overviewCfg) {
       const overviewLink = document.createElement('a');
       overviewLink.className = 'toc-link';
-      overviewLink.href = '#layout-overview';
-      overviewLink.textContent = `A0. ${t('layoutOverviewToc')}`;
-      if (state.activeHackId === 'layout-overview') overviewLink.classList.add('is-active');
+      overviewLink.href = `#${overviewCfg.id}`;
+      overviewLink.textContent = `${overviewCfg.code}. ${t(overviewCfg.tocKey)}`;
+      if (state.activeHackId === overviewCfg.id) overviewLink.classList.add('is-active');
       wrap.appendChild(overviewLink);
     }
     if (cat.id === 'gradients') {
@@ -900,7 +901,7 @@ function setupTocScrollSpy() {
     { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
   );
 
-  el.hacksContainer.querySelectorAll('.hack-card, #layout-overview, #gradient-studio').forEach((card) => {
+  el.hacksContainer.querySelectorAll('.hack-card, .layout-overview, #gradient-studio').forEach((card) => {
     tocSpyObserver.observe(card);
   });
 }
@@ -983,8 +984,9 @@ function applyFiltersAndRender() {
       </div>
     `;
 
-    if (cat.id === 'layout') {
-      section.appendChild(createLayoutOverview({ items, getHackCodeStr }));
+    if (CATEGORY_OVERVIEWS[cat.id]) {
+      const overviewEl = createCategoryOverview({ categoryId: cat.id, items, getHackCodeStr });
+      if (overviewEl) section.appendChild(overviewEl);
     }
 
     if (cat.id === 'gradients') {
@@ -1377,10 +1379,10 @@ bindEvents();
 initScrollProgressFallback();
 applyFiltersAndRender();
 
-// Support deep-link to a specific hack, layout overview, or gradient studio on load
+// Support deep-link to a specific hack, category overview, or gradient studio on load
 if (
   location.hash.startsWith('#hack-') ||
-  location.hash === '#layout-overview' ||
+  OVERVIEW_BY_ID.has(location.hash.slice(1)) ||
   location.hash === '#gradient-studio'
 ) {
   const target = document.querySelector(location.hash);

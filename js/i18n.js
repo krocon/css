@@ -136,6 +136,34 @@ const UI = {
     'Every layout recipe at a glance: click any thumbnail to jump straight to its live playground.'
   ],
   layoutOverviewCount: ['{n} Layouts · Schnell-Sprung', '{n} layouts · Quick jump'],
+  uiOverviewToc: ['UI ohne JS Übersicht', 'Zero-JS UI Overview'],
+  uiOverviewTitle: ['UI ohne JavaScript — Visuelle Übersicht', 'Zero-JS UI — Visual Overview'],
+  uiOverviewLead: [
+    'Alle nativen UI-Komponenten auf einen Blick: Klicke ein Vorschaubild, um direkt zur Live-Demo zu springen.',
+    'Every native UI component at a glance: click any thumbnail to jump straight to its live playground.'
+  ],
+  uiOverviewCount: ['{n} UI-Demos · Schnell-Sprung', '{n} UI demos · Quick jump'],
+  nextOverviewToc: ['Modern & Experimental Übersicht', 'Modern & Experimental Overview'],
+  nextOverviewTitle: ['Modern & Experimental — Visuelle Übersicht', 'Modern & Experimental — Visual Overview'],
+  nextOverviewLead: [
+    'Alle neuesten CSS-Features auf einen Blick: Klicke ein Vorschaubild, um direkt zur Live-Demo zu springen.',
+    'Every cutting-edge CSS feature at a glance: click any thumbnail to jump straight to its live playground.'
+  ],
+  nextOverviewCount: ['{n} Features · Schnell-Sprung', '{n} features · Quick jump'],
+  gimmicksOverviewToc: ['Gimmicks Übersicht', 'Gimmicks Overview'],
+  gimmicksOverviewTitle: ['Gimmicks — Visuelle Übersicht', 'Gimmicks — Visual Overview'],
+  gimmicksOverviewLead: [
+    'Alle CSS-Showstopper & Effekte auf einen Blick: Klicke ein Vorschaubild, um direkt zur Live-Demo zu springen.',
+    'Every CSS showstopper & effect at a glance: click any thumbnail to jump straight to its live playground.'
+  ],
+  gimmicksOverviewCount: ['{n} Gimmicks · Schnell-Sprung', '{n} gimmicks · Quick jump'],
+  neumorphismOverviewToc: ['Neumorphism Übersicht', 'Neumorphism Overview'],
+  neumorphismOverviewTitle: ['Neumorphism — Visuelle Übersicht', 'Neumorphism — Visual Overview'],
+  neumorphismOverviewLead: [
+    'Alle Soft-UI-Komponenten auf einen Blick: Klicke ein Vorschaubild, um direkt zur Live-Demo zu springen.',
+    'Every Soft-UI component at a glance: click any thumbnail to jump straight to its live playground.'
+  ],
+  neumorphismOverviewCount: ['{n} Soft-UI Demos · Schnell-Sprung', '{n} Soft-UI demos · Quick jump'],
   gradTocLabel: ['CSS-Variablen Gradient-Generator', 'CSS Variables Gradient Generator'],
   gradTitle: ['Moderner CSS-Variablen Gradient-Generator', 'Modern CSS Variables Gradient Generator'],
   gradLead: [

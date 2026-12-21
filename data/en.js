@@ -10,7 +10,7 @@ export const CATEGORIES_EN = {
   },
   motion: {
     label: 'Animation & Motion',
-    description: 'Scroll timelines, @starting-style, @property, sibling-index() & 60fps effects.'
+    description: 'Scroll timelines, scroll-state queries, @starting-style, @property, sibling-index() & 60fps effects.'
   },
   colors: {
     label: 'Color & Theming',
@@ -22,7 +22,7 @@ export const CATEGORIES_EN = {
   },
   ui: {
     label: 'UI without JavaScript',
-    description: 'Accordions, popovers, dialogs, focusgroup toolbars, auto-grow textareas & smart validation.'
+    description: 'Accordions, popovers, dialogs, customizable <select>, CSS carousels, focusgroup & smart validation.'
   },
   selectors: {
     label: 'Selectors & Architecture',
@@ -30,7 +30,7 @@ export const CATEGORIES_EN = {
   },
   next: {
     label: 'Modern & Experimental',
-    description: 'The newest CSS features: corner-shape, shape(), border-shape, progress(), random() & more.'
+    description: 'The newest CSS features: corner-shape, shape(), border-shape, attr(), if(), @function, :navigation-source & more.'
   },
   gimmicks: {
     label: 'Gimmicks',
@@ -405,6 +405,46 @@ export const HACKS_EN = {
       'Scrolle hoch und runter — die Bewegung folgt direkt deinem Finger.': 'Scroll up and down — motion scrubs smoothly with your scroll position.',
       '04 · 0 Zeilen JavaScript': '04 · 0 lines of JavaScript',
       'Komplett barrierefrei geschützt durch prefers-reduced-motion.': 'Safely gated behind prefers-reduced-motion for accessibility.'
+    }
+  },
+  'scroll-state-queries': {
+    title: 'Scroll-State Queries (container-type: scroll-state)',
+    supportLabel: 'Chrome / Edge 133+ · Experimental',
+    warning: {
+      title: 'Notice — Limited Browser Support',
+      text: 'Scroll-state queries (container-type: scroll-state) are not Baseline yet: currently Chrome 133+ and Edge 133+ support stuck, snapped, and scrollable natively (scrolled from 144+) — Firefox and Safari do not support them yet. Use as progressive enhancement and guard with @supports!',
+      linkLabel: 'Check browser support on MDN (scroll-state)',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Conditional_rules/Container_scroll-state_queries'
+    },
+    summary: 'Instead of IntersectionObserver and scroll listeners, container-type: scroll-state natively detects when a sticky element is pinned (stuck: top) and which directions still have scrollable overflow (scrollable: top / bottom). Edge shadows and sticky-header styling switch purely via @container — 0 lines of JavaScript.',
+    tip: 'Tip: Always pair container-type: scroll-state with a container-name on the sticky element (for stuck) or scroller (for scrollable) and style its descendants — a container cannot query itself! overflow-anchor: none prevents flickering when styles change.',
+    text: {
+      '/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */': '/* Live feature check purely via CSS @supports (0 lines of JS) */',
+      '/* 1. Scroller als benannter scroll-state Container (für scrollable) */': '/* 1. Scroller as named scroll-state container (for scrollable) */',
+      '/* Rand-Schatten per ::before / ::after ohne Extra-Markup */': '/* Edge shadows via ::before / ::after with zero extra markup */',
+      '/* Fallback-Schatten via Scroll-Timeline in Browsern ohne scroll-state */': '/* Fallback shadows via scroll timeline in browsers without scroll-state */',
+      '/* 2. Sticky-Wrapper als zweiter benannter Container (für stuck: top) */': '/* 2. Sticky wrapper as a second named container (for stuck: top) */',
+      '/* Gestylt wird stets das KIND (.sticky-bar), nicht der Container selbst */': '/* Always style the CHILD (.sticky-bar), never the container itself */',
+      '/* Reagiert live, sobald .sticky-wrap oben angepinnt ist */': '/* Reacts live as soon as .sticky-wrap pins to the top */',
+      '/* Reagiert live auf scrollbare Richtungen des äußeren Containers */': '/* Reacts live to scrollable directions of the outer container */',
+      '✓ Nativ aktiv: Dein Browser unterstützt': '✓ Native active: your browser supports',
+      '— Header &amp; Badges reagieren ohne JavaScript.': '— header &amp; badges react with zero JavaScript.',
+      '⚠ Kein': '⚠ No',
+      'in diesem Browser — der Header bleibt sticky, aber Zustands-Badges werden nicht umgeschaltet.': 'in this browser — the header stays sticky, but state badges do not toggle.',
+      'Scroll-State Demo-Bereich': 'Scroll-state demo area',
+      '↓ Nach unten scrollen, bis der Balken oben einrastet und bis zum Ende durchläuft.': '↓ Scroll down until the header pins at the top and all the way to the bottom.',
+      '01 · Benannte Container': '01 · Named containers',
+      'meldet': 'reports',
+      '— ohne Kollision.': '— without collision.',
+      '02 · Rand-Schatten per Pseudo-Element': '02 · Edge shadows via pseudo-elements',
+      'und': 'and',
+      'fragen ihren eigenen Scroller direkt per': 'query their own scroller directly via',
+      'ab.': '.',
+      '03 · Kein Flackern beim Einrasten': '03 · Zero flicker on pin',
+      'am Elternelement verhindert Scroll-Sprünge bei Stilwechseln.': 'on the parent prevents scroll jumps during style transitions.',
+      '04 · Ende erreicht': '04 · Bottom reached',
+      'Ganz unten erlischt': 'At the bottom,',
+      'samt unterem Rand-Schatten automatisch.': 'and the bottom edge shadow fade out automatically.'
     }
   },
   'color-mix-palette': {
@@ -830,6 +870,76 @@ export const HACKS_EN = {
       'Formatierung zurückgesetzt': 'Formatting cleared'
     }
   },
+  'customizable-select': {
+    title: 'Customizable <select> (appearance: base-select)',
+    supportLabel: 'Chrome / Edge 135+ · Safari 27+',
+    warning: {
+      title: 'Notice — Not Yet in All Browsers',
+      text: 'Customizable <select> (appearance: base-select, ::picker(select) & <selectedcontent>) works natively in Chrome 135+, Edge 135+, and Safari 27+ — not yet in Firefox. Unsupported browsers degrade cleanly and automatically to the native OS dropdown.',
+      linkLabel: 'Check browser support on Can I use (base-select)',
+      url: 'https://caniuse.com/mdn-css_properties_appearance_base-select'
+    },
+    summary: 'Setting appearance: base-select on both <select> and ::picker(select) unlocks full CSS styling of a native dropdown — complete with SVG icons, descriptions, custom ::picker-icon arrow, and an animated top-layer menu — while keeping full keyboard navigation, form submission, and accessibility. <selectedcontent> automatically mirrors the active option into the button.',
+    tip: 'Tip: Always apply appearance: base-select to BOTH select and select::picker(select)! Use selectedcontent .opt-desc { display: none; } to keep the closed button compact while showing full descriptions inside the dropdown.',
+    text: {
+      '/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */': '/* Live feature check purely via CSS @supports (0 lines of JS) */',
+      '/* 1. Opt-in auf BOTH: <select> UND ::picker(select) */': '/* 1. Opt in on BOTH <select> AND ::picker(select) */',
+      '/* Eigenen Dropdown-Pfeil drehen, wenn offen */': '/* Rotate custom dropdown arrow while open */',
+      '/* Im geschlossenen Button nur Icon + Titel zeigen */': '/* Show only icon + title inside the closed button */',
+      '/* 2. Top-Layer-Menü mit Anchor Sizing & @starting-style */': '/* 2. Top-layer picker with anchor sizing & @starting-style */',
+      '/* 3. Reiche HTML-Optionen inkl. eigenem Checkmark */': '/* 3. Rich HTML options including a custom checkmark */',
+      '✓ Nativ aktiv:': '✓ Native active:',
+      'laufen ohne JS.': 'run with zero JS.',
+      '⚠ Kein': '⚠ No',
+      'in diesem Browser — aktiv ist der barrierefreie System-': 'in this browser — falling back to the accessible native OS',
+      '-Fallback.': ' control.',
+      'Workspace-Tarif wählen': 'Choose workspace plan',
+      'Kostenlos · Bis 3 Projekte': 'Free · Up to 3 projects',
+      'Unbegrenzte Demos &amp; Live-Sync': 'Unlimited demos &amp; live sync',
+      'Design-System-Tokens &amp; Rollen': 'Design system tokens &amp; roles',
+      'SSO, Audit-Logs &amp; SLA': 'SSO, audit logs &amp; SLA'
+    }
+  },
+  'css-carousel-markers': {
+    title: 'CSS Carousel (::scroll-button() & ::scroll-marker)',
+    supportLabel: 'Chrome / Edge 135+ · Experimental',
+    warning: {
+      title: 'Notice — Experimental & Chromium-Only',
+      text: 'The CSS carousel pseudo-elements ::scroll-button(), ::scroll-marker, ::scroll-marker-group, and :target-current currently work only in Chrome 135+ and Edge 135+ (not yet Firefox or Safari). The scroll-snap track stays natively scrollable everywhere; for cross-browser production, standard HTML <button> controls remain recommended for now.',
+      linkLabel: 'Check browser support on Can I use (::scroll-marker)',
+      url: 'https://caniuse.com/mdn-css_selectors_scroll-marker'
+    },
+    summary: 'From a plain <ul> list, the browser builds a complete carousel using ::scroll-button(), ::scroll-marker, and ::scroll-marker-group — including automatic :disabled button states at the edges, clickable pagination markers, and :target-current highlighting with zero JavaScript.',
+    tip: 'Tip: Always supply accessible alt text on ::scroll-button() via content: "›" / "Next slide"! And style :target-current using both shape/width (pill expansion) and color so the active marker never relies on color alone.',
+    text: {
+      '/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */': '/* Live feature check purely via CSS @supports (0 lines of JS) */',
+      '/* 1. Scroll-Snap-Track + Anker + Marker-Gruppe darunter */': '/* 1. Scroll-snap track + anchor + marker group below */',
+      '/* 2. Native Vor/Zurück-Buttons via ::scroll-button() + Anchor Positioning */': '/* 2. Native prev/next buttons via ::scroll-button() + Anchor Positioning */',
+      '/* Am Anfang/Ende deaktiviert der Browser den Button automatisch */': '/* Browser automatically disables buttons at either end */',
+      '/* 3. Marker-Leiste via ::scroll-marker-group */': '/* 3. Marker bar via ::scroll-marker-group */',
+      '/* 4. Einzelne Navigationspunkte inkl. ≥24px Zielgröße */': '/* 4. Individual dot markers with ≥24px touch target */',
+      '/* Aktiver Punkt: Farbe UND verbreiterte Pill-Form (WCAG 1.4.1) */': '/* Active marker: color AND expanded pill width (WCAG 1.4.1) */',
+      '✓ Nativ aktiv:': '✓ Native active:',
+      'steuern das Karussell ohne JS.': 'drive the carousel with zero JS.',
+      '⚠ Keine CSS-Karussell-Pseudoelemente in diesem Browser — horizontal wischen oder scrollen funktioniert weiterhin nativ.': '⚠ No CSS carousel pseudo-elements in this browser — horizontal swiping and scrolling still work natively.',
+      'CSS-Karussell Showcase': 'CSS carousel showcase',
+      '1 von 4': '1 of 4',
+      '2 von 4': '2 of 4',
+      '3 von 4': '3 of 4',
+      '4 von 4': '4 of 4',
+      'Pfeil-Buttons entstehen direkt aus': 'Arrow buttons are generated directly from',
+      'und sperren sich am Rand selbst.': 'and disable themselves at either end.',
+      'Automatische Marker': 'Automatic markers',
+      'Jedes': 'Each',
+      'erzeugt seinen eigenen': 'generates its own',
+      'in der': 'inside',
+      'Live-Status via :target-current': 'Live state via :target-current',
+      'Der aktive Marker wächst automatisch zur Akzent-Pill — synchron zu Klicks, Swipe &amp; Pfeiltasten.': 'The active marker automatically expands into an accent pill — synced to clicks, swipes &amp; arrow keys.',
+      'Sauberes Anchor Positioning': 'Clean Anchor Positioning',
+      'Die Scroll-Buttons heften sich per': 'Scroll buttons anchor themselves via',
+      'exakt an den Rand der Spur.': 'neatly to the edges of the track.'
+    }
+  },
   'has-parent-selector': {
     title: ':has() — The Parent Selector',
     summary: 'The biggest CSS game changer in years: style a parent based on the state or content of its children — without JS classes.',
@@ -976,6 +1086,122 @@ export const HACKS_EN = {
       '-Fallback (Cutout-Fläche deckend statt transparent).': ' fallback (cutout fill is solid instead of transparent).',
       'Außenform': 'Outer shape',
       'Außenform wählen': 'Choose outer shape'
+    }
+  },
+  'typed-attr-function': {
+    title: 'Typed attr() — HTML Attributes as CSS Types',
+    supportLabel: 'Baseline Newly · 2026',
+    summary: 'Historically attr() only worked as a string inside content. Upgraded typed attr() parses HTML attributes directly into real CSS data types like type(<color>), type(<percentage>), type(<length>), or type(<integer>) — on any CSS property, with zero inline styles and built-in fallback values when attributes are missing or invalid.',
+    tip: 'Tip: Change color, progress, or radius below — the script only mutates HTML data-* attributes (zero inline style="…"), and card 3 demonstrates automatic type fallback when data-color="invalid"!',
+    text: {
+      '/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */': '/* Live feature check purely via CSS @supports (0 lines of JS) */',
+      '/* 1. Typisiertes attr(): Farbe, Radius & Prozent direkt aus data-*-Attributen */': '/* 1. Typed attr(): color, radius & percentage straight from data-* attributes */',
+      '/* Klassisches String-attr() ergänzt das Prozent-Label automatisch */': '/* Classic string attr() appends the percentage readout automatically */',
+      '/* Interaktive Attribute-Steuerung für Karte 1 */': '/* Interactive attribute controls for card 1 */',
+      '✓ Nativ aktiv:': '✓ Native active:',
+      'liest HTML-Attribute typsicher aus.': 'parses HTML attributes with type safety.',
+      '⚠ Kein typisiertes': '⚠ No typed',
+      'in diesem Browser — Karten zeigen den statischen CSS-Fallback.': 'in this browser — cards display the static CSS fallback.',
+      '(editierbare data-Attribute)': '(editable data attributes)',
+      'Sky-Metrik': 'Sky metric',
+      'Typ-Fallback': 'Type fallback',
+      'data-color="ungültig" → #10b981': 'data-color="invalid" → #10b981',
+      'data-color wählen': 'Choose data-color',
+      'Violett #8514f5': 'Violet #8514f5'
+    }
+  },
+  'css-if-function': {
+    title: 'Conditional if() Directly Inside CSS Values',
+    supportLabel: 'Chrome / Edge 137+ · Experimental',
+    warning: {
+      title: 'Notice — Experimental & Limited Browser Support',
+      text: 'The native CSS if() function (with style(), media(), and supports()) is currently supported only in Chrome 137+ and Edge 137+ — Firefox and Safari do not support it yet. Always place a standard fallback declaration right before it or guard with @supports!',
+      linkLabel: 'Check browser support on Can I use (CSS if())',
+      url: 'https://caniuse.com/wf-css-if'
+    },
+    summary: 'if() brings inline conditional logic straight into individual CSS property values via style() (custom-property queries on the element itself), media() (inline viewport/device queries), and supports() (inline feature checks) — replacing sprawling variant class blocks and repeated media queries.',
+    tip: 'Tip: Toggle status and density above — the radios only change --state and --density! Also resize the preview width (S / M / 100%) to watch the inline if(media(width > 420px): …) switch columns live.',
+    text: {
+      '/* Status & Dichte rein per :has() als Custom Properties setzen (0 Zeilen JS) */': '/* Set status & density purely via :has() custom properties (0 lines of JS) */',
+      '/* Live-Feature-Check rein per CSS @supports */': '/* Live feature check purely via CSS @supports */',
+      '/* 1. Alle Varianten inline per CSS if() — mit regulärem Fallback davor */': '/* 1. All variants inline via CSS if() — with standard fallbacks beforehand */',
+      '/* 2. Inline media()-Query wechselt Spalten & Ausrichtung ab 420px */': '/* 2. Inline media() query switches columns & alignment above 420px */',
+      '/* 3. Inline style()-Query steuert Dichte */': '/* 3. Inline style() query controls density */',
+      '/* 4. Inline supports()-Query wählt OKLCH mit sRGB-Fallback in 1 Zeile */': '/* 4. Inline supports() query picks OKLCH with sRGB fallback in 1 line */',
+      '✓ Nativ aktiv:': '✓ Native active:',
+      'berechnen alle Styles inline.': 'compute every style inline.',
+      '⚠ Kein CSS': '⚠ No CSS',
+      'in diesem Browser — die Karte zeigt die regulären Fallback-Deklarationen.': 'in this browser — the card renders the standard fallback declarations.',
+      'Status wählen': 'Choose status',
+      'Dichte wählen': 'Choose density',
+      'System-Statuskarte': 'System status card',
+      'Farbe, Rahmenstil, Padding &amp; Spalten-Layout werden ohne zusätzliche Klassen direkt per': 'Color, border style, padding &amp; column layout resolve without extra classes via',
+      'aufgelöst.': '.'
+    }
+  },
+  'css-custom-function': {
+    title: 'Custom CSS Functions (@function)',
+    supportLabel: 'Chrome / Edge 139+ · Experimental',
+    warning: {
+      title: 'Notice — Experimental & Limited Browser Support',
+      text: 'Custom CSS functions (@function … returns … { result: …; }) are currently available natively only in Chrome 139+ and Edge 139+ — Firefox and Safari do not ship stable support yet. Always provide a standard fallback declaration right before each function call!',
+      linkLabel: 'Check browser support on MDN (@function)',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function'
+    },
+    summary: 'With @function you define reusable, typed helper functions right in native CSS — complete with default parameter values, result returns, and even @media rules inside the function body. Gradients, surface tints, and responsive grids stay cleanly DRY without a preprocessor.',
+    tip: 'Tip: Switch the color palette above or resize the preview width (S / M / 100%): --brand-grad() computes the OKLAB gradient, --tint() produces 3 stepped surfaces from one base color, and --auto-cols(3) switches from 1 to 3 columns via @media inside @function!',
+    text: {
+      '/* 1. Typisierte Farb-Abstufung mit Standardwert (--p: 16%) */': '/* 1. Typed color tint with default parameter (--p: 16%) */',
+      '/* 2. Wiederverwendbarer OKLAB-Verlauf mit Default-Winkel */': '/* 2. Reusable OKLAB gradient with default angle */',
+      '/* 3. Responsive Grid-Vorlage: Default zuerst, @media überschreibt per Kaskade */': '/* 3. Responsive grid template: default first, @media overrides via cascade */',
+      '/* Paletten rein per :has() umschalten (0 Zeilen JS) */': '/* Switch palettes purely via :has() (0 lines of JS) */',
+      '/* Live-Feature-Check per Property-Value-Syntax (wie von MDN/Specs empfohlen) */': '/* Live feature check via property-value syntax (as recommended by MDN/specs) */',
+      '/* Fallback vor dem @function-Aufruf */': '/* Fallback before calling @function */',
+      '/* Fallback + @function mit @media-Logik */': '/* Fallback + @function with @media logic */',
+      '✓ Nativ aktiv:': '✓ Native active:',
+      'laufen direkt über CSS': 'run natively via CSS',
+      '⚠ Kein': '⚠ No',
+      'in diesem Browser — aktiv sind die vorangestellten Fallback-Werte.': 'in this browser — using the preceding fallback values.',
+      'Farbpalette wählen': 'Choose color palette',
+      'OKLAB-Verlauf aus @function': 'OKLAB gradient from @function',
+      'Subtil (10%)': 'Subtle (10%)',
+      'Akzent (26%)': 'Accent (26%)'
+    }
+  },
+  'css-navigation-source': {
+    title: ':navigation-source — Style the Active Navigation Trigger',
+    supportLabel: 'Chrome / Edge 156+ · Experimental',
+    warning: {
+      title: 'Notice — Experimental & Very Recent Browser Support',
+      text: 'The :navigation-source pseudo-class (CSS Navigation Module) is natively supported starting in Chrome 156+ and Edge 156+ — older Chromium releases, Firefox, and Safari do not support it yet. This demo automatically falls back to [data-nav-source] so you can still try the loading state and view transition right away.',
+      linkLabel: 'Open CSS Wrapped 2026: :navigation-source',
+      url: 'https://chrome.dev/css-wrapped-2026/#css-navigation-source'
+    },
+    summary: 'While a navigation is in flight, :navigation-source matches the exact element (<a>, <button>, <form>) that initiated it — staying active for the full duration unlike :active. That enables instant loading feedback and targeted view transitions without manual click-tracking JavaScript.',
+    tip: 'Tip: Click any of the three cards! During the simulated 650 ms navigation the clicked card stays marked as the navigation source (with a spinner) before its thumbnail morphs smoothly into the detail view via a View Transition.',
+    text: {
+      '/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */': '/* Live feature check purely via CSS @supports (0 lines of JS) */',
+      '/* Lade-Badge auf der Karte (standardmäßig versteckt) */': '/* Loading badge on the card (hidden by default) */',
+      '/* 1. NATIV (Chrome / Edge 156+): stylt aktiven Link & verknüpft View Transition */': '/* 1. NATIVE (Chrome / Edge 156+): styles active link & links View Transition */',
+      '/* 2. Progressiver Fallback für Browser < Chrome 156 (und Sandbox-Iframes) */': '/* 2. Progressive fallback for browsers < Chrome 156 (and sandboxed iframes) */',
+      '/* Detailansicht als Ziel der View Transition */': '/* Detail view as the View Transition target */',
+      '/* Echte Navigation API nutzen, sobald intercept verfügbar ist (aktiviert natives :navigation-source!) */': '/* Use the real Navigation API when intercept is available (activates native :navigation-source!) */',
+      '/* Fallback für Umgebungen ohne Navigation-API-Intercept (z. B. Sandbox-Iframe) */': '/* Fallback for environments without Navigation API intercept (e.g. sandboxed iframe) */',
+      '✓ Nativ aktiv:': '✓ Native active:',
+      'markiert den geklickten Link während der Navigation ohne Status-Klassen.': 'marks the clicked link throughout navigation without state classes.',
+      '⚠ Kein': '⚠ No',
+      'in diesem Browser (ab Chrome/Edge 156+) — aktiv ist der': 'in this browser (Chrome/Edge 156+) — running the',
+      '-Fallback.': ' fallback.',
+      'Galerie — Karte anklicken': 'Gallery — click a card',
+      '650 ms Navigation': '650 ms navigation',
+      'Klick-Quelle → View Transition ohne Tracking-Code': 'Click source → View Transition with zero tracking code',
+      'Bleibt während der gesamten Navigation gematcht': 'Stays matched for the entire navigation lifecycle',
+      'Funktioniert für <a>, <button> &amp; <form>': 'Works on <a>, <button> &amp; <form>',
+      'Lädt…': 'Loading…',
+      '← Zurück zur Übersicht': '← Back to overview',
+      'Bereit — klicke eine Karte für Ladezustand + View Transition.': 'Ready — click a card for loading state + View Transition.',
+      'Navigation läuft: {t} matcht :navigation-source …': 'Navigating: {t} matches :navigation-source …',
+      'Angekommen: {t} (Detailansicht aktiv).': 'Arrived: {t} (detail view active).'
     }
   },
   'holographic-effect': {

@@ -1,7 +1,7 @@
 import { LAYOUT_HACKS } from './hacks-layout.js?v=10';
-import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=9';
-import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=9';
-import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=7';
+import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=10';
+import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=10';
+import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=9';
 import { GIMMICK_HACKS } from './hacks-gimmicks.js?v=39';
 import { NEUMORPHISM_HACKS } from './hacks-neumorphism.js?v=2';
 import { GRADIENT_HACKS } from './hacks-gradients.js?v=2';
@@ -17,7 +17,7 @@ export const CATEGORIES = [
     id: 'motion',
     code: 'B',
     label: 'Animationen & Motion',
-    description: 'Scroll-Timelines, @starting-style, @property, sibling-index() & 60fps-Effekte.'
+    description: 'Scroll-Timelines, Scroll-State-Queries, @starting-style, @property, sibling-index() & 60fps-Effekte.'
   },
   {
     id: 'colors',
@@ -35,7 +35,7 @@ export const CATEGORIES = [
     id: 'ui',
     code: 'E',
     label: 'UI ohne JavaScript',
-    description: 'Akkordeons, Popovers, Dialoge, focusgroup-Toolbars, Auto-Grow-Textareas & smarte Validierung.'
+    description: 'Akkordeons, Popovers, Dialoge, stylbares <select>, CSS-Karussell, focusgroup & smarte Validierung.'
   },
   {
     id: 'selectors',
@@ -47,7 +47,7 @@ export const CATEGORIES = [
     id: 'next',
     code: 'G',
     label: 'Modern & Experimental',
-    description: 'Die neuesten CSS-Features: corner-shape, shape(), border-shape, progress(), random() & mehr.'
+    description: 'Die neuesten CSS-Features: corner-shape, shape(), border-shape, attr(), if(), @function, :navigation-source & mehr.'
   },
   {
     id: 'gimmicks',
@@ -253,6 +253,10 @@ export const SOURCES = {
   'hemant-dutta-animated-gradients': {
     label: 'Hemant Dutta · Animated Gradient Background (YouTube & GitHub)',
     url: 'https://www.youtube.com/watch?v=DuQwzF6NPp8'
+  },
+  'chrome-css-wrapped-2026': {
+    label: 'Chrome for Developers · CSS Wrapped 2026',
+    url: 'https://developer.chrome.com/blog/css-wrapped-2026?hl=de'
   }
 };
 

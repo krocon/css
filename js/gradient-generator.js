@@ -4,8 +4,8 @@
 // CSS Custom Properties, `in oklch` / `in oklab` interpolation, `@property`,
 // and variable-driven `color-mix()` easing curves.
 // ==========================================================================
-import { highlightCss } from './syntax.js?v=6';
-import { t, getLang } from './i18n.js?v=43';
+import { highlightCss } from './syntax.js?v=7';
+import { t, getLang } from './i18n.js?v=47';
 
 const PRESETS = [
   {

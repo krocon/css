@@ -1,7 +1,8 @@
-import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=54';
-import { highlightCode } from './syntax.js?v=6';
-import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=43';
-import { createGradientStudio } from './gradient-generator.js?v=9';
+import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=56';
+import { highlightCode } from './syntax.js?v=7';
+import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=47';
+import { createGradientStudio } from './gradient-generator.js?v=13';
+import { createLayoutOverview } from './layout-overview.js?v=2';
 
 // ==========================================================================
 // LANGUAGE (German / English) — content is re-derived from the German source
@@ -34,6 +35,7 @@ function getHackCodeStr(hack) {
 const state = {
   category: 'all',
   support: 'all',
+  hideExperimental: false,
   query: '',
   tocQuery: '',
   activeHackId: null,
@@ -50,6 +52,7 @@ const state = {
 const el = {
   scrollProgress: document.getElementById('scroll-progress'),
   searchInput: document.getElementById('search-input'),
+  noExpToggle: document.getElementById('no-experimental-toggle'),
   categoryTabs: document.getElementById('category-tabs'),
   supportFilter: document.getElementById('support-filter'),
   resultCounter: document.getElementById('result-counter'),
@@ -604,12 +607,15 @@ function initFilterControls() {
 }
 
 function renderCategoryTabs() {
+  const visiblePool = state.hideExperimental
+    ? HACKS.filter((h) => h.support !== 'experimental')
+    : HACKS;
   const counts = new Map();
-  HACKS.forEach((h) => counts.set(h.category, (counts.get(h.category) || 0) + 1));
+  visiblePool.forEach((h) => counts.set(h.category, (counts.get(h.category) || 0) + 1));
 
   const tabsHtml = [
     `<button type="button" class="cat-tab ${state.category === 'all' ? 'is-active' : ''}" data-cat="all" role="tab" aria-selected="${state.category === 'all'}">
-      <span>${t('all')}</span><span class="tab-count">${HACKS.length}</span>
+      <span>${t('all')}</span><span class="tab-count">${visiblePool.length}</span>
     </button>`,
     ...CATEGORIES.map(
       (cat) => `<button type="button" class="cat-tab ${state.category === cat.id ? 'is-active' : ''}" data-cat="${cat.id}" role="tab" aria-selected="${state.category === cat.id}">
@@ -638,6 +644,7 @@ function filterHacks() {
   const exactCode = q.match(/^#?([a-z]\d+)$/i)?.[1]?.toLowerCase() || null;
   return HACKS.filter((hack) => {
     if (state.category !== 'all' && hack.category !== state.category) return false;
+    if (state.hideExperimental && hack.support === 'experimental') return false;
     if (state.support !== 'all' && hack.support !== state.support) return false;
     if (!q) return true;
 
@@ -731,6 +738,16 @@ function renderTocSidebar() {
   if (q.length > 0) {
     const exactCode = q.match(/^#?([a-z]\d+)$/i)?.[1]?.toLowerCase() || null;
     const terms = q.split(/\s+/);
+    const hasLayoutCat = orderedItems.some((i) => i.cat.id === 'layout');
+    const layoutOverviewMatches =
+      hasLayoutCat &&
+      (exactCode
+        ? exactCode === 'a0'
+        : terms.every((term) =>
+            `a0 #a0 ${t('layoutOverviewToc')} layout grid übersicht overview thumbs vorschau`
+              .toLowerCase()
+              .includes(term)
+          ));
     const hasGradientsCat = orderedItems.some((i) => i.cat.id === 'gradients');
     const studioMatches =
       hasGradientsCat &&
@@ -749,12 +766,21 @@ function renderTocSidebar() {
       return terms.every((t) => hay.includes(t));
     });
 
-    if (!studioMatches && matches.length === 0) {
+    if (!layoutOverviewMatches && !studioMatches && matches.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'toc-empty';
       empty.textContent = t('tocEmpty');
       el.tocList.appendChild(empty);
       return;
+    }
+
+    if (layoutOverviewMatches) {
+      const link = document.createElement('a');
+      link.className = 'toc-link';
+      link.href = '#layout-overview';
+      link.textContent = `A0. ${t('layoutOverviewToc')}`;
+      if (state.activeHackId === 'layout-overview') link.classList.add('is-active');
+      el.tocList.appendChild(link);
     }
 
     if (studioMatches) {
@@ -781,7 +807,9 @@ function renderTocSidebar() {
 
   // ACCORDION MODE when sidebar filter is empty (only 1 category open -> no scrollbar!)
   let activeCatId = null;
-  if (state.activeHackId === 'gradient-studio') {
+  if (state.activeHackId === 'layout-overview') {
+    activeCatId = 'layout';
+  } else if (state.activeHackId === 'gradient-studio') {
     activeCatId = 'gradients';
   } else if (state.activeHackId) {
     const activeMatch = orderedItems.find((i) => `hack-${i.hack.id}` === state.activeHackId);
@@ -811,6 +839,14 @@ function renderTocSidebar() {
 
     const wrap = document.createElement('div');
     wrap.className = 'toc-accordion-items';
+    if (cat.id === 'layout') {
+      const overviewLink = document.createElement('a');
+      overviewLink.className = 'toc-link';
+      overviewLink.href = '#layout-overview';
+      overviewLink.textContent = `A0. ${t('layoutOverviewToc')}`;
+      if (state.activeHackId === 'layout-overview') overviewLink.classList.add('is-active');
+      wrap.appendChild(overviewLink);
+    }
     if (cat.id === 'gradients') {
       const studioLink = document.createElement('a');
       studioLink.className = 'toc-link';
@@ -864,7 +900,7 @@ function setupTocScrollSpy() {
     { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
   );
 
-  el.hacksContainer.querySelectorAll('.hack-card, #gradient-studio').forEach((card) => {
+  el.hacksContainer.querySelectorAll('.hack-card, #layout-overview, #gradient-studio').forEach((card) => {
     tocSpyObserver.observe(card);
   });
 }
@@ -946,6 +982,10 @@ function applyFiltersAndRender() {
         <p class="category-desc">${escapeHtml(cat.description)}</p>
       </div>
     `;
+
+    if (cat.id === 'layout') {
+      section.appendChild(createLayoutOverview({ items, getHackCodeStr }));
+    }
 
     if (cat.id === 'gradients') {
       section.appendChild(createGradientStudio({ copyText, showToast }));
@@ -1142,17 +1182,38 @@ function bindEvents() {
   el.supportFilter.addEventListener('change', (e) => {
     withViewTransition(() => {
       state.support = e.target.value;
+      if (state.support === 'experimental' && state.hideExperimental) {
+        state.hideExperimental = false;
+        if (el.noExpToggle) el.noExpToggle.checked = false;
+        renderCategoryTabs();
+      }
       applyFiltersAndRender();
     });
   });
+
+  if (el.noExpToggle) {
+    el.noExpToggle.addEventListener('change', (e) => {
+      withViewTransition(() => {
+        state.hideExperimental = e.target.checked;
+        if (state.hideExperimental && state.support === 'experimental') {
+          state.support = 'all';
+          el.supportFilter.value = 'all';
+        }
+        renderCategoryTabs();
+        applyFiltersAndRender();
+      });
+    });
+  }
 
   el.resetFiltersBtn.addEventListener('click', () => {
     withViewTransition(() => {
       state.category = 'all';
       state.support = 'all';
+      state.hideExperimental = false;
       state.query = '';
       el.searchInput.value = '';
       el.supportFilter.value = 'all';
+      if (el.noExpToggle) el.noExpToggle.checked = false;
       renderCategoryTabs();
       applyFiltersAndRender();
     });
@@ -1316,8 +1377,12 @@ bindEvents();
 initScrollProgressFallback();
 applyFiltersAndRender();
 
-// Support deep-link to a specific hack or gradient studio on load (#hack-... / #gradient-studio)
-if (location.hash.startsWith('#hack-') || location.hash === '#gradient-studio') {
+// Support deep-link to a specific hack, layout overview, or gradient studio on load
+if (
+  location.hash.startsWith('#hack-') ||
+  location.hash === '#layout-overview' ||
+  location.hash === '#gradient-studio'
+) {
   const target = document.querySelector(location.hash);
   if (target) {
     setTimeout(() => target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' }), 120);

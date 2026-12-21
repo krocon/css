@@ -1460,5 +1460,510 @@ input[type="range"], progress {
     });
   }
 </script>`
+  },
+  {
+    id: 'customizable-select',
+    title: 'Stylbares <select> (appearance: base-select)',
+    category: 'ui',
+    source: 'chrome-css-wrapped-2026',
+    sourceLink: {
+      label: 'Chrome for Developers · Customizable Select',
+      url: 'https://developer.chrome.com/blog/a-customizable-select'
+    },
+    support: 'experimental',
+    supportLabel: 'Chrome / Edge 135+ · Safari 27+',
+    warning: {
+      title: 'Hinweis — Noch nicht in allen Browsern',
+      text: 'Stylbares <select> (appearance: base-select, ::picker(select) & <selectedcontent>) funktioniert nativ in Chrome 135+, Edge 135+ und Safari 27+ — in Firefox noch nicht. Nicht unterstützte Browser degradieren automatisch und sauber auf das native System-Dropdown.',
+      linkLabel: 'Browser-Support auf Can I use (base-select) prüfen',
+      url: 'https://caniuse.com/mdn-css_properties_appearance_base-select'
+    },
+    oneliner: 'select, ::picker(select) { appearance: base-select; }',
+    summary: 'Mit appearance: base-select auf <select> und ::picker(select) lässt sich ein natives Dropdown samt SVG-Icons, Beschreibungen, eigenem Pfeil (::picker-icon) und animiertem Top-Layer-Menü gestalten — ohne Tastatursteuerung, Formular-Integration oder Barrierefreiheit zu verlieren. <selectedcontent> spiegelt die gewählte Option automatisch in den Button.',
+    tip: 'Tipp: Immer sowohl select als auch select::picker(select) auf appearance: base-select setzen! Mit selectedcontent .opt-desc { display: none; } blendest du Zusatzinfos im geschlossenen Zustand aus, während sie im Menü sichtbar bleiben.',
+    tags: ['base-select', '::picker(select)', 'selectedcontent', 'select', 'forms', 'css-wrapped-2026', 'ohne js'],
+    css: `.demo {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-block-size: 270px;
+}
+
+/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */
+.support-bar {
+  padding: 0.45rem 0.72rem;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.support-native {
+  display: none;
+  background: light-dark(#ecfdf5, #052e16);
+  border: 1px solid light-dark(#6ee7b7, #15803d);
+  color: light-dark(#065f46, #86efac);
+}
+
+.support-fallback {
+  background: light-dark(#fff7ed, #331907);
+  border: 1px solid light-dark(#fdba74, #c2410c);
+  color: light-dark(#9a3412, #fdba74);
+}
+
+@supports (appearance: base-select) {
+  .support-native   { display: block; }
+  .support-fallback { display: none; }
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  max-inline-size: 340px;
+}
+
+.field-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* 1. Opt-in auf BOTH: <select> UND ::picker(select) */
+select.rich-select,
+select.rich-select::picker(select) {
+  appearance: base-select;
+}
+
+select.rich-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  inline-size: 100%;
+  padding: 0.62rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: 500 0.88rem / 1.35 inherit;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+select.rich-select:hover,
+select.rich-select:open {
+  border-color: var(--accent);
+}
+
+select.rich-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Eigenen Dropdown-Pfeil drehen, wenn offen */
+select.rich-select::picker-icon {
+  color: var(--muted);
+  transition: rotate 0.2s ease;
+}
+
+select.rich-select:open::picker-icon {
+  rotate: 180deg;
+  color: var(--accent);
+}
+
+/* Im geschlossenen Button nur Icon + Titel zeigen */
+select.rich-select selectedcontent {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+select.rich-select selectedcontent .opt-desc {
+  display: none;
+}
+
+/* 2. Top-Layer-Menü mit Anchor Sizing & @starting-style */
+select.rich-select::picker(select) {
+  inline-size: anchor-size(width);
+  margin-block-start: 0.35rem;
+  padding: 0.38rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.32);
+  opacity: 0;
+  translate: 0 -6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  select.rich-select::picker(select) {
+    transition: opacity 0.18s ease, translate 0.18s ease,
+                overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+  }
+}
+
+select.rich-select:open::picker(select) {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  select.rich-select:open::picker(select) {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+/* 3. Reiche HTML-Optionen inkl. eigenem Checkmark */
+select.rich-select option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+select.rich-select option:hover {
+  background: var(--surface-2);
+}
+
+select.rich-select option:checked {
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+  color: var(--text);
+}
+
+select.rich-select option:checked .opt-title {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+select.rich-select option::checkmark {
+  order: 1;
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.badge-dot {
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: color-mix(in oklab, var(--dot, var(--accent)) 18%, transparent);
+  color: var(--dot, var(--accent));
+}
+
+.opt-copy {
+  display: grid;
+  gap: 0.08rem;
+}
+
+.opt-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.opt-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}`,
+    html: `<div class="demo">
+  <div class="support-bar support-native">
+    ✓ Nativ aktiv: <code>appearance: base-select</code>, <code>::picker(select)</code> &amp; <code>&lt;selectedcontent&gt;</code> laufen ohne JS.
+  </div>
+  <div class="support-bar support-fallback">
+    ⚠ Kein <code>base-select</code> in diesem Browser — aktiv ist der barrierefreie System-<code>&lt;select&gt;</code>-Fallback.
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="plan-select">Workspace-Tarif wählen</label>
+    <select class="rich-select" id="plan-select" name="plan">
+      <button>
+        <selectedcontent></selectedcontent>
+      </button>
+
+      <option value="starter">
+        <span class="badge-dot" style="--dot: #0ea5e9" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M3 12h18"/></svg>
+        </span>
+        <span class="opt-copy">
+          <span class="opt-title">Starter<span class="visually-hidden">. </span></span>
+          <span class="opt-desc">Kostenlos · Bis 3 Projekte</span>
+        </span>
+      </option>
+
+      <option value="pro" selected>
+        <span class="badge-dot" style="--dot: #8514f5" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
+        <span class="opt-copy">
+          <span class="opt-title">Pro Studio<span class="visually-hidden">. </span></span>
+          <span class="opt-desc">Unbegrenzte Demos &amp; Live-Sync</span>
+        </span>
+      </option>
+
+      <option value="team">
+        <span class="badge-dot" style="--dot: #10b981" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </span>
+        <span class="opt-copy">
+          <span class="opt-title">Team<span class="visually-hidden">. </span></span>
+          <span class="opt-desc">Design-System-Tokens &amp; Rollen</span>
+        </span>
+      </option>
+
+      <option value="enterprise">
+        <span class="badge-dot" style="--dot: #f59e0b" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <span class="opt-copy">
+          <span class="opt-title">Enterprise<span class="visually-hidden">. </span></span>
+          <span class="opt-desc">SSO, Audit-Logs &amp; SLA</span>
+        </span>
+      </option>
+    </select>
+  </div>
+</div>`
+  },
+  {
+    id: 'css-carousel-markers',
+    title: 'CSS-Karussell (::scroll-button() & ::scroll-marker)',
+    category: 'ui',
+    source: 'chrome-css-wrapped-2026',
+    sourceLink: {
+      label: 'Chrome for Developers · CSS Carousel',
+      url: 'https://developer.chrome.com/blog/carousels-with-css'
+    },
+    support: 'experimental',
+    supportLabel: 'Chrome / Edge 135+ · Experimental',
+    warning: {
+      title: 'Hinweis — Experimental & Chromium-exklusiv',
+      text: 'Die CSS-Karussell-Pseudoelemente ::scroll-button(), ::scroll-marker, ::scroll-marker-group und :target-current funktionieren derzeit nur in Chrome 135+ und Edge 135+ (Firefox & Safari unterstützen sie noch nicht). Der Scroll-Snap-Track bleibt überall per Touch, Maus & Tastatur nutzbar; für Browser-übergreifende Produktion empfehlen sich vorerst echte HTML-<button>-Controls.',
+      linkLabel: 'Browser-Support auf Can I use (::scroll-marker) prüfen',
+      url: 'https://caniuse.com/mdn-css_selectors_scroll-marker'
+    },
+    oneliner: 'scroll-marker-group: after; ::scroll-button(right) { content: "›" / "Weiter"; }',
+    summary: 'Aus einer gewöhnlichen <ul>-Liste baut der Browser mit ::scroll-button(), ::scroll-marker und ::scroll-marker-group ein komplettes Karussell mit Pfeil-Buttons (inkl. automatischem :disabled am Rand), anklickbaren Navigationspunkten und :target-current-Hervorhebung — komplett barrierefrei und mit 0 Zeilen JavaScript.',
+    tip: 'Tipp: Gib ::scroll-button() per content: "›" / "Nächster Slide" immer einen zugänglichen Alternativtext! Und nutze :target-current nicht nur über Farbe, sondern zusätzlich über Breite/Form (z. B. Pill-Effekt), damit der aktive Marker für alle sofort erkennbar bleibt.',
+    tags: ['::scroll-button', '::scroll-marker', '::scroll-marker-group', ':target-current', 'carousel', 'css-wrapped-2026', 'ohne js'],
+    css: `.demo {
+  display: grid;
+  gap: 0.65rem;
+}
+
+/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */
+.support-bar {
+  padding: 0.45rem 0.72rem;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.support-native {
+  display: none;
+  background: light-dark(#ecfdf5, #052e16);
+  border: 1px solid light-dark(#6ee7b7, #15803d);
+  color: light-dark(#065f46, #86efac);
+}
+
+.support-fallback {
+  background: light-dark(#fff7ed, #331907);
+  border: 1px solid light-dark(#fdba74, #c2410c);
+  color: light-dark(#9a3412, #fdba74);
+}
+
+@supports selector(::scroll-marker) {
+  .support-native   { display: block; }
+  .support-fallback { display: none; }
+}
+
+.carousel-shell {
+  position: relative;
+}
+
+/* 1. Scroll-Snap-Track + Anker + Marker-Gruppe darunter */
+.carousel {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scroll-marker-group: after;
+  anchor-name: --css-carousel;
+  list-style: none;
+  margin: 0;
+  padding: 0.15rem;
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel {
+    scroll-behavior: smooth;
+  }
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  min-block-size: 168px;
+  padding: 1.35rem 3.2rem;
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--c) 35%, var(--border));
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--c) 22%, var(--surface)),
+    var(--surface-2)
+  );
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+}
+
+.slide-num {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--c);
+}
+
+.slide h3 {
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.slide p {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* 2. Native Vor/Zurück-Buttons via ::scroll-button() + Anchor Positioning */
+.carousel::scroll-button(*) {
+  position: absolute;
+  position-anchor: --css-carousel;
+  inset-block-start: anchor(center);
+  translate: 0 -50%;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  touch-action: manipulation;
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28);
+  transition: opacity 0.18s ease, border-color 0.18s ease, scale 0.15s ease;
+}
+
+.carousel::scroll-button(left) {
+  inset-inline-start: calc(anchor(start) + 10px);
+  content: "‹" / "Vorheriger Slide";
+}
+
+.carousel::scroll-button(right) {
+  inset-inline-end: calc(anchor(end) + 10px);
+  content: "›" / "Nächster Slide";
+}
+
+.carousel::scroll-button(*):hover:not(:disabled) {
+  border-color: var(--accent);
+  scale: 1.06;
+}
+
+.carousel::scroll-button(*):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Am Anfang/Ende deaktiviert der Browser den Button automatisch */
+.carousel::scroll-button(*):disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+/* 3. Marker-Leiste via ::scroll-marker-group */
+.carousel::scroll-marker-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.15rem;
+  margin-block-start: 0.5rem;
+}
+
+/* 4. Einzelne Navigationspunkte inkl. ≥24px Zielgröße */
+.slide::scroll-marker {
+  content: "";
+  inline-size: 24px;
+  block-size: 24px;
+  border: 7px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--muted) 42%, transparent);
+  background-clip: padding-box;
+  cursor: pointer;
+  transition: inline-size 0.22s ease, background-color 0.22s ease;
+}
+
+.slide::scroll-marker:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Aktiver Punkt: Farbe UND verbreiterte Pill-Form (WCAG 1.4.1) */
+.slide::scroll-marker:target-current {
+  inline-size: 38px;
+  background: var(--accent);
+  background-clip: padding-box;
+}`,
+    html: `<div class="demo">
+  <div class="support-bar support-native">
+    ✓ Nativ aktiv: <code>::scroll-button()</code>, <code>::scroll-marker</code> &amp; <code>:target-current</code> steuern das Karussell ohne JS.
+  </div>
+  <div class="support-bar support-fallback">
+    ⚠ Keine CSS-Karussell-Pseudoelemente in diesem Browser — horizontal wischen oder scrollen funktioniert weiterhin nativ.
+  </div>
+
+  <section class="carousel-shell" aria-roledescription="carousel" aria-label="CSS-Karussell Showcase">
+    <ul class="carousel" tabindex="0">
+      <li class="slide" role="group" aria-roledescription="slide" aria-label="1 von 4" style="--c: #8514f5">
+        <span class="slide-num">SLIDE 01 / 04</span>
+        <h3>Zero-JS Navigation</h3>
+        <p>Pfeil-Buttons entstehen direkt aus <code>::scroll-button(left/right)</code> und sperren sich am Rand selbst.</p>
+      </li>
+      <li class="slide" role="group" aria-roledescription="slide" aria-label="2 von 4" style="--c: #0ea5e9">
+        <span class="slide-num">SLIDE 02 / 04</span>
+        <h3>Automatische Marker</h3>
+        <p>Jedes <code>&lt;li&gt;</code> erzeugt seinen eigenen <code>::scroll-marker</code> in der <code>::scroll-marker-group</code>.</p>
+      </li>
+      <li class="slide" role="group" aria-roledescription="slide" aria-label="3 von 4" style="--c: #10b981">
+        <span class="slide-num">SLIDE 03 / 04</span>
+        <h3>Live-Status via :target-current</h3>
+        <p>Der aktive Marker wächst automatisch zur Akzent-Pill — synchron zu Klicks, Swipe &amp; Pfeiltasten.</p>
+      </li>
+      <li class="slide" role="group" aria-roledescription="slide" aria-label="4 von 4" style="--c: #f59e0b">
+        <span class="slide-num">SLIDE 04 / 04</span>
+        <h3>Sauberes Anchor Positioning</h3>
+        <p>Die Scroll-Buttons heften sich per <code>position-anchor</code> exakt an den Rand der Spur.</p>
+      </li>
+    </ul>
+  </section>
+</div>`
   }
 ];

@@ -1,6 +1,6 @@
 // German / English switch, same rules as krocon.de/angular-signals:
 // a stored choice wins, otherwise the browser language if it starts with "de", otherwise English.
-import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=43';
+import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=45';
 
 const STORAGE_KEY = 'css-hacks-lang';
 
@@ -33,6 +33,8 @@ const UI = {
   brandSub: ['Live-Labor & Studio', 'Live lab & studio'],
   searchPlaceholder: ['Hack suchen … z. B. zentrieren, clamp, :has, oklch, popover', 'Search hacks … e.g. center, clamp, :has, oklch, popover'],
   searchLabel: ['CSS-Hacks durchsuchen', 'Search CSS hacks'],
+  noExpLabel: ['Keine experimentellen Features', 'No experimental features'],
+  noExpTitle: ['Experimentelle Features ausblenden', 'Hide experimental features'],
   studioOpenTitle: ['YouTube-Präsentationsmodus starten (Taste P)', 'Start YouTube presentation mode (key P)'],
   themeToggle: ['Hell / Dunkel umschalten', 'Toggle light / dark'],
   toLight: ['Zum hellen Layout wechseln', 'Switch to light layout'],
@@ -127,6 +129,13 @@ const UI = {
   lightOn: ['Light Mode aktiviert', 'Light mode on'],
   sourceLabel: ['Quelle', 'Source'],
   warningLabel: ['Browser-Support-Warnung', 'Browser support warning'],
+  layoutOverviewToc: ['Layout & Grid Übersicht', 'Layout & Grid Overview'],
+  layoutOverviewTitle: ['Layout & Grid — Visuelle Übersicht', 'Layout & Grid — Visual Overview'],
+  layoutOverviewLead: [
+    'Alle Layout-Rezepte auf einen Blick: Klicke ein Vorschaubild, um direkt zur Live-Demo zu springen.',
+    'Every layout recipe at a glance: click any thumbnail to jump straight to its live playground.'
+  ],
+  layoutOverviewCount: ['{n} Layouts · Schnell-Sprung', '{n} layouts · Quick jump'],
   gradTocLabel: ['CSS-Variablen Gradient-Generator', 'CSS Variables Gradient Generator'],
   gradTitle: ['Moderner CSS-Variablen Gradient-Generator', 'Modern CSS Variables Gradient Generator'],
   gradLead: [

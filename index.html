@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="./styles/main.css?v=10">
+  <link rel="stylesheet" href="./styles/main.css?v=13">
 </head>
 <body>
   <!-- Scroll-Driven Reading Progress Bar -->
@@ -55,21 +55,28 @@
         </span>
       </a>
 
-      <div class="search-wrap" role="search">
-        <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/>
-          <path d="m20 20-3.5-3.5"/>
-        </svg>
-        <input
-          type="search"
-          id="search-input"
-          class="search-input"
-          placeholder="Hack suchen … z. B. zentrieren, clamp, :has, oklch, popover"
-          autocomplete="off"
-          aria-label="CSS-Hacks durchsuchen"
-          data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchLabel"
-        >
-        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      <div class="header-search-group">
+        <div class="search-wrap" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Hack suchen … z. B. zentrieren, clamp, :has, oklch, popover"
+            autocomplete="off"
+            aria-label="CSS-Hacks durchsuchen"
+            data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchLabel"
+          >
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <label class="no-exp-filter" title="Experimentelle Features ausblenden" data-i18n-attr="title:noExpTitle">
+          <input type="checkbox" id="no-experimental-toggle" class="no-exp-checkbox">
+          <span class="no-exp-label" data-i18n="noExpLabel">Keine experimentellen Features</span>
+        </label>
       </div>
 
       <div class="header-actions">
@@ -112,7 +119,7 @@
     <div class="hero-inner">
       <div class="hero-eyebrow hero-stagger" style="--stagger: 0">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span id="hero-count-label">126 interaktive CSS-Hacks</span>
+        <span id="hero-count-label">133 interaktive CSS-Hacks</span>
         <span class="eyebrow-sep" aria-hidden="true">·</span>
         <span data-i18n="heroEditable">100% live editierbar</span>
       </div>
@@ -288,7 +295,7 @@
         </button>
         <div class="studio-topbar-main">
           <div class="studio-meta">
-            <span class="studio-counter" id="studio-counter">A1 · 01 / 126</span>
+            <span class="studio-counter" id="studio-counter">A1 · 01 / 133</span>
             <span class="studio-category-pill" id="studio-category">Layout</span>
             <h2 class="studio-title" id="studio-title">Super Centered</h2>
             <code class="studio-oneliner" id="studio-oneliner">place-items: center;</code>
@@ -323,6 +330,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./js/app.js?v=58"></script>
+  <script type="module" src="./js/app.js?v=62"></script>
 </body>
 </html>

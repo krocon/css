@@ -517,6 +517,274 @@ details[open]::details-content {
     <small>Komplett barrierefrei geschützt durch prefers-reduced-motion.</small>
   </article>
 </div>`
+  },
+  {
+    id: 'scroll-state-queries',
+    title: 'Scroll-State-Queries (container-type: scroll-state)',
+    category: 'motion',
+    source: 'chrome-css-wrapped-2026',
+    sourceLink: {
+      label: 'Chrome for Developers · CSS Wrapped 2026',
+      url: 'https://developer.chrome.com/blog/css-wrapped-2026?hl=de'
+    },
+    support: 'experimental',
+    supportLabel: 'Chrome / Edge 133+ · Experimental',
+    warning: {
+      title: 'Hinweis — Eingeschränkter Browser-Support',
+      text: 'Scroll-State-Queries (container-type: scroll-state) sind noch kein Baseline-Feature: Aktuell unterstützen nur Chrome 133+ und Edge 133+ stuck, snapped und scrollable nativ (scrolled ab 144+) — Firefox und Safari bieten noch keinen Support. Als Progressive Enhancement einsetzen und per @supports absichern!',
+      linkLabel: 'Browser-Support auf MDN (scroll-state) prüfen',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Conditional_rules/Container_scroll-state_queries'
+    },
+    oneliner: 'container-type: scroll-state; @container scroll-state(stuck: top) { … }',
+    summary: 'Statt IntersectionObserver und Scroll-Listenern erkennt CSS mit container-type: scroll-state nativ, ob ein sticky Element oben klebt (stuck: top) und in welche Richtung noch gescrollt werden kann (scrollable: top / bottom). Schatten an den Rändern und das Sticky-Header-Design schalten rein per @container um — 0 Zeilen JavaScript.',
+    tip: 'Tipp: Setze container-type: scroll-state immer mit einem container-name direkt auf das sticky Element (für stuck) bzw. den Scroller (für scrollable) und style stets dessen Kind-Elemente — ein Container kann sich nicht selbst abfragen! overflow-anchor: none verhindert Flackern bei Höhenänderungen.',
+    tags: ['scroll-state', 'container-type', '@container', 'stuck', 'scrollable', 'sticky', 'css-wrapped-2026', 'ohne js'],
+    css: `.demo {
+  display: grid;
+  gap: 0.65rem;
+}
+
+/* Live-Feature-Check rein per CSS @supports (0 Zeilen JS) */
+.support-bar {
+  padding: 0.45rem 0.72rem;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.support-native {
+  display: none;
+  background: light-dark(#ecfdf5, #052e16);
+  border: 1px solid light-dark(#6ee7b7, #15803d);
+  color: light-dark(#065f46, #86efac);
+}
+
+.support-fallback {
+  background: light-dark(#fff7ed, #331907);
+  border: 1px solid light-dark(#fdba74, #c2410c);
+  color: light-dark(#9a3412, #fdba74);
+}
+
+@supports (container-type: scroll-state) {
+  .support-native   { display: block; }
+  .support-fallback { display: none; }
+}
+
+/* 1. Scroller als benannter scroll-state Container (für scrollable) */
+.scroller {
+  block-size: 245px;
+  overflow-y: auto;
+  overflow-anchor: none;
+  scroll-padding-block-start: 3.4rem;
+  container-type: scroll-state;
+  container-name: feed;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  position: relative;
+}
+
+/* Rand-Schatten per ::before / ::after ohne Extra-Markup */
+.scroller::before,
+.scroller::after {
+  content: "";
+  display: block;
+  position: sticky;
+  block-size: 0.9rem;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.scroller::before {
+  inset-block-start: 0;
+  margin-block-end: -0.9rem;
+  background: radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.24), transparent);
+}
+
+.scroller::after {
+  inset-block-end: 0;
+  margin-block-start: -0.9rem;
+  background: radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.24), transparent);
+}
+
+@container feed scroll-state(scrollable: top) {
+  .scroller::before { opacity: 1; }
+}
+
+@container feed scroll-state(scrollable: bottom) {
+  .scroller::after { opacity: 1; }
+}
+
+/* Fallback-Schatten via Scroll-Timeline in Browsern ohne scroll-state */
+@supports not (container-type: scroll-state) {
+  .scroller::before,
+  .scroller::after {
+    animation: show-shadow linear both;
+    animation-timeline: scroll();
+  }
+  .scroller::before { animation-range: 0 2rem; }
+  .scroller::after {
+    animation-direction: reverse;
+    animation-range: calc(100% - 2rem) 100%;
+  }
+}
+
+@keyframes show-shadow {
+  to { opacity: 1; }
+}
+
+.intro {
+  padding: 0.85rem 1rem 0.55rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* 2. Sticky-Wrapper als zweiter benannter Container (für stuck: top) */
+.sticky-wrap {
+  position: sticky;
+  inset-block-start: 0;
+  container-type: scroll-state;
+  container-name: hdr;
+  z-index: 2;
+  padding-inline: 0.75rem;
+}
+
+/* Gestylt wird stets das KIND (.sticky-bar), nicht der Container selbst */
+.sticky-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.58rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: background-color 0.22s ease, border-color 0.22s ease,
+              box-shadow 0.22s ease, border-radius 0.22s ease;
+}
+
+.sticky-bar strong {
+  font-size: 0.82rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.pill {
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.67rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Reagiert live, sobald .sticky-wrap oben angepinnt ist */
+@container hdr scroll-state(stuck: top) {
+  .sticky-bar {
+    border-radius: 0 0 12px 12px;
+    border-color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 14%, var(--surface));
+    box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.35);
+  }
+  .pill-stuck {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: light-dark(#ffffff, #151417);
+  }
+}
+
+/* Reagiert live auf scrollbare Richtungen des äußeren Containers */
+@container feed scroll-state(scrollable: top) {
+  .pill-top {
+    background: light-dark(#e0f2fe, #082f49);
+    border-color: light-dark(#38bdf8, #0284c7);
+    color: light-dark(#0369a1, #7dd3fc);
+  }
+}
+
+@container feed scroll-state(scrollable: bottom) {
+  .pill-bottom {
+    background: light-dark(#ecfdf5, #052e16);
+    border-color: light-dark(#34d399, #15803d);
+    color: light-dark(#047857, #6ee7b7);
+  }
+}
+
+.items {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.7rem 0.75rem 0.9rem;
+}
+
+.item {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.8rem;
+}
+
+.item strong {
+  display: block;
+  margin-block-end: 0.15rem;
+}
+
+.item span {
+  color: var(--muted);
+}`,
+    html: `<div class="demo">
+  <div class="support-bar support-native">
+    ✓ Nativ aktiv: Dein Browser unterstützt <code>container-type: scroll-state</code> — Header &amp; Badges reagieren ohne JavaScript.
+  </div>
+  <div class="support-bar support-fallback">
+    ⚠ Kein <code>scroll-state</code> in diesem Browser — der Header bleibt sticky, aber Zustands-Badges werden nicht umgeschaltet.
+  </div>
+
+  <div class="scroller" tabindex="0" aria-label="Scroll-State Demo-Bereich">
+    <p class="intro">↓ Nach unten scrollen, bis der Balken oben einrastet und bis zum Ende durchläuft.</p>
+
+    <div class="sticky-wrap">
+      <div class="sticky-bar">
+        <strong>Sticky Header</strong>
+        <div class="pills">
+          <span class="pill pill-stuck">stuck: top</span>
+          <span class="pill pill-top">↑ top</span>
+          <span class="pill pill-bottom">↓ bottom</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="items">
+      <article class="item">
+        <strong>01 · Benannte Container</strong>
+        <span><code>feed</code> meldet <code>scrollable</code>, <code>hdr</code> meldet <code>stuck: top</code> — ohne Kollision.</span>
+      </article>
+      <article class="item">
+        <strong>02 · Rand-Schatten per Pseudo-Element</strong>
+        <span><code>::before</code> und <code>::after</code> fragen ihren eigenen Scroller direkt per <code>scroll-state()</code> ab.</span>
+      </article>
+      <article class="item">
+        <strong>03 · Kein Flackern beim Einrasten</strong>
+        <span><code>overflow-anchor: none</code> am Elternelement verhindert Scroll-Sprünge bei Stilwechseln.</span>
+      </article>
+      <article class="item">
+        <strong>04 · Ende erreicht</strong>
+        <span>Ganz unten erlischt <code>↓ bottom</code> samt unterem Rand-Schatten automatisch.</span>
+      </article>
+    </div>
+  </div>
+</div>`
   }
 ];
 

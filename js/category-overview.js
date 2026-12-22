@@ -2,7 +2,7 @@
 // CATEGORY VISUAL OVERVIEWS (Sections A0, E0, G0, H0, I0, J0)
 // Thumbnail wall & jump links for visual CSS categories.
 // ==========================================================================
-import { t } from './i18n.js?v=50';
+import { t } from './i18n.js?v=51';
 import { THUMBS, FALLBACK_THUMB } from './overview-thumbs.js?v=2';
 
 function escapeHtml(str) {

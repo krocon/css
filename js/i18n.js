@@ -1,5 +1,5 @@
 // German / English switch, same rules as krocon.de/angular-signals:
-// a stored choice wins, otherwise the browser language if it starts with "de", otherwise English.
+// a stored choice wins, otherwise English on krocon.com, otherwise the browser language if it starts with "de", otherwise English.
 import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=47';
 
 const STORAGE_KEY = 'css-hacks-lang';
@@ -9,6 +9,7 @@ export function detectLang() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'de' || saved === 'en') return saved;
   } catch {}
+  if (/(^|\.)krocon\.com$/i.test(location.hostname)) return 'en';
   const nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
   return /^de\b/i.test(nav) ? 'de' : 'en';
 }

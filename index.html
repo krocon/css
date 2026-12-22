@@ -14,7 +14,9 @@
     try {
       let lang = localStorage.getItem('css-hacks-lang');
       if (lang !== 'de' && lang !== 'en') {
-        lang = /^de\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'de' : 'en';
+        lang = /(^|\.)krocon\.com$/i.test(location.hostname)
+          ? 'en'
+          : (/^de\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'de' : 'en');
       }
       document.documentElement.lang = lang;
       if (lang === 'en') document.title = 'CSS Hacks — Interactive Live Reference & Studio';
@@ -352,6 +354,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./js/app.js?v=65"></script>
+  <script type="module" src="./js/app.js?v=66"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
-import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=56';
+import { CATEGORIES as BASE_CATEGORIES, HACKS as BASE_HACKS } from '../data/index.js?v=57';
 import { highlightCode } from './syntax.js?v=7';
-import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=48';
+import { detectLang, storeLang, setCurrentLang, getLang, t, applyStaticI18n, localizeHacks, localizeCategories } from './i18n.js?v=50';
 import { createGradientStudio } from './gradient-generator.js?v=14';
-import { CATEGORY_OVERVIEWS, OVERVIEW_BY_ID, createCategoryOverview } from './category-overview.js?v=1';
+import { CATEGORY_OVERVIEWS, OVERVIEW_BY_ID, createCategoryOverview } from './category-overview.js?v=3';
 
 // ==========================================================================
 // LANGUAGE (German / English) — content is re-derived from the German source
@@ -78,6 +78,11 @@ const el = {
   studioCleanBtn: document.getElementById('studio-clean-btn'),
   studioCloseBtn: document.getElementById('studio-close-btn'),
   studioLogoBtn: document.getElementById('studio-logo-btn'),
+  showcaseFsDialog: document.getElementById('showcase-fs-dialog'),
+  showcaseFsIframe: document.getElementById('showcase-fs-iframe'),
+  showcaseFsNative: document.getElementById('showcase-fs-native'),
+  showcaseFsExt: document.getElementById('showcase-fs-ext'),
+  showcaseFsClose: document.getElementById('showcase-fs-close'),
   toast: document.getElementById('toast'),
 };
 
@@ -1017,6 +1022,7 @@ function applyFiltersAndRender() {
           </div>
 
           <div class="hack-header-actions">
+            ${hack.stageUrl ? `<button type="button" class="mini-btn is-stage" data-open-showcase-fs="${escapeHtml((hack.stageUrl.split('#')[1]) || 'panel-1')}" title="${escapeHtml(t('stageBtnTitle'))}">${escapeHtml(t('stageBtn'))}</button>` : ''}
             <button type="button" class="mini-btn is-accent" data-present-idx="${filteredIdx}" title="${t('presentTitle')}">
               ${t('present')}
             </button>
@@ -1280,6 +1286,85 @@ function bindEvents() {
     state.studioOpen = false;
   });
 
+  // Fullscreen Showcase Mode (100% pure Showcase without HTML/CSS code)
+  const FS_PANELS = ['panel-1', 'panel-2', 'panel-3', 'panel-4'];
+  let activeFsPanel = 'panel-1';
+
+  function syncFsHud(panelId) {
+    activeFsPanel = FS_PANELS.includes(panelId) ? panelId : 'panel-1';
+    el.showcaseFsDialog?.querySelectorAll('.showcase-fs-pill').forEach((btn) => {
+      const isActive = btn.dataset.fsPanel === activeFsPanel;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+    if (el.showcaseFsExt) {
+      el.showcaseFsExt.href = `./super-demos.html#${activeFsPanel}`;
+    }
+  }
+
+  function loadFsPanel(panelId) {
+    syncFsHud(panelId);
+    const iframe = el.showcaseFsIframe;
+    if (!iframe) return;
+    const targetUrl = `./super-demos.html?embed=1#${activeFsPanel}`;
+    try {
+      if (iframe.getAttribute('src')?.startsWith('./super-demos.html?embed=1') && iframe.contentWindow?.location) {
+        iframe.contentWindow.location.hash = `#${activeFsPanel}`;
+        return;
+      }
+    } catch {}
+    iframe.src = targetUrl;
+  }
+
+  function openShowcaseFullscreen(panelId = 'panel-1') {
+    if (!el.showcaseFsDialog) return;
+    loadFsPanel(panelId);
+    if (!el.showcaseFsDialog.open) {
+      el.showcaseFsDialog.showModal();
+    }
+  }
+
+  function closeShowcaseFullscreen() {
+    if (document.fullscreenElement) {
+      try { document.exitFullscreen(); } catch {}
+    }
+    if (el.showcaseFsDialog?.open) {
+      el.showcaseFsDialog.close();
+    }
+  }
+
+  async function toggleNativeShowcaseFullscreen() {
+    if (!el.showcaseFsDialog || !document.fullscreenEnabled) return;
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await el.showcaseFsDialog.requestFullscreen();
+      }
+    } catch {}
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-showcase-fs]');
+    if (!trigger) return;
+    e.preventDefault();
+    openShowcaseFullscreen(trigger.dataset.openShowcaseFs || 'panel-1');
+  });
+
+  el.showcaseFsDialog?.querySelectorAll('.showcase-fs-pill').forEach((btn) => {
+    btn.addEventListener('click', () => loadFsPanel(btn.dataset.fsPanel));
+  });
+  el.showcaseFsNative?.addEventListener('click', toggleNativeShowcaseFullscreen);
+  el.showcaseFsClose?.addEventListener('click', closeShowcaseFullscreen);
+  el.showcaseFsDialog?.addEventListener('close', () => {
+    if (document.fullscreenElement) {
+      try { document.exitFullscreen(); } catch {}
+    }
+    if (el.showcaseFsIframe) {
+      el.showcaseFsIframe.removeAttribute('src');
+    }
+  });
+
   document.querySelectorAll('[data-studio-width]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (!currentStudioPlayground) return;
@@ -1314,6 +1399,22 @@ function bindEvents() {
       e.preventDefault();
       el.searchInput.focus();
       el.searchInput.select();
+      return;
+    }
+
+    if (el.showcaseFsDialog?.open && !isTyping) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const nextIdx = (FS_PANELS.indexOf(activeFsPanel) + 1) % FS_PANELS.length;
+        loadFsPanel(FS_PANELS[nextIdx]);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prevIdx = (FS_PANELS.indexOf(activeFsPanel) - 1 + FS_PANELS.length) % FS_PANELS.length;
+        loadFsPanel(FS_PANELS[prevIdx]);
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleNativeShowcaseFullscreen();
+      }
       return;
     }
 

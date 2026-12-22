@@ -1,5 +1,5 @@
 // ==========================================================================
-// CATEGORY OVERVIEW THUMBNAILS (A0, E0, G0, H0, I0)
+// CATEGORY OVERVIEW THUMBNAILS (A0, E0, G0, H0, I0, J0)
 // Lightweight inline SVG schematic thumbnails (160x100 viewBox) styled via
 // design tokens so Light & Dark mode stay razor-sharp. Every <defs> id is
 // globally unique to avoid cross-SVG collisions in the document.
@@ -850,7 +850,78 @@ export const THUMBS = {
     <circle cx="94" cy="34" r="24" fill="url(#lo-h30-c)"/>`,
 
   // ========================================================================
-  // I0 — NEUMORPHISM (10)
+  // I0 — SHOWCASES (4)
+  // ========================================================================
+  'showcase-vip-holo-pass': `
+    <defs>
+      <radialGradient id="lo-sc1-au" cx="50%" cy="46%" r="52%">
+        <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.75"/>
+        <stop offset="55%" stop-color="#ec4899" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="lo-sc1-holo" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="35%" stop-color="#a855f7"/>
+        <stop offset="70%" stop-color="#f472b6"/>
+        <stop offset="100%" stop-color="#fbbf24"/>
+      </linearGradient>
+    </defs>
+    <rect class="lo-fill-dark" x="8" y="8" width="144" height="84" rx="10"/>
+    <ellipse cx="80" cy="48" rx="54" ry="34" fill="url(#lo-sc1-au)"/>
+    <rect x="38" y="18" width="84" height="44" rx="8" fill="url(#lo-sc1-holo)" opacity="0.88" stroke="#fff" stroke-opacity="0.45"/>
+    <rect x="48" y="34" width="40" height="4" rx="2" fill="#fff" opacity="0.85"/>
+    <rect x="48" y="42" width="24" height="3" rx="1.5" fill="#fff" opacity="0.5"/>
+    <rect x="46" y="70" width="68" height="14" rx="7" fill="none" stroke="url(#lo-sc1-holo)" stroke-width="2"/>`,
+
+  'showcase-keynote-scroll': `
+    <defs>
+      <linearGradient id="lo-sc2-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="50%" stop-color="#ec4899"/>
+        <stop offset="100%" stop-color="#34d399"/>
+      </linearGradient>
+    </defs>
+    <rect class="lo-fill-dark" x="8" y="8" width="144" height="84" rx="10"/>
+    <rect x="16" y="16" width="128" height="3" rx="1.5" fill="url(#lo-sc2-bar)"/>
+    <text x="80" y="54" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="-1">CSS</text>
+    <rect x="26" y="66" width="26" height="18" rx="4" fill="#334155" opacity="0.65"/>
+    <rect x="60" y="62" width="40" height="24" rx="5" fill="#4f46e5" stroke="#93c5fd" stroke-width="1.2"/>
+    <rect x="108" y="66" width="26" height="18" rx="4" fill="#334155" opacity="0.65"/>`,
+
+  'showcase-zero-js-showroom': `
+    <defs>
+      <radialGradient id="lo-sc3-glow" cx="50%" cy="44%" r="48%">
+        <stop offset="0%" stop-color="#ec4899" stop-opacity="0.72"/>
+        <stop offset="65%" stop-color="#6366f1" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect class="lo-fill-dark" x="8" y="8" width="144" height="84" rx="10"/>
+    <circle cx="80" cy="45" r="36" fill="url(#lo-sc3-glow)"/>
+    <path d="M58 54v-8a22 22 0 0 1 44 0v8" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+    <rect x="52" y="46" width="12" height="22" rx="6" fill="#f472b6"/>
+    <rect x="96" y="46" width="12" height="22" rx="6" fill="#f472b6"/>
+    <circle cx="62" cy="80" r="4" fill="#4f86ff"/>
+    <circle cx="74" cy="80" r="4" fill="#f472b6" stroke="#fff" stroke-width="1.2"/>
+    <circle cx="86" cy="80" r="4" fill="#34d399"/>
+    <circle cx="98" cy="80" r="4" fill="#fbbf24"/>`,
+
+  'showcase-xray-exploded-3d': `
+    <defs>
+      <linearGradient id="lo-sc4-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="50%" stop-color="#a855f7"/>
+        <stop offset="100%" stop-color="#fbbf24"/>
+      </linearGradient>
+    </defs>
+    <rect class="lo-fill-dark" x="8" y="8" width="144" height="84" rx="10"/>
+    <polygon points="80,58 124,72 80,86 36,72" fill="#6366f1" opacity="0.35"/>
+    <polygon points="80,44 124,58 80,72 36,58" fill="#1e293b" stroke="#94a3b8" stroke-width="1"/>
+    <polygon points="80,30 124,44 80,58 36,44" fill="url(#lo-sc4-foil)" opacity="0.72"/>
+    <polygon points="80,16 124,30 80,44 36,30" fill="none" stroke="url(#lo-sc4-foil)" stroke-width="2"/>`,
+
+  // ========================================================================
+  // J0 — NEUMORPHISM (10)
   // ========================================================================
   'neu-surfaces-flat-convex-concave': `
     <defs>

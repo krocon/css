@@ -1,6 +1,6 @@
 // German / English switch, same rules as krocon.de/angular-signals:
 // a stored choice wins, otherwise the browser language if it starts with "de", otherwise English.
-import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=45';
+import { CATEGORIES_EN, HACKS_EN } from '../data/en.js?v=47';
 
 const STORAGE_KEY = 'css-hacks-lang';
 
@@ -157,6 +157,16 @@ const UI = {
     'Every CSS showstopper & effect at a glance: click any thumbnail to jump straight to its live playground.'
   ],
   gimmicksOverviewCount: ['{n} Gimmicks · Schnell-Sprung', '{n} gimmicks · Quick jump'],
+  showcasesOverviewToc: ['Showcases Übersicht', 'Showcases Overview'],
+  showcasesOverviewTitle: ['Showcases — Kombi-Demos für die Bühne', 'Showcases — Stage-Ready Combo Demos'],
+  showcasesOverviewLead: [
+    'Mehrere CSS-Hacks (H1, H7, H30 & Co.) vereint zu verblüffenden Zero-JS-Erlebnissen: Klicke ein Vorschaubild oder öffne alle 4 direkt auf der Vollbild-Bühne.',
+    'Multiple CSS hacks (H1, H7, H30 & more) fused into jaw-dropping zero-JS experiences: click any thumbnail or launch all 4 on the fullscreen stage.'
+  ],
+  showcasesOverviewCount: ['{n} Kombi-Showcases · Schnell-Sprung', '{n} combo showcases · Quick jump'],
+  showcasesStageAll: ['⛶ Vollbild starten', '⛶ Launch Fullscreen'],
+  stageBtn: ['⛶ Vollbild', '⛶ Fullscreen'],
+  stageBtnTitle: ['Reines Showcase im Vollbild ohne HTML/CSS-Code öffnen', 'Open pure showcase in fullscreen without HTML/CSS code'],
   neumorphismOverviewToc: ['Neumorphism Übersicht', 'Neumorphism Overview'],
   neumorphismOverviewTitle: ['Neumorphism — Visuelle Übersicht', 'Neumorphism — Visual Overview'],
   neumorphismOverviewLead: [

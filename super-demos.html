@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>CSS Super-Demos — H1 + H7 + H30 &amp; mehr (0 Zeilen Animations-JS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles/super-demos.css">
+</head>
+<body>
+  <!-- Fixed Top Bar with Gliding Anchor-Positioning Tabs (H23) -->
+  <header class="sd-header">
+    <div class="sd-brand">
+      <a href="./index.html" class="sd-back" title="Zurück zur CSS Hacks Sammlung">← Hacks</a>
+      <div class="sd-title-group">
+        <strong>CSS Super-Demos</strong>
+        <span class="sd-zero-js">100% CSS-Effekte · 0 Animation-JS</span>
+      </div>
+    </div>
+
+    <nav class="sd-tabs" role="tablist" aria-label="Super-Demos auswählen">
+      <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" class="sd-tab is-active" data-panel="panel-1">
+        <span class="sd-tab-num">01</span> VIP Holo-Pass
+      </button>
+      <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" class="sd-tab" data-panel="panel-2">
+        <span class="sd-tab-num">02</span> Keynote Scroll
+      </button>
+      <button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" class="sd-tab" data-panel="panel-3">
+        <span class="sd-tab-num">03</span> Showroom
+      </button>
+      <button type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" class="sd-tab" data-panel="panel-4">
+        <span class="sd-tab-num">04</span> X-Ray Entlarver
+      </button>
+    </nav>
+
+    <div class="sd-header-actions">
+      <button type="button" id="motion-toggle" class="sd-pause-btn" title="Alle Dauer-Animationen pausieren oder fortsetzen">
+        Pause Motion
+      </button>
+      <button type="button" id="fullscreen-toggle" class="sd-pause-btn sd-fs-btn" title="Reines Vollbild ohne Header umschalten (Taste F)">
+        ⛶ Vollbild
+      </button>
+    </div>
+  </header>
+
+  <!-- Subtle floating exit button visible only in pure fullscreen/cinema mode -->
+  <button type="button" id="cinema-exit" class="sd-cinema-exit" hidden title="Vollbild / Kino-Modus verlassen (Esc oder F)">
+    ✕ Vollbild verlassen
+  </button>
+
+  <main class="sd-main">
+
+    <!-- ================================================================
+         DEMO 1: VIP HOLO-PASS 2026 (H30 + H1 + H7 + H27 + H18 + H26 + H3 + G1)
+         ================================================================ -->
+    <section id="panel-1" class="sd-panel is-active" role="tabpanel" aria-labelledby="tab-1">
+      <div class="d1-stage">
+        <!-- H30 Glowing Rotating Aurora Blob -->
+        <div class="aurora-wrap" aria-hidden="true">
+          <div class="aurora-outer">
+            <div class="aurora-inner">
+              <div class="aurora-blob"></div>
+            </div>
+          </div>
+          <div class="aurora-grid"></div>
+        </div>
+
+        <div class="d1-content">
+          <div class="d1-head">
+            <span class="sd-recipe">H30 Aurora · H1 Holo · H7 border-area · H27 Glas · H18 Sheen · H26 Spiegelung · H3 Konfetti</span>
+            <h1 class="d1-title">VIP Holo-Pass 2026</h1>
+
+            <!-- Pure CSS Theme Switcher (:has) -->
+            <div class="d1-moods" role="radiogroup" aria-label="Farbstimmung wählen">
+              <label class="mood-chip">
+                <input type="radio" name="d1-mood" value="cyber" checked>
+                <span class="mood-dot mood-dot-cyber"></span> Cyber Aurora
+              </label>
+              <label class="mood-chip">
+                <input type="radio" name="d1-mood" value="gold">
+                <span class="mood-dot mood-dot-gold"></span> Gold VIP
+              </label>
+              <label class="mood-chip">
+                <input type="radio" name="d1-mood" value="emerald">
+                <span class="mood-dot mood-dot-emerald"></span> Emerald Matrix
+              </label>
+            </div>
+          </div>
+
+          <!-- Floating 3D Holographic Glass Ticket + Physical Counter-Moving Reflection -->
+          <div class="d1-card-zone">
+            <article class="holo-ticket" tabindex="0" aria-label="Interaktives Holografisches VIP-Ticket — zum Glanz-Sweep hovern">
+              <div class="holo-sheen" aria-hidden="true"></div>
+              <div class="holo-top">
+                <span class="holo-badge">PURE CSS · 0 JS</span>
+                <span class="holo-edition">EDITION #001</span>
+              </div>
+              <div class="holo-mid">
+                <div class="holo-chip" aria-hidden="true"></div>
+                <div>
+                  <h2>CSS CONF 2026</h2>
+                  <p>BACKSTAGE · ALL ACCESS</p>
+                </div>
+              </div>
+              <div class="holo-divider" aria-hidden="true"></div>
+              <div class="holo-meta">
+                <div>
+                  <small>LAYERS</small>
+                  <strong>H30 + H1 + H7</strong>
+                </div>
+                <div>
+                  <small>ENGINE</small>
+                  <strong>GPU Compositor</strong>
+                </div>
+                <div>
+                  <small>GATE</small>
+                  <strong>A-01</strong>
+                </div>
+              </div>
+            </article>
+            <div class="holo-floor-shadow" aria-hidden="true"></div>
+            <div class="holo-reflect-clip" aria-hidden="true">
+              <div class="holo-ticket holo-ticket-reflect">
+                <div class="holo-top">
+                  <span class="holo-badge">PURE CSS · 0 JS</span>
+                  <span class="holo-edition">EDITION #001</span>
+                </div>
+                <div class="holo-mid">
+                  <div class="holo-chip"></div>
+                  <div>
+                    <h2>CSS CONF 2026</h2>
+                    <p>BACKSTAGE · ALL ACCESS</p>
+                  </div>
+                </div>
+                <div class="holo-divider"></div>
+                <div class="holo-meta">
+                  <div>
+                    <small>LAYERS</small>
+                    <strong>H30 + H1 + H7</strong>
+                  </div>
+                  <div>
+                    <small>ENGINE</small>
+                    <strong>GPU Compositor</strong>
+                  </div>
+                  <div>
+                    <small>GATE</small>
+                    <strong>A-01</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- H7 Border-Area Transparent Spin Button + H3 Confetti Burst (Pure CSS :has) -->
+          <div class="d1-cta-zone">
+            <label class="border-area-claim">
+              <input type="checkbox" class="sr-only">
+              <span class="claim-text-off">✦ VIP-Pass einlösen (Klick = H3 Konfetti)</span>
+              <span class="claim-text-on">✓ VIP-Pass aktiviert! (Nochmal klicken)</span>
+              <span class="confetti-burst" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+            </label>
+            <p class="d1-hint">Achte auf das Innere des Buttons: Dank <code>background-clip: border-area</code> scheint die H30-Aurora echt hindurch!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DEMO 2: APPLE-KEYNOTE SCROLL-STORY (H2 + H30 + H11 + H1 + H5 + H9 + H7 + H3)
+         ================================================================ -->
+    <section id="panel-2" class="sd-panel" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div class="d2-scroller" id="d2-scroller" tabindex="0" aria-label="Keynote Scroll-Story">
+        <!-- H11 Collapsing Sticky App-Bar + B2 Scroll Progress -->
+        <div class="d2-appbar">
+          <div class="d2-appbar-inner">
+            <span class="d2-appbar-title">CSS Keynote 2026</span>
+            <span class="sd-recipe d2-appbar-badge">H2 · H11 · H5 · H9 · H30 · H7</span>
+          </div>
+          <div class="d2-progress" aria-hidden="true"></div>
+        </div>
+
+        <!-- ACT 1: H2 Scroll-Zoom Through Text into H30 Aurora -->
+        <div class="d2-zoom-track">
+          <div class="d2-zoom-sticky">
+            <div class="d2-zoom-scene">
+              <div class="aurora-wrap" aria-hidden="true">
+                <div class="aurora-outer">
+                  <div class="aurora-inner">
+                    <div class="aurora-blob"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="d2-scene-copy">
+                <span class="sd-recipe">H2 Scroll-Zoom + H30 Aurora</span>
+                <h2>Willkommen in der Zukunft von CSS</h2>
+                <p>Du bist gerade ohne eine einzige Zeile Scroll-JavaScript durch reines HTML-Text-Masking geflogen.</p>
+              </div>
+            </div>
+            <div class="d2-zoom-wall" aria-hidden="true">
+              <span class="d2-zoom-word">CSS</span>
+              <span class="d2-scroll-cue">↓ Langsam nach unten scrollen</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACT 2: H5 Scroll Text Highlight -->
+        <section class="d2-story-section">
+          <span class="sd-recipe">H5 · view-timeline Text-Highlight</span>
+          <p class="d2-highlight-para">
+            <span>Keine 400 KB WebGL-Engine. Keine Scroll-Event-Listener. Keine ruckelnden JavaScript-Loops. Nur modernes, deklaratives CSS — direkt auf dem GPU-Compositor.</span>
+          </p>
+        </section>
+
+        <!-- ACT 3: H9 Focus Carousel with view(inline) + E11 CSS Scroll Markers -->
+        <section class="d2-carousel-section">
+          <div class="d2-section-head">
+            <span class="sd-recipe">H9 · Fokus-Karussell mit view(inline) &amp; E11 Scroll-Markern</span>
+            <h3>Horizontal gleiten — die Mitte erwacht</h3>
+          </div>
+          <div class="d2-carousel-wrap">
+            <ul class="d2-carousel" id="d2-carousel" tabindex="0" aria-label="CSS Feature-Karussell">
+              <li class="d2-slide d2-slide-1">
+                <span class="d2-slide-code">H30</span>
+                <h4>Glowing Aurora</h4>
+                <p>Rotierender <code>conic-gradient</code> + starker Blur = Shader-Look.</p>
+              </li>
+              <li class="d2-slide d2-slide-2">
+                <span class="d2-slide-code">H1</span>
+                <h4>Holographic Foil</h4>
+                <p><code>mix-blend-mode: color-dodge</code> + 3D-Tilt im Gleichklang.</p>
+              </li>
+              <li class="d2-slide d2-slide-3">
+                <span class="d2-slide-code">H7</span>
+                <h4>Border-Area Spin</h4>
+                <p><code>@property --angle</code> + echt transparentes Button-Inneres.</p>
+              </li>
+              <li class="d2-slide d2-slide-4">
+                <span class="d2-slide-code">H2</span>
+                <h4>Scroll-Zoom Mask</h4>
+                <p><code>mix-blend-mode: multiply</code> macht Typo zum Kamera-Fenster.</p>
+              </li>
+              <li class="d2-slide d2-slide-5">
+                <span class="d2-slide-code">H3</span>
+                <h4>CSS random() Burst</h4>
+                <p>Konfetti-Physik mit <code>:has(:checked)</code> ganz ohne JS.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ACT 4: Grand Finale (H1 + H7 + H30 + H3) -->
+        <section class="d2-finale">
+          <div class="aurora-wrap" aria-hidden="true">
+            <div class="aurora-outer">
+              <div class="aurora-inner">
+                <div class="aurora-blob"></div>
+              </div>
+            </div>
+          </div>
+          <div class="d2-finale-inner">
+            <span class="sd-recipe">Finale · H30 + H7 + H3</span>
+            <h3>Und das alles lief mit 0 Zeilen Scroll-JS.</h3>
+            <label class="border-area-claim">
+              <input type="checkbox" class="sr-only">
+              <span class="claim-text-off">🎉 Applaus zünden (H3 Konfetti)</span>
+              <span class="claim-text-on">✦ Standing Ovations! (Nochmal)</span>
+              <span class="confetti-burst" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+            </label>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DEMO 3: ZERO-JS PRODUKT-SHOWROOM (H30 + H8 + H26 + H23 + H14 + H7 + E2)
+         ================================================================ -->
+    <section id="panel-3" class="sd-panel" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <div class="d3-showroom">
+        <!-- Studio Stage -->
+        <div class="d3-stage">
+          <div class="aurora-wrap d3-aurora" aria-hidden="true">
+            <div class="aurora-outer">
+              <div class="aurora-inner">
+                <div class="aurora-blob"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d3-stage-top">
+            <span class="sd-recipe">H30 Studio-Licht · H8 Produkt-Maske · H26 Spiegelung · H23 Anchor-Pill · E2 Popover</span>
+            <!-- H23 Gliding Pill Mode Switcher -->
+            <div class="d3-mode-pill" role="radiogroup" aria-label="Produkt wechseln">
+              <label class="d3-mode-opt">
+                <input type="radio" name="d3-product" value="headphones" checked>
+                <span>Kopfhörer (H8 Maske)</span>
+              </label>
+              <label class="d3-mode-opt">
+                <input type="radio" name="d3-product" value="car">
+                <span>Sportwagen (H26 Spiegel)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Product Display Area -->
+          <div class="d3-product-stage">
+            <!-- Headphones with H8 exact SVG alpha mask recoloring + physical counter-moving reflection -->
+            <figure class="d3-headphones-wrap">
+              <div class="d3-mirror-unit">
+                <div class="d3-headphones" role="img" aria-label="Studio-Kopfhörer in gewählter Farbe — nur Schalen und Bügel gefärbt, Edelstahl bleibt silber"></div>
+                <div class="d3-floor-shadow d3-floor-shadow-hp" aria-hidden="true"></div>
+                <div class="d3-reflect-clip d3-reflect-clip-hp" aria-hidden="true">
+                  <div class="d3-headphones d3-headphones-reflect"></div>
+                </div>
+              </div>
+              <figcaption>1 graues Bild + <code>mask</code> + <code>mix-blend-mode: color</code> — gegenläufige Boden-Spiegelung beim Schweben!</figcaption>
+            </figure>
+
+            <!-- Sports car with hue tint + physical counter-moving reflection -->
+            <figure class="d3-car-wrap">
+              <div class="d3-mirror-unit">
+                <img class="d3-car" src="./assets/sports-car.webp" alt="Sportwagen im Aurora-Showroom mit Live-Lackfarbe und physikalischer Boden-Spiegelung" width="640" height="360">
+                <div class="d3-floor-shadow d3-floor-shadow-car" aria-hidden="true"></div>
+                <div class="d3-reflect-clip d3-reflect-clip-car" aria-hidden="true">
+                  <img class="d3-car d3-car-reflect" src="./assets/sports-car.webp" alt="" width="640" height="360">
+                </div>
+              </div>
+              <figcaption>Live-Lackierung per <code>hue-rotate()</code> + physikalisch gegenläufige Spiegelung (<code>scaleY(-1)</code> + <code>mask-image</code>)</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Configurator Sidebar (100% Pure CSS :has) -->
+        <aside class="d3-panel">
+          <div>
+            <span class="d3-kicker">ZERO-JS KONFIGURATOR</span>
+            <h2 class="d3-name">AURA STUDIO PRO</h2>
+            <p class="d3-desc">Wähle Finish &amp; Licht: Studio-Aurora (<strong>H30</strong>) und Produktfarbe (<strong>H8</strong>) synchronisieren sich rein über <code>:has()</code>.</p>
+          </div>
+
+          <div class="d3-block">
+            <h3>1. Finish wählen (steuert Produkt + Aurora)</h3>
+            <div class="d3-swatches" role="radiogroup" aria-label="Produktfarbe">
+              <label class="swatch-opt">
+                <input type="radio" name="d3-color" value="cobalt" checked>
+                <span class="swatch-dot" style="--sw: #4f86ff"></span>
+                <span>Cobalt</span>
+              </label>
+              <label class="swatch-opt">
+                <input type="radio" name="d3-color" value="rose">
+                <span class="swatch-dot" style="--sw: #f06595"></span>
+                <span>Rose</span>
+              </label>
+              <label class="swatch-opt">
+                <input type="radio" name="d3-color" value="emerald">
+                <span class="swatch-dot" style="--sw: #2dd4a0"></span>
+                <span>Emerald</span>
+              </label>
+              <label class="swatch-opt">
+                <input type="radio" name="d3-color" value="amber">
+                <span class="swatch-dot" style="--sw: #f59f00"></span>
+                <span>Solar</span>
+              </label>
+              <label class="swatch-opt">
+                <input type="radio" name="d3-color" value="violet">
+                <span class="swatch-dot" style="--sw: #9c6bff"></span>
+                <span>Violet</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="d3-block">
+            <h3>2. Studio-Effekte (H14 Material Switches)</h3>
+            <div class="d3-switches">
+              <label class="m3-row">
+                <span>Aurora-Beleuchtung (H30)</span>
+                <span class="m3-switch"><input type="checkbox" class="d3-sw-aurora" checked></span>
+              </label>
+              <label class="m3-row">
+                <span>Boden-Spiegelung (H26)</span>
+                <span class="m3-switch"><input type="checkbox" class="d3-sw-reflect" checked></span>
+              </label>
+              <label class="m3-row">
+                <span>Schwebemodus</span>
+                <span class="m3-switch"><input type="checkbox" class="d3-sw-float" checked></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="d3-actions">
+            <!-- E2 Native Declarative Popover via Invoker Commands -->
+            <button type="button" class="d3-specs-btn" commandfor="d3-specs-popover" command="toggle-popover">
+              Technische Specs (E2 Popover)
+            </button>
+
+            <!-- H7 Border-Area CTA + H3 Confetti -->
+            <label class="border-area-claim d3-buy-btn">
+              <input type="checkbox" class="sr-only">
+              <span class="claim-text-off">Konfiguration reservieren</span>
+              <span class="claim-text-on">✓ Reserviert!</span>
+              <span class="confetti-burst" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i>
+              </span>
+            </label>
+          </div>
+
+          <!-- Native Top-Layer Popover -->
+          <div id="d3-specs-popover" popover class="d3-popover">
+            <div class="d3-popover-head">
+              <strong>Wie funktioniert dieser Showroom?</strong>
+              <button type="button" class="d3-pop-close" commandfor="d3-specs-popover" command="hide-popover" aria-label="Schließen">✕</button>
+            </div>
+            <ul>
+              <li><strong>H8 Masking:</strong> 1 graues SVG + Alpha-Maske + <code>mix-blend-mode: color</code>.</li>
+              <li><strong>H30 Studio-Licht:</strong> <code>conic-gradient</code> + <code>filter: blur()</code> reagiert per <code>:has()</code>.</li>
+              <li><strong>H23 Pill-Nav:</strong> CSS Anchor Positioning (<code>anchor-name</code> + <code>inset</code>).</li>
+              <li><strong>E2 Popover:</strong> Natives Top-Layer-Overlay via <code>commandfor</code> — ohne <code>z-index</code>!</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DEMO 4: SCHICHT-FÜR-SCHICHT X-RAY ENTLARVER + EXPLODED 3D
+         ================================================================ -->
+    <section id="panel-4" class="sd-panel" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <div class="d4-lab" id="d4-lab">
+        <!-- Left/Center 3D Inspection Stage -->
+        <div class="d4-stage">
+          <div class="d4-stage-head">
+            <span class="sd-recipe">Live-Bühnen-Modus · Schicht-für-Schicht-Beweis &amp; Exploded 3D</span>
+            <p class="d4-hint">Schalte rechts alle Effekte aus, aktiviere sie einzeln — und fächere mit <strong>Exploded 3D</strong> alle CSS-Ebenen im Raum auf!</p>
+          </div>
+
+          <div class="d4-scene">
+            <div class="d4-stack">
+              <!-- Layer 1 & 2: H30 Raw Spinning Conic Disc + Blur -->
+              <div class="x-layer x-layer-aurora">
+                <span class="x-tag">1–2 · H30 Aurora</span>
+                <div class="x-aurora-outer">
+                  <div class="x-aurora-inner">
+                    <div class="x-aurora-disc"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer 3: H27 Glass Base Card -->
+              <div class="x-layer x-layer-glass">
+                <span class="x-tag">3 · H27 Glas-Basis</span>
+                <div class="x-card-base">
+                  <div class="holo-top">
+                    <span class="holo-badge">CSS X-RAY</span>
+                    <span class="holo-edition">0 JS</span>
+                  </div>
+                  <div class="holo-mid">
+                    <div class="holo-chip" aria-hidden="true"></div>
+                    <div>
+                      <h2>NUR CSS.</h2>
+                      <p>KEIN WEBGL · KEIN CANVAS</p>
+                    </div>
+                  </div>
+                  <div class="holo-meta">
+                    <div>
+                      <small>TRICK</small>
+                      <strong>7 Schichten</strong>
+                    </div>
+                    <div>
+                      <small>CODE</small>
+                      <strong>Pure CSS</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer 4: H1 Holographic Foil (color-dodge) -->
+              <div class="x-layer x-layer-foil" aria-hidden="true">
+                <span class="x-tag">4 · H1 Holo-Folie</span>
+                <div class="x-foil-plane"></div>
+              </div>
+
+              <!-- Layer 5: H7 Animated Border-Area Ring -->
+              <div class="x-layer x-layer-border" aria-hidden="true">
+                <span class="x-tag">5 · H7 Border-Area</span>
+                <div class="x-border-ring"></div>
+              </div>
+
+              <!-- Layer 6: H18 Diagonal Sheen -->
+              <div class="x-layer x-layer-sheen" aria-hidden="true">
+                <span class="x-tag">6 · H18 Licht-Sweep</span>
+                <div class="x-sheen-plane"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Control Rack (100% Pure CSS :has toggles) -->
+        <aside class="d4-rack">
+          <div class="d4-rack-top">
+            <div>
+              <span class="d3-kicker">BÜHNEN-REGIE</span>
+              <h2>CSS-Schichten live steuern</h2>
+            </div>
+            <div class="d4-presets">
+              <button type="button" class="d4-preset-btn" id="d4-all-off">Alle AUS (Nacktes HTML)</button>
+              <button type="button" class="d4-preset-btn d4-preset-on" id="d4-all-on">Alle AN (Full Show)</button>
+            </div>
+          </div>
+
+          <!-- Big Hero Toggle: Exploded 3D -->
+          <label class="d4-explode-toggle">
+            <div>
+              <strong>Exploded 3D-Ansicht</strong>
+              <small>Fächert alle CSS-Ebenen auf der Z-Achse auf</small>
+            </div>
+            <span class="m3-switch"><input type="checkbox" class="x-sw-explode" checked></span>
+          </label>
+
+          <div class="d4-layers-list">
+            <label class="m3-row">
+              <div>
+                <strong>1. H30 · Roh-Scheibe</strong>
+                <small>Simple drehende <code>conic-gradient</code>-Pizza</small>
+              </div>
+              <span class="m3-switch"><input type="checkbox" class="x-sw-disc" checked></span>
+            </label>
+
+            <label class="m3-row">
+              <div>
+                <strong>2. H30 · Blur-Magie</strong>
+                <small><code>filter: blur(56px)</code> → sofort WebGL-Look!</small>
+              </div>
+              <span class="m3-switch"><input type="checkbox" class="x-sw-blur" checked></span>
+            </label>
+
+            <label class="m3-row">
+              <div>
+                <strong>3. H27 · Glas-Basis</strong>
+                <small><code>backdrop-filter: blur(18px)</code> + Lichtkanten</small>
+              </div>
+              <span class="m3-switch"><input type="checkbox" class="x-sw-glass" checked></span>
+            </label>
+
+            <label class="m3-row">
+              <div>
+                <strong>4. H1 · Holo-Folie</strong>
+                <small>Regenbogen-Gradient + <code>mix-blend-mode: color-dodge</code></small>
+              </div>
+              <span class="m3-switch"><input type="checkbox" class="x-sw-foil" checked></span>
+            </label>
+
+            <label class="m3-row">
+              <div>
+                <strong>5. H7 · Border-Area Spin</strong>
+                <small>Rotierender Gradient nur auf dem Rahmen</small>
+              </div>
+              <span class="m3-switch"><input type="checkbox" class="x-sw-border" checked></span>
+            </label>
+
+            <label class="m3-row">
+              <div>
+                <strong>6. H18 · Licht-Sweep</strong>
+                <small>Gleitender Metall-Reflex quer über die Karte</small>
+              </div>
+              <span class="m3-switch"><input type="checkbox" class="x-sw-sheen" checked></span>
+            </label>
+
+            <label class="m3-row">
+              <div>
+                <strong>7. H1 + H26 · 3D-Tilt &amp; Spiegel</strong>
+                <small>Sanftes Schweben + Boden-Spiegelung</small>
+              </div>
+              <span class="m3-switch"><input type="checkbox" class="x-sw-tilt" checked></span>
+            </label>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal UI wiring: Accessible tabs, Pause Motion (WCAG 2.2.2), X-Ray presets & conditional standards fallbacks -->
+  <script type="module">
+    // Conditional polyfills per Modern Web Guidance (loaded only when native API is missing)
+    if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+      import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');
+    }
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      import('https://esm.run/invokers-polyfill');
+    }
+
+    // Embedded mode (when hosted inside index.html's Fullscreen Showcase modal)
+    const params = new URLSearchParams(location.search);
+    if (params.get('embed') === '1') {
+      document.documentElement.classList.add('is-embedded');
+    }
+
+    // Accessible Tabs + URL hash sync
+    const tabs = [...document.querySelectorAll('.sd-tab')];
+    const panels = [...document.querySelectorAll('.sd-panel')];
+
+    function activateTab(tab, focusTab = false) {
+      const targetId = tab.dataset.panel;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((p) => {
+        const active = p.id === targetId;
+        p.classList.toggle('is-active', active);
+        p.hidden = !active;
+      });
+      if (focusTab) tab.focus();
+      if (params.get('embed') !== '1') {
+        history.replaceState(null, '', '#' + targetId);
+      }
+    }
+
+    window.addEventListener('hashchange', () => {
+      const target = tabs.find((t) => t.dataset.panel === location.hash.slice(1));
+      if (target) activateTab(target);
+    });
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          activateTab(tabs[(idx + 1) % tabs.length], true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+        }
+      });
+    });
+
+    const initialHash = location.hash.slice(1);
+    const initialTab = tabs.find((t) => t.dataset.panel === initialHash);
+    if (initialTab) activateTab(initialTab);
+
+    // WCAG 2.2.2 Pause / Play Motion toggle (label toggles cleanly without aria-pressed)
+    const motionBtn = document.getElementById('motion-toggle');
+    motionBtn.addEventListener('click', () => {
+      const paused = document.documentElement.classList.toggle('is-motion-paused');
+      motionBtn.textContent = paused ? 'Resume Motion' : 'Pause Motion';
+    });
+
+    // Fullscreen & Cinema Mode (hides top bar so showcase fills 100% of window/screen)
+    const fsBtn = document.getElementById('fullscreen-toggle');
+    const cinemaExit = document.getElementById('cinema-exit');
+
+    function setCinema(active) {
+      document.documentElement.classList.toggle('is-cinema', active);
+      cinemaExit.hidden = !active;
+      fsBtn.textContent = active ? '✕ Normal' : '⛶ Vollbild';
+    }
+
+    async function toggleFullscreen() {
+      const entering = !document.documentElement.classList.contains('is-cinema');
+      if (entering) {
+        setCinema(true);
+        if (document.fullscreenEnabled && !document.fullscreenElement) {
+          try { await document.documentElement.requestFullscreen(); } catch {}
+        }
+      } else {
+        setCinema(false);
+        if (document.fullscreenElement) {
+          try { await document.exitFullscreen(); } catch {}
+        }
+      }
+    }
+
+    fsBtn.addEventListener('click', toggleFullscreen);
+    cinemaExit.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('is-cinema')) toggleFullscreen();
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && document.documentElement.classList.contains('is-cinema')) {
+        setCinema(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest('input, textarea, select')) return;
+      if (e.key === 'f' || e.key === 'F') {
+        if (params.get('embed') !== '1') {
+          e.preventDefault();
+          toggleFullscreen();
+        }
+      } else if (e.key === 'Escape' && document.documentElement.classList.contains('is-cinema') && !document.fullscreenElement) {
+        setCinema(false);
+      }
+    });
+
+    // Demo 4 convenience preset buttons (layers themselves are 100% CSS :has)
+    const d4LayerChecks = [...document.querySelectorAll('#d4-lab .d4-layers-list input[type="checkbox"]')];
+    document.getElementById('d4-all-off').addEventListener('click', () => {
+      d4LayerChecks.forEach((cb) => { cb.checked = false; });
+      document.querySelector('#d4-lab .x-sw-explode').checked = false;
+    });
+    document.getElementById('d4-all-on').addEventListener('click', () => {
+      d4LayerChecks.forEach((cb) => { cb.checked = true; });
+    });
+
+    // Progressive WAAPI fallback for Demo 2 horizontal carousel if view(inline) is unsupported
+    if (
+      !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+      matchMedia('(prefers-reduced-motion: no-preference)').matches
+    ) {
+      const scroller = document.getElementById('d2-carousel');
+      const slides = [...scroller.querySelectorAll('.d2-slide')];
+      const anims = new Map();
+      slides.forEach((slide) => {
+        const anim = slide.animate(
+          { scale: ['0.84', '1.04', '0.84'], opacity: [0.55, 1, 0.55] },
+          { duration: 1, fill: 'both' }
+        );
+        anim.pause();
+        anims.set(slide, anim);
+      });
+      const tick = () => {
+        const sr = scroller.getBoundingClientRect();
+        if (!sr.width) return;
+        slides.forEach((slide) => {
+          const er = slide.getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, (er.left + er.width / 2 - sr.left) / sr.width));
+          anims.get(slide).currentTime = p;
+        });
+      };
+      scroller.addEventListener('scroll', tick, { passive: true });
+      tick();
+    }
+  </script>
+</body>
+</html>

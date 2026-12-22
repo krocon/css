@@ -3,6 +3,7 @@ import { MOTION_HACKS, COLOR_HACKS } from './hacks-motion-color.js?v=10';
 import { TYPOGRAPHY_HACKS, UI_HACKS } from './hacks-type-ui.js?v=10';
 import { SELECTOR_HACKS, NEXT_HACKS } from './hacks-selectors-next.js?v=9';
 import { GIMMICK_HACKS } from './hacks-gimmicks.js?v=39';
+import { SHOWCASE_HACKS } from './hacks-showcases.js?v=4';
 import { NEUMORPHISM_HACKS } from './hacks-neumorphism.js?v=2';
 import { GRADIENT_HACKS } from './hacks-gradients.js?v=2';
 
@@ -56,14 +57,20 @@ export const CATEGORIES = [
     description: 'Verspielte CSS-Effekte, Showstopper & visuelle Spielereien ganz ohne JavaScript.'
   },
   {
-    id: 'neumorphism',
+    id: 'showcases',
     code: 'I',
+    label: 'Showcases',
+    description: 'Bühnenreife Kombi-Demos (H1 + H7 + H30 & mehr): Mehrere CSS-Tricks vereint zu erstaunlichen Zero-JS-Showstoppern — inklusive Exploded-3D-Entlarver.'
+  },
+  {
+    id: 'neumorphism',
+    code: 'J',
     label: 'Neumorphism',
     description: 'Taktile Soft-UI-Oberflächen, Controls, Uhren, Loader & eigenständige Mini-CSS-Lib (css/neumorphism.css).'
   },
   {
     id: 'gradients',
-    code: 'J',
+    code: 'K',
     label: 'Gradient-Generator',
     description: 'Moderner CSS-Variablen-Gradient-Generator mit in oklch/oklab, Easing-Kurve via color-mix() & modernen Verlaufs-Rezepten.'
   }
@@ -269,6 +276,7 @@ export const HACKS = [
   ...SELECTOR_HACKS,
   ...NEXT_HACKS,
   ...GIMMICK_HACKS,
+  ...SHOWCASE_HACKS,
   ...NEUMORPHISM_HACKS,
   ...GRADIENT_HACKS
 ];

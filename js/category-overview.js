@@ -1,9 +1,9 @@
 // ==========================================================================
-// CATEGORY VISUAL OVERVIEWS (Sections A0, E0, G0, H0, I0)
+// CATEGORY VISUAL OVERVIEWS (Sections A0, E0, G0, H0, I0, J0)
 // Thumbnail wall & jump links for visual CSS categories.
 // ==========================================================================
-import { t } from './i18n.js?v=48';
-import { THUMBS, FALLBACK_THUMB } from './overview-thumbs.js?v=1';
+import { t } from './i18n.js?v=50';
+import { THUMBS, FALLBACK_THUMB } from './overview-thumbs.js?v=2';
 
 function escapeHtml(str) {
   return String(str)
@@ -50,9 +50,20 @@ export const CATEGORY_OVERVIEWS = {
     countKey: 'gimmicksOverviewCount',
     searchKeywords: 'gimmicks effekte effects glass glow neon metaball scroll übersicht overview thumbs vorschau',
   },
+  showcases: {
+    id: 'showcases-overview',
+    code: 'I0',
+    tocKey: 'showcasesOverviewToc',
+    titleKey: 'showcasesOverviewTitle',
+    leadKey: 'showcasesOverviewLead',
+    countKey: 'showcasesOverviewCount',
+    stageUrl: './super-demos.html',
+    stageLabelKey: 'showcasesStageAll',
+    searchKeywords: 'showcases super demos kombi holo pass keynote scroll showroom x-ray exploded 3d bühne stage übersicht overview',
+  },
   neumorphism: {
     id: 'neumorphism-overview',
-    code: 'I0',
+    code: 'J0',
     tocKey: 'neumorphismOverviewToc',
     titleKey: 'neumorphismOverviewTitle',
     leadKey: 'neumorphismOverviewLead',
@@ -101,6 +112,10 @@ export function createCategoryOverview({ categoryId, items, getHackCodeStr }) {
     })
     .join('');
 
+  const stageActionHtml = cfg.stageUrl
+    ? `<button type="button" class="lo-stage-btn" data-open-showcase-fs="panel-1">${escapeHtml(t(cfg.stageLabelKey || 'showcasesStageAll'))}</button>`
+    : '';
+
   section.innerHTML = `
     <div class="lo-header">
       <div class="lo-header-copy">
@@ -111,6 +126,7 @@ export function createCategoryOverview({ categoryId, items, getHackCodeStr }) {
         <h3 class="lo-heading" id="${escapeHtml(titleId)}">${escapeHtml(t(cfg.titleKey))}</h3>
         <p class="lo-lead">${escapeHtml(t(cfg.leadKey))}</p>
       </div>
+      ${stageActionHtml}
     </div>
     <nav class="lo-grid" aria-label="${escapeHtml(t(cfg.titleKey))}">
       ${cardsHtml}

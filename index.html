@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="./styles/main.css?v=14">
+  <link rel="stylesheet" href="./styles/main.css?v=16">
 </head>
 <body>
   <!-- Scroll-Driven Reading Progress Bar -->
@@ -119,7 +119,7 @@
     <div class="hero-inner">
       <div class="hero-eyebrow hero-stagger" style="--stagger: 0">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span id="hero-count-label">133 interaktive CSS-Hacks</span>
+        <span id="hero-count-label">137 interaktive CSS-Hacks</span>
         <span class="eyebrow-sep" aria-hidden="true">·</span>
         <span data-i18n="heroEditable">100% live editierbar</span>
       </div>
@@ -295,7 +295,7 @@
         </button>
         <div class="studio-topbar-main">
           <div class="studio-meta">
-            <span class="studio-counter" id="studio-counter">A1 · 01 / 133</span>
+            <span class="studio-counter" id="studio-counter">A1 · 01 / 137</span>
             <span class="studio-category-pill" id="studio-category">Layout</span>
             <h2 class="studio-title" id="studio-title">Super Centered</h2>
             <code class="studio-oneliner" id="studio-oneliner">place-items: center;</code>
@@ -327,9 +327,31 @@
     </div>
   </dialog>
 
+  <!-- Fullscreen Showcase Dialog (Pure Showcase, Zero Code) -->
+  <dialog id="showcase-fs-dialog" class="showcase-fs-dialog" aria-label="Showcase Vollbildmodus">
+    <iframe
+      id="showcase-fs-iframe"
+      class="showcase-fs-iframe"
+      title="Showcase Vollbild-Vorschau"
+      allowfullscreen
+    ></iframe>
+    <div class="showcase-fs-hud" role="toolbar" aria-label="Vollbild-Steuerung">
+      <div class="showcase-fs-pills" role="group" aria-label="Showcase wechseln">
+        <button type="button" class="showcase-fs-pill" data-fs-panel="panel-1" title="I1 · VIP Holo-Pass 2026">I1</button>
+        <button type="button" class="showcase-fs-pill" data-fs-panel="panel-2" title="I2 · Apple-Keynote Scroll-Story">I2</button>
+        <button type="button" class="showcase-fs-pill" data-fs-panel="panel-3" title="I3 · Zero-JS Produkt-Showroom">I3</button>
+        <button type="button" class="showcase-fs-pill" data-fs-panel="panel-4" title="I4 · X-Ray Exploded 3D Entlarver">I4</button>
+      </div>
+      <span class="showcase-fs-sep" aria-hidden="true"></span>
+      <button type="button" id="showcase-fs-native" class="showcase-fs-icon-btn" title="Echtes Monitor-Vollbild umschalten (Taste F)" aria-label="Echtes Monitor-Vollbild umschalten">⛶</button>
+      <a id="showcase-fs-ext" class="showcase-fs-icon-btn" href="./super-demos.html" target="_blank" rel="noopener noreferrer" title="In neuem Tab öffnen" aria-label="In neuem Tab öffnen">↗</a>
+      <button type="button" id="showcase-fs-close" class="showcase-fs-icon-btn showcase-fs-close" title="Vollbild schließen (Esc)" aria-label="Vollbild schließen">✕</button>
+    </div>
+  </dialog>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./js/app.js?v=63"></script>
+  <script type="module" src="./js/app.js?v=65"></script>
 </body>
 </html>

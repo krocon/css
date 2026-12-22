@@ -36,6 +36,10 @@ export const CATEGORIES_EN = {
     label: 'Gimmicks',
     description: 'Playful CSS effects, showstoppers & visual tricks with zero JavaScript.'
   },
+  showcases: {
+    label: 'Showcases',
+    description: 'Stage-ready combo demos (H1 + H7 + H30 & more): multiple CSS tricks fused into jaw-dropping zero-JS showstoppers — including an Exploded 3D X-Ray view.'
+  },
   neumorphism: {
     label: 'Neumorphism',
     description: 'Tactile Soft-UI surfaces, controls, clock, loader & standalone micro-library (css/neumorphism.css).'
@@ -1713,6 +1717,81 @@ export const HACKS_EN = {
       '/* Eased Scrim via CSS-Variable + color-mix(in oklab) */': '/* Eased scrim via CSS variable + color-mix(in oklab) */',
       'Harte Übergangskante': 'Harsh transition edge',
       'Nahtloser Verlauf via --scrim': 'Seamless fade via --scrim'
+    }
+  },
+  'showcase-vip-holo-pass': {
+    title: 'VIP Holo-Pass 2026 (H30 + H1 + H7 + H3 + G1)',
+    supportLabel: 'Combo · Chrome / Safari (+ Fallbacks)',
+    summary: 'Combines seven CSS tricks into a floating VIP pass: behind the holographic glass ticket (H1 + H27 + H18) spins the H30 aurora, H26 reflects it on the floor, and the H7 border-area button lets the aurora shine right through — clicking fires H3 confetti.',
+    tip: 'Tip: Switch the 3 color moods at the top (pure :has()), hover the ticket for the H18 light sheen, and click the H7 button to trigger the confetti burst!',
+    text: {
+      '/* Reine CSS-Farbstimmungen per :has() */': '/* Pure CSS mood themes via :has() */',
+      '/* H1 + H27 + H18 + H26 + G1: Schwebendes Holo-Glas-Ticket */': '/* H1 + H27 + H18 + H26 + G1: Floating holo glass ticket */',
+      '/* H7 Border-Area Spin Button + H3 Konfetti-Burst */': '/* H7 border-area spin button + H3 confetti burst */',
+      'Farbstimmung': 'Color mood',
+      '✦ VIP-Pass einlösen (H3 Konfetti)': '✦ Claim VIP Pass (H3 Confetti)',
+      '✓ Aktiviert! (Nochmal klicken)': '✓ Activated! (Click again)'
+    }
+  },
+  'showcase-keynote-scroll': {
+    title: 'Apple-Keynote Scroll Story (H2 + H11 + H5 + H9 + H30)',
+    summary: 'A full product keynote in pure CSS: scrolling shrinks the app bar (H11), flies the camera through giant "CSS" typography (H2) into the H30 aurora, illuminates lines of copy (H5), and ends with a horizontal focus carousel (H9).',
+    tip: 'Tip: Scroll slowly downward inside the preview — then scroll horizontally through the carousel! All 4 acts run purely on scroll & view timelines with zero JS.',
+    text: {
+      '/* H11: Schrumpfende App-Bar + B2 Progress */': '/* H11: Collapsing app bar + B2 progress */',
+      '/* H2 + H30: Scroll-Zoom durch Riesen-Typo in Aurora */': '/* H2 + H30: Scroll zoom through giant type into aurora */',
+      '/* H5: Zeilenweises Scroll-Text-Highlight */': '/* H5: Line-by-line scroll text highlight */',
+      '/* H9: Horizontales Fokus-Karussell mit view(inline) */': '/* H9: Horizontal focus carousel with view(inline) */',
+      '0 Zeilen Scroll-JS': '0 lines scroll JS',
+      'Durch reines CSS geflogen': 'Flown straight through pure CSS',
+      'H2 Scroll-Zoom + H30 Aurora — komplett deklarativ auf der GPU.': 'H2 scroll zoom + H30 aurora — 100% declarative on the GPU.',
+      '↓ Nach unten scrollen': '↓ Scroll down',
+      'Keine WebGL-Engine. Keine Scroll-Listener. Nur modernes CSS — mit 60 fps auf dem Compositor.': 'No WebGL engine. No scroll listeners. Just modern CSS — at 60 fps on the compositor.',
+      'Feature-Karussell': 'Feature carousel',
+      'Conic-Gradient + Blur = Shader-Look.': 'Conic gradient + blur = shader look.',
+      'color-dodge + 3D-Tilt ohne JS.': 'color-dodge + 3D tilt without JS.',
+      'border-area mit echtem Durchblick.': 'border-area with true transparency.',
+      'multiply-Textmaske beim Scrollen.': 'multiply text mask on scroll.',
+      'CSS random() Partikel-Burst.': 'CSS random() particle burst.'
+    }
+  },
+  'showcase-zero-js-showroom': {
+    title: 'Zero-JS Product Showroom (H30 + H8 + H26 + H23 + E2)',
+    summary: 'A complete product configurator without JavaScript: via :has(), four finishes simultaneously recolor the product (H8 alpha mask or sports car paint) and H30 studio aurora. An H23 anchor pill switches products, H26 adds floor reflection, and E2 opens the specs popover.',
+    tip: 'Tip: Use the gliding pill at the top to switch between Headphones (H8 mask keeps steel arms silver!) and Sports Car (H26 reflection), pick colors, and open "Specs"!',
+    text: {
+      '/* Ein :has() synchronisiert Produktfarbe UND Studio-Aurora */': '/* One :has() syncs product finish AND studio aurora */',
+      '/* H23 Anchor-Positioning Gleit-Pill */': '/* H23 anchor-positioning gliding pill */',
+      '/* Produkt-Wechsel per :has() */': '/* Product switching via :has() */',
+      '/* H8: Exakte Alpha-Maske (nur Schalen & Bügel färben sich!) */': '/* H8: Exact alpha mask (only shells & band recolor!) */',
+      '/* H26: Sportwagen mit Live-Lack + Boden-Spiegelung */': '/* H26: Sports car with live paint + floor reflection */',
+      '/* E2 Natives Popover im Top-Layer */': '/* E2 native top-layer popover */',
+      'Produkt': 'Product',
+      'Kopfhörer (H8)': 'Headphones (H8)',
+      'Sportwagen (H26)': 'Sports Car (H26)',
+      'Studio-Kopfhörer': 'Studio headphones',
+      'Sportwagen im Showroom': 'Sports car in showroom',
+      '0 Zeilen JavaScript:': '0 lines of JavaScript:',
+      'H8 färbt nur die Alpha-Maske, H30 wechselt das Studio-Licht per <code>:has()</code>, H23 animiert die Pill und E2 öffnet dieses Top-Layer-Popover.': 'H8 recolors only the alpha mask, H30 shifts studio lighting via <code>:has()</code>, H23 glides the pill, and E2 opens this top-layer popover.'
+    }
+  },
+  'showcase-xray-exploded-3d': {
+    title: 'Layer-by-Layer X-Ray Revealer (Exploded 3D)',
+    summary: 'The ultimate live-stage proof: toggle every CSS layer on and off — from a plain gray box to the unblurred H30 conic disc to the finished holo glass card — and fan out every plane along the Z-axis with "Exploded 3D".',
+    tip: 'Tip: Toggle "H30 Blur-Filter" off to expose the raw spinning disc — that instant aha moment delights every audience! Click "Fullscreen Stage" top right for the full 7-layer stage view.',
+    text: {
+      '/* Exploded 3D: Isometrische Kippung + Z-Achsen-Auffächerung */': '/* Exploded 3D: isometric tilt + Z-axis separation */',
+      '/* Layer 1 & 2: H30 Roh-Scheibe + Blur */': '/* Layer 1 & 2: H30 raw disc + blur */',
+      '/* Layer 3: Nackte graue Box -> H27 Glas */': '/* Layer 3: plain gray box -> H27 glass */',
+      '/* Steuer-Leiste rechts (100% Checkbox + :has) */': '/* Right control rack (100% checkboxes + :has) */',
+      'NUR CSS.': 'PURE CSS.',
+      'KEIN WEBGL · KEIN CANVAS': 'NO WEBGL · NO CANVAS',
+      '5 SCHICHTEN': '5 LAYERS',
+      '1. H30 Roh-Scheibe': '1. H30 Raw Disc',
+      '2. H30 Blur-Filter': '2. H30 Blur Filter',
+      '3. H27 Glas-Basis': '3. H27 Glass Base',
+      '4. H1 Holo-Folie': '4. H1 Holo Foil',
+      '5. H7 Border-Area': '5. H7 Border-Area'
     }
   }
 };
